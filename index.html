@@ -60,6 +60,97 @@
       );
     }
 
+    const OFFICIAL_AI_PLATFORMS = [
+      { name: "ChatGPT", desc: "Rédaction, explication de cours, structuration & brainstorming", url: "https://chatgpt.com/" },
+      { name: "Gemini", desc: "Recherche multimédia, synthèse, traduction & organisation", url: "https://gemini.google.com/" },
+      { name: "Meta AI", desc: "Assistance rapide, idées & échanges multilingues", url: "https://www.meta.ai/" },
+      { name: "Perplexity", desc: "Recherche documentée avec sources & références vérifiables", url: "https://www.perplexity.ai/" },
+      { name: "Claude", desc: "Analyse de documents longs, structuration & rédaction claire", url: "https://claude.ai/" },
+      { name: "Copilot", desc: "Productivité bureautique, tableaux, présentations & code", url: "https://copilot.microsoft.com/" }
+    ];
+
+    const DIGITAL_LIBRARIES_HUB = [
+      {
+        name: "Open Library",
+        category: "Bibliothèque Numérique",
+        desc: "Catalogue mondial d'ouvrages numériques, manuels et références académiques.",
+        url: "https://openlibrary.org/"
+      },
+      {
+        name: "Wikisource",
+        category: "Patrimoine & Textes",
+        desc: "Textes libres, documents historiques, œuvres littéraires et sources primaires.",
+        url: "https://wikisource.org/"
+      },
+      {
+        name: "DOAJ",
+        category: "Revues Scientifiques",
+        desc: "Articles scientifiques en libre accès pour étudiants et chercheurs.",
+        url: "https://doaj.org/"
+      },
+      {
+        name: "Gallica (BnF)",
+        category: "Archives & Culture",
+        desc: "Livres, cartes, manuscrits et revues numérisées sur l'histoire et les cultures.",
+        url: "https://gallica.bnf.fr/"
+      },
+      {
+        name: "Project Gutenberg",
+        category: "Classiques Numériques",
+        desc: "Milliers d'ouvrages classiques gratuits pour enrichir la lecture et la culture.",
+        url: "https://www.gutenberg.org/"
+      },
+      {
+        name: "UNESCO Bibliothèque Numérique",
+        category: "Éducation, Science & Culture",
+        desc: "Publications, rapports et ressources éducatives et culturelles internationales.",
+        url: "https://unesdoc.unesco.org/"
+      }
+    ];
+
+    const PROFILE_SOLUTIONS = [
+      {
+        id: "students_researchers",
+        badge: "Élèves, Étudiants & Chercheurs",
+        title: "Maîtriser les Cours, Réussir les Examens & Structurer la Recherche",
+        desc: "Transformez des chapitres complexes en fiches claires, préparez des exercices d'examen, organisez vos plans de recherche et vérifiez vos références.",
+        promptTemplate:
+          "Agis comme tuteur pédagogique et méthodologique. Simplifie ce sujet de cours / recherche en étapes claires, donne des exemples concrets, propose 5 questions d'examen corrigées et rappelle les critères de vérification des références :"
+      },
+      {
+        id: "entrepreneurs",
+        badge: "Entrepreneurs",
+        title: "Structurer un Projet Viable & Obtenir des Résultats Raisonnablement",
+        desc: "Clarifiez votre offre, estimez vos charges et revenus en FCFA de manière réaliste, définissez vos priorités et bâtissez un plan d'exécution progressif.",
+        promptTemplate:
+          "Agis comme conseiller entrepreneurial pragmatique au Tchad et dans la diaspora. Aide-moi à structurer ce projet avec un modèle économique réaliste en FCFA, les risques principaux, les étapes de démarrage et des objectifs raisonnables à 30 et 90 jours :"
+      },
+      {
+        id: "merchants",
+        badge: "Commerçant(e)s",
+        title: "Vendre, Promouvoir ses Marchandises & Être Compétitif sur les Marchés",
+        desc: "Rédigez des fiches produits convaincantes, mettez en valeur la qualité et le prix, fidélisez vos clients et renforcez votre présence commerciale.",
+        promptTemplate:
+          "Agis comme assistant commercial pour commerçant(e)s. Rédige une fiche produit attractive, un message promotionnel court pour clients locaux et diaspora, des arguments de vente honnêtes et un suivi simple des ventes en FCFA pour :"
+      },
+      {
+        id: "work_ngo_office",
+        badge: "Emploi, ONG & Bureaux",
+        title: "Activités Professionnelles, Bureautique, ONG & Insertion",
+        desc: "Préparez CV, lettres de motivation, entretiens, notes administratives, rapports d'activités, termes de référence et suivi opérationnel de bureau ou d'ONG.",
+        promptTemplate:
+          "Agis comme assistant administratif et professionnel (bureau, emploi, ONG). Rédige et structure ce document de manière claire, factuelle et professionnelle (rapport, note, candidature ou grille d'entretien) :"
+      },
+      {
+        id: "publics_diaspora",
+        badge: "Autres Publics & Diaspora",
+        title: "Encadrement Sur Mesure, Culture & Lien avec les 23 Provinces",
+        desc: "Adaptez l'apprentissage et les outils numériques à chaque profil, citoyen ou membre de la diaspora, dans un cadre respectueux, pratique et culturellement ancré.",
+        promptTemplate:
+          "Agis comme accompagnateur GIAT adapté à mon profil et à mon contexte (23 provinces du Tchad ou diaspora). Propose un parcours simple, pratique et respectueux de mes objectifs pour :"
+      }
+    ];
+
     const REGIONS_TCHAD_AND_DIASPORA = [
       "N'Djamena", "Bahr el Gazel", "Batha", "Borkou", "Chari-Baguirmi",
       "Ennedi-Est", "Ennedi-Ouest", "Guéra", "Hadjer-Lamis", "Kanem",
@@ -105,6 +196,8 @@
         navHome: "Accueil",
         navLive: "Canal Temps Réel",
         navChannels: "Meet / WhatsApp / BOTIM",
+        navAiHub: "Sites IA",
+        navSolutions: "Solutions & Hub",
         navKyc: "1. KYC",
         navPay: "2. Paiement 5000F",
         navCourses: "3. Cours (10 Jours)",
@@ -115,7 +208,7 @@
         modePresential: "En présentiel",
         heroBadge: "Académie Nationale d'Intelligence Artificielle • En Ligne 💻 ou En Présentiel",
         heroTitle: "« L'IA ne te remplacera pas. Celui qui maîtrise l'IA te remplacera. Forme-toi avec GIAT. »",
-        heroDesc: "Formation complète sur au moins 10 jours — en ligne 💻 ou en présentiel — ouverte à tous les publics des 23 provinces du Tchad et de la diaspora : élèves, étudiants et chercheurs, commerçant(e)s, emploi, ONG & bureau, entrepreneurs et autres publics.",
+        heroDesc: "Formation complète sur au moins 10 jours — en ligne 💻 ou en présentiel — ouverte à tous les publics des 23 provinces du Tchad et de la diaspora : élèves, étudiants et chercheurs, commerçant(e)s, emploi, ONG & bureau, entrepreneurs, autres publics, carrefour culturel et bibliothèques numériques.",
         ctaStart: "S'inscrire & Valider mon KYC",
         ctaChannels: "Accéder aux Canaux (Meet / WhatsApp / BOTIM)",
         ctaCourses: "Suivre les 10 Modules",
@@ -161,7 +254,7 @@
         ceoTitle: "Le PDG Fondateur",
         liveTitle: "Canal Interactif en Temps Réel & Assistance Automatisée GIAT",
         liveSub: "Suivez l'activité en direct et posez vos questions : l'assistant automatisé GIAT répond immédiatement à vos soucis.",
-        livePlaceholder: "Décrivez votre souci ou question (KYC, paiement 5000F, modules, attestation, Meet, WhatsApp, BOTIM)...",
+        livePlaceholder: "Décrivez votre souci ou question (KYC, paiement 5000F, modules, attestation, Meet, WhatsApp, BOTIM, IA, bibliothèques)...",
         liveSend: "Envoyer & Réponse Auto",
         channelsTitle: "Canaux de Formation Intégrés GIAT (Google Meet, WhatsApp, BOTIM)",
         channelsSub: "Après validation de votre KYC et paiement de 5 000 FCFA, ouvrez directement votre canal de formation dans l'application sans quitter GIAT.",
@@ -187,6 +280,8 @@
         navHome: "الرئيسية",
         navLive: "القناة المباشرة",
         navChannels: "Meet / واتساب / BOTIM",
+        navAiHub: "مواقع الذكاء",
+        navSolutions: "الحلول والمكتبات",
         navKyc: "١. KYC",
         navPay: "٢. الدفع 5000F",
         navCourses: "٣. الدروس (10 أيام)",
@@ -197,7 +292,7 @@
         modePresential: "حضوري",
         heroBadge: "الأكاديمية الوطنية للذكاء الاصطناعي • عن بُعد 💻 أو حضوري",
         heroTitle: "« الذكاء الاصطناعي لن يستبدلك. الشخص الذي يتقن الذكاء الاصطناعي هو من سيستبدلك. تدرب مع GIAT. »",
-        heroDesc: "تكوين متكامل لمدة لا تقل عن 10 أيام — عن بُعد 💻 أو حضورياً — لجميع الفئات في الولايات الـ 23 بتشاد والمهجر: التلاميذ، الطلاب والباحثون، التجار والتاجرات، التوظيف والمنظمات والمكاتب، رواد الأعمال وباقي الفئات.",
+        heroDesc: "تكوين متكامل لمدة لا تقل عن 10 أيام — عن بُعد 💻 أو حضورياً — لجميع الفئات في الولايات الـ 23 بتشاد والمهجر، مع ملتقى ثقافي ومركز للمكتبات الرقمية.",
         ctaStart: "التسجيل وتأكيد KYC",
         ctaChannels: "قنوات التكوين (Meet / واتساب / BOTIM)",
         ctaCourses: "متابعة الوحدات الـ 10",
@@ -243,7 +338,7 @@
         ceoTitle: "الرئيس المدير العام المؤسس",
         liveTitle: "القناة التفاعلية المباشرة والمساعدة الآلية GIAT",
         liveSub: "تابع النشاط المباشر واطرح مشكلتك أو سؤالك ليقدم لك النظام إجابة فورية تلقائية.",
-        livePlaceholder: "اكتب سؤالك أو مشكلتك (KYC، الدفع 5000F، الوحدات، الشهادة، Meet، واتساب، BOTIM)...",
+        livePlaceholder: "اكتب سؤالك أو مشكلتك (KYC، الدفع 5000F، الوحدات، الشهادة، Meet، واتساب، BOTIM، الذكاء الاصطناعي، المكتبات)...",
         liveSend: "إرسال ورد آلي",
         channelsTitle: "قنوات التكوين المدمجة في GIAT (Google Meet، واتساب، BOTIM)",
         channelsSub: "بعد إتمام KYC وتأكيد الدفع (5,000 فرنك)، افتح قناة التكوين داخل المنصة وابدأ التدريب دون مغادرة التطبيق.",
@@ -269,6 +364,8 @@
         navHome: "Home",
         navLive: "Live Channel",
         navChannels: "Meet / WhatsApp / BOTIM",
+        navAiHub: "AI Sites",
+        navSolutions: "Solutions & Hub",
         navKyc: "1. KYC",
         navPay: "2. Pay 5000F",
         navCourses: "3. Courses (10 Days)",
@@ -279,7 +376,7 @@
         modePresential: "In-person",
         heroBadge: "National Academy of Artificial Intelligence • Online 💻 or In-Person",
         heroTitle: "\"AI will not replace you. Someone who masters AI will replace you. Train with GIAT.\"",
-        heroDesc: "Complete at least 10-day training — online 💻 or in-person — designed for all audiences across Chad's 23 provinces and the diaspora: school students, university students & researchers, merchants, jobs / NGOs & office, entrepreneurs, and other publics.",
+        heroDesc: "Complete at least 10-day training — online 💻 or in-person — across Chad's 23 provinces and the diaspora, plus a cultural crossroads and digital libraries hub.",
         ctaStart: "Register & Validate KYC",
         ctaChannels: "Training Channels (Meet / WhatsApp / BOTIM)",
         ctaCourses: "Open the 10 Modules",
@@ -325,7 +422,7 @@
         ceoTitle: "Founder & CEO",
         liveTitle: "Real-Time Interactive Channel & Automated GIAT Helpdesk",
         liveSub: "Follow live activity and post your issue or question for an instant automated GIAT response.",
-        livePlaceholder: "Describe your issue or question (KYC, 5000F payment, modules, certificate, Meet, WhatsApp, BOTIM)...",
+        livePlaceholder: "Describe your issue or question (KYC, 5000F payment, modules, certificate, Meet, WhatsApp, BOTIM, AI sites, libraries)...",
         liveSend: "Post & Auto-Reply",
         channelsTitle: "Embedded GIAT Training Channels (Google Meet, WhatsApp, BOTIM)",
         channelsSub: "Once KYC and the 5,000 FCFA payment are confirmed, open your training channel right inside GIAT without leaving the app.",
@@ -335,7 +432,7 @@
         addModTitle: "Add a New Course Module (10+ Days)",
         addModDay: "Day (e.g., Day 11)",
         addModNameFr: "Module Title (French)",
-        addModNameAr: "عنوان الوحدة (العربية)",
+        addModNameAr: "عنوان الوحدة (بالعربية)",
         addModNameEn: "Module Title (English) *",
         addModContent: "Detailed module content *",
         addModBtn: "Add module to curriculum",
@@ -601,6 +698,12 @@
 
     function generateAutomatedSupportReply(rawText, lang) {
       const q = (rawText || "").toLowerCase();
+      if (q.includes("chatgpt") || q.includes("gemini") || q.includes("meta") || q.includes("perplexity") || q.includes("ia")) {
+        return "🤖 Réponse Auto GIAT (Sites Officiels IA) : Utilisez l'onglet « Sites IA » pour ouvrir ChatGPT, Gemini, Meta AI, Perplexity, Claude ou Copilot selon votre besoin, tout en appliquant les méthodes apprises dans les 10 modules GIAT.";
+      }
+      if (q.includes("bibliothèque") || q.includes("culture") || q.includes("livre") || q.includes("مكتبة") || q.includes("ثقاف")) {
+        return "🤖 Réponse Auto GIAT (Carrefour Culturel & Bibliothèques Numériques) : Rendez-vous dans l'onglet « Solutions & Hub » pour accéder aux bibliothèques numériques (Open Library, Wikisource, DOAJ, Gallica, Gutenberg, UNESCO) et aux solutions dédiées à chaque profil.";
+      }
       if (q.includes("meet") || q.includes("whatsapp") || q.includes("botim") || q.includes("canal") || q.includes("واتساب")) {
         if (lang === "ar") {
           return "🤖 رد آلي GIAT (قنوات التكوين): بعد إتمام KYC وتأكيد الدفع (5,000 FCFA)، افتح تبويب «Meet / واتساب / BOTIM» واضغط على القناة المطلوبة لبدء التدريب مباشرة داخل المنصة دون مغادرتها.";
@@ -619,7 +722,7 @@
       if (q.includes("module") || q.includes("cours") || q.includes("attestation") || q.includes("certificat") || q.includes("شهادة")) {
         return "🤖 Réponse Auto GIAT (Cours & Attestation) : Validez chaque module après le quiz pour le cocher (✅). Une fois les 10 modules complétés, votre attestation avec photo, numéro, QR Code, cachet officiel et signature du PDG s'active automatiquement.";
       }
-      return "🤖 Réponse Auto GIAT : Votre message (« " + rawText + " ») est pris en compte. Indiquez votre sujet (KYC, paiement 5000F, 10 modules, attestation, Google Meet, WhatsApp ou BOTIM) pour une aide immédiate.";
+      return "🤖 Réponse Auto GIAT : Votre message (« " + rawText + " ») est pris en compte. Indiquez votre sujet (KYC, paiement 5000F, 10 modules, attestation, Meet, WhatsApp, BOTIM, Sites IA ou Bibliothèques) pour une aide immédiate.";
     }
 
     function App() {
@@ -631,7 +734,7 @@
 
       const [user, setUser] = useState(() => {
         try {
-          const saved = localStorage.getItem("giat_user_v9");
+          const saved = localStorage.getItem("giat_user_v10");
           return saved ? { ...DEFAULT_USER, ...JSON.parse(saved) } : DEFAULT_USER;
         } catch {
           return DEFAULT_USER;
@@ -640,7 +743,7 @@
 
       const [allCandidates, setAllCandidates] = useState(() => {
         try {
-          const saved = localStorage.getItem("giat_all_candidates_v9");
+          const saved = localStorage.getItem("giat_all_candidates_v10");
           return saved ? JSON.parse(saved) : [];
         } catch {
           return [];
@@ -687,7 +790,7 @@
                   author: "GIAT Tchad",
                   region: "N'Djamena",
                   type: "system",
-                  text: "Bienvenue sur le Canal Temps Réel GIAT ! 10+ jours de formation en ligne 💻 ou en présentiel • 23 Provinces & Diaspora • Canaux Meet, WhatsApp & BOTIM intégrés.",
+                  text: "Bienvenue sur le Canal Temps Réel GIAT ! 10+ jours de formation en ligne 💻 ou en présentiel • 23 Provinces & Diaspora • Canaux Meet, WhatsApp & BOTIM, Sites IA & Bibliothèques Numériques.",
                   time: "En direct"
                 }
               ];
@@ -700,10 +803,10 @@
       const [notifications, setNotifications] = useState([
         {
           id: "N-1",
-          text: "Plateforme GIAT prête : programme d'au moins 10 jours en ligne 💻 ou en présentiel pour les 23 provinces et la diaspora, avec canaux Google Meet, WhatsApp et BOTIM intégrés.",
+          text: "Plateforme GIAT enrichie : accès direct aux sites officiels des IA (ChatGPT, Gemini, Meta AI, Perplexity...), solutions par profil et Hub des Bibliothèques Numériques & Culture.",
           time: "Maintenant",
           read: false,
-          tab: "channels"
+          tab: "solutions"
         }
       ]);
       const [notifOpen, setNotifOpen] = useState(false);
@@ -711,6 +814,11 @@
       const [voiceState, setVoiceState] = useState("idle");
       const [selectedModule, setSelectedModule] = useState(1);
       const [quizChoice, setQuizChoice] = useState(null);
+
+      // Solution builder state
+      const [activeSolutionId, setActiveSolutionId] = useState("students_researchers");
+      const [solutionInput, setSolutionInput] = useState("");
+      const [solutionDraft, setSolutionDraft] = useState("");
 
       // Admin module builder form
       const [newDayLabel, setNewDayLabel] = useState("Jour 11 / Day 11");
@@ -785,11 +893,11 @@
       }, [sbConfig.url, sbConfig.anonKey]);
 
       useEffect(() => {
-        localStorage.setItem("giat_user_v9", JSON.stringify(user));
+        localStorage.setItem("giat_user_v10", JSON.stringify(user));
       }, [user]);
 
       useEffect(() => {
-        localStorage.setItem("giat_all_candidates_v9", JSON.stringify(allCandidates));
+        localStorage.setItem("giat_all_candidates_v10", JSON.stringify(allCandidates));
       }, [allCandidates]);
 
       useEffect(() => {
@@ -926,7 +1034,6 @@
         return payload;
       };
 
-      // Admin actions: approve KYC, confirm payment, issue certificate, reset tasks
       const adminApproveKyc = async (cand) => {
         const updated = { ...cand, kycStatus: "verified" };
         setAllCandidates((prev) => prev.map((c) => (c.id === cand.id ? updated : c)));
@@ -968,7 +1075,6 @@
         notify(`Certificat ${certNumber} délivré à ${cand.fullName}.`, "cert", true);
       };
 
-      // Réinitialisation des tâches (modules validés & certificat associé) pour mise à jour
       const adminResetTasks = (cand) => {
         const updated = {
           ...cand,
@@ -1175,6 +1281,23 @@
         notify(`Canal ${label} activé dans l'application. Vous pouvez démarrer votre formation immédiatement.`, "channels", true);
       };
 
+      const handleGenerateSolutionPlan = (e) => {
+        e.preventDefault();
+        const sol = PROFILE_SOLUTIONS.find((s) => s.id === activeSolutionId) || PROFILE_SOLUTIONS[0];
+        const topic = solutionInput.trim() || "mon objectif principal";
+        const generated = [
+          `Profil : ${sol.badge} • Région : ${user.region || "Tchad / Diaspora"}`,
+          `Objectif : ${topic}`,
+          "",
+          "1. Cadrage & Prérequis : Clarifier le besoin réel, les ressources disponibles et le calendrier.",
+          "2. Exécution Pratique : Appliquer la méthode pas à pas et vérifier la fiabilité des sources / chiffres.",
+          "3. Résultat Visé & Suivi : Mesurer l'avancement de façon réaliste et ajuster avec les outils IA ou bibliothèques GIAT.",
+          "",
+          `Prompt prêt à copier vers ChatGPT / Gemini / Perplexity :\n${sol.promptTemplate} ${topic}`
+        ].join("\n");
+        setSolutionDraft(generated);
+      };
+
       const progressPct = Math.round(((user.completedModules?.length || 0) / allModules.length) * 100);
 
       const audienceLabel = useMemo(() => {
@@ -1258,6 +1381,22 @@
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 relative">
+                {/* Quick Official AI Redirect Buttons */}
+                <div className="hidden xl:flex items-center gap-1 bg-[#001b47] px-2 py-1 rounded-lg border border-white/15 text-[11px] font-bold">
+                  <span className="text-amber-300">IA :</span>
+                  {OFFICIAL_AI_PLATFORMS.slice(0, 4).map((ai) => (
+                    <a
+                      key={ai.name}
+                      href={ai.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-1.5 py-0.5 rounded hover:bg-[#FECB00] hover:text-[#002664] transition"
+                    >
+                      {ai.name} ↗
+                    </a>
+                  ))}
+                </div>
+
                 {/* Language Switcher */}
                 <div className="flex rounded-lg bg-[#001b47] p-0.5 border border-white/20 text-[11px] font-extrabold">
                   {[
@@ -1347,6 +1486,8 @@
               <div className="max-w-7xl mx-auto px-2 py-1.5 flex items-center gap-1 text-xs font-semibold whitespace-nowrap">
                 {[
                   { id: "home", label: `🏠 ${t.navHome}` },
+                  { id: "ai_hub", label: `🤖 ${t.navAiHub}` },
+                  { id: "solutions", label: `🎯 ${t.navSolutions}` },
                   { id: "live", label: `📡 ${t.navLive} (${liveFeed.length})` },
                   { id: "channels", label: `🎥 ${t.navChannels}` },
                   { id: "kyc", label: `${t.navKyc} ${isKycOk ? "✅" : ""}` },
@@ -1392,6 +1533,22 @@
                     {t.heroDesc}
                   </p>
 
+                  {/* Quick official AI redirect strip */}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-xs font-extrabold text-amber-300">Sites officiels IA :</span>
+                    {OFFICIAL_AI_PLATFORMS.map((ai) => (
+                      <a
+                        key={ai.name}
+                        href={ai.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1 rounded-lg bg-white/15 hover:bg-[#FECB00] hover:text-[#002664] text-white text-xs font-extrabold transition"
+                      >
+                        {ai.name} ↗
+                      </a>
+                    ))}
+                  </div>
+
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <span className="text-xs font-bold text-amber-200">{t.studyMode}</span>
                     <button
@@ -1422,16 +1579,16 @@
                       🚀 {t.ctaStart}
                     </button>
                     <button
+                      onClick={() => setActiveTab("solutions")}
+                      className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
+                    >
+                      🎯 Solutions, Culture & Bibliothèques
+                    </button>
+                    <button
                       onClick={() => handleOpenTrainingChannel("meet")}
                       className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/30"
                     >
                       🎥 {t.ctaChannels}
-                    </button>
-                    <button
-                      onClick={() => setActiveTab("courses")}
-                      className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
-                    >
-                      📚 {t.ctaCourses}
                     </button>
                   </div>
                 </section>
@@ -1472,6 +1629,172 @@
                       >
                         {reg}
                       </button>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            )}
+
+            {/* ==================== OFFICIAL AI PLATFORMS REDIRECT HUB ==================== */}
+            {activeTab === "ai_hub" && (
+              <div className="space-y-6">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-2">
+                  <h2 className="text-xl font-extrabold text-slate-900">
+                    🤖 Accès Direct aux Sites Officiels des IA
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Cliquez sur un bouton pour ouvrir la plateforme officielle correspondante et appliquer les méthodes GIAT dans vos études, projets, commerces ou activités professionnelles.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {OFFICIAL_AI_PLATFORMS.map((ai) => (
+                    <div
+                      key={ai.name}
+                      className="bg-white rounded-2xl p-5 border shadow-sm flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="text-base font-extrabold text-[#002664]">{ai.name}</div>
+                        <p className="text-xs text-slate-600 leading-relaxed">{ai.desc}</p>
+                      </div>
+                      <a
+                        href={ai.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#002664] hover:bg-blue-900 text-[#FECB00] font-extrabold text-xs transition"
+                      >
+                        Ouvrir {ai.name} ↗
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ==================== SOLUTIONS BY PROFILE + CULTURAL & DIGITAL LIBRARIES HUB ==================== */}
+            {activeTab === "solutions" && (
+              <div className="space-y-8">
+                {/* Solutions for every audience */}
+                <section className="bg-white rounded-2xl p-6 shadow-sm border space-y-5">
+                  <div>
+                    <h2 className="text-xl font-extrabold text-slate-900">
+                      🎯 Solutions Pratiques par Profil & Besoin
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                      Sélectionnez votre profil pour préparer une démarche claire, structurée et adaptée à vos objectifs.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {PROFILE_SOLUTIONS.map((sol) => (
+                      <button
+                        key={sol.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveSolutionId(sol.id);
+                          setSolutionDraft("");
+                        }}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+                          activeSolutionId === sol.id
+                            ? "bg-[#002664] text-white border-[#002664]"
+                            : "bg-slate-50 text-slate-800 border-slate-200 hover:border-[#002664]"
+                        }`}
+                      >
+                        {sol.badge}
+                      </button>
+                    ))}
+                  </div>
+
+                  {(() => {
+                    const currentSol =
+                      PROFILE_SOLUTIONS.find((s) => s.id === activeSolutionId) || PROFILE_SOLUTIONS[0];
+                    return (
+                      <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border space-y-4">
+                        <div className="space-y-1">
+                          <div className="text-xs font-extrabold text-[#002664] uppercase">
+                            {currentSol.badge}
+                          </div>
+                          <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                            {currentSol.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            {currentSol.desc}
+                          </p>
+                        </div>
+
+                        <form onSubmit={handleGenerateSolutionPlan} className="space-y-3 text-xs sm:text-sm">
+                          <input
+                            type="text"
+                            value={solutionInput}
+                            onChange={(e) => setSolutionInput(e.target.value)}
+                            placeholder="Ex : sujet d'examen/mémoire, projet en FCFA, fiche produit/marché, rapport ONG/bureau, besoin diaspora..."
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                          />
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="submit"
+                              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs"
+                            >
+                              Générer mon cadre & prompt prêt à l'emploi
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab("ai_hub")}
+                              className="px-4 py-2.5 rounded-xl bg-[#002664] text-[#FECB00] font-extrabold text-xs"
+                            >
+                              Aller vers les Sites IA ↗
+                            </button>
+                          </div>
+                        </form>
+
+                        {solutionDraft && (
+                          <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs whitespace-pre-wrap leading-relaxed overflow-x-auto">
+                            {solutionDraft}
+                          </pre>
+                        )}
+                      </div>
+                    );
+                  })()}
+                </section>
+
+                {/* Cultural Crossroads & Digital Libraries Hub */}
+                <section className="bg-white rounded-2xl p-6 shadow-sm border space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="text-xs font-extrabold text-amber-700 uppercase">
+                        Carrefour Culturel & Hub des Bibliothèques Numériques
+                      </div>
+                      <h2 className="text-xl font-extrabold text-slate-900">
+                        📚 Bibliothèques Numériques, Savoirs & Ressources Culturelles
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        Un espace ouvert réunissant des bibliothèques numériques et des ressources culturelles au service des apprenants des 23 provinces du Tchad et de la diaspora.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {DIGITAL_LIBRARIES_HUB.map((lib) => (
+                      <div
+                        key={lib.name}
+                        className="p-4 rounded-2xl border bg-slate-50/70 flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-1">
+                          <div className="text-[11px] font-extrabold text-emerald-700 uppercase">
+                            {lib.category}
+                          </div>
+                          <div className="font-extrabold text-base text-[#002664]">{lib.name}</div>
+                          <p className="text-xs text-slate-700 leading-relaxed">{lib.desc}</p>
+                        </div>
+                        <a
+                          href={lib.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white hover:bg-[#FECB00] text-[#002664] border font-extrabold text-xs transition"
+                        >
+                          Consulter {lib.name} ↗
+                        </a>
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -1853,7 +2176,7 @@
                     </div>
                   </div>
 
-                  {/* Selfie photo selected from phone storage (no camera capture attribute) */}
+                  {/* Selfie photo selected from phone storage */}
                   <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2">
                     <label className="block text-xs font-extrabold text-emerald-950">{t.selfie}</label>
                     <input
@@ -2149,7 +2472,6 @@
                     </h1>
                   </div>
 
-                  {/* Learner selfie photo inserted cleanly on the certificate */}
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-5 max-w-3xl mx-auto">
                     {user.selfiePhoto && (
                       <img
@@ -2188,7 +2510,6 @@
                       />
                     </div>
 
-                    {/* Seal of GIAT on top, CEO signature directly underneath */}
                     <div className="flex flex-col items-center justify-center space-y-1">
                       {user.certNumber ? (
                         <>
@@ -2588,13 +2909,13 @@
                   <strong className="text-white">GIAT — Gombo Intelligence Artificielle Tchad</strong> • {modeLabel} • PDG Mahamat Gombo Abakar
                 </span>
               </div>
-              <div className="flex items-center gap-3">
-                <button onClick={() => handleOpenTrainingChannel("meet")} className="text-emerald-400 hover:underline font-bold">
-                  🎥 Meet / WhatsApp / BOTIM
+              <div className="flex flex-wrap items-center gap-3">
+                <button onClick={() => setActiveTab("ai_hub")} className="text-amber-300 hover:underline font-bold">
+                  🤖 Sites IA
                 </button>
                 <span>•</span>
-                <button onClick={() => setActiveTab("live")} className="text-amber-400 hover:underline font-bold">
-                  📡 {t.navLive}
+                <button onClick={() => setActiveTab("solutions")} className="text-emerald-400 hover:underline font-bold">
+                  🎯 Solutions & Bibliothèques
                 </button>
                 <span>•</span>
                 <button onClick={() => setActiveTab("admin")} className="text-white hover:underline font-bold">
