@@ -69,6 +69,192 @@
       { name: "Copilot", desc: "Productivité bureautique, tableaux, présentations & code", url: "https://copilot.microsoft.com/" }
     ];
 
+    const OFFICIAL_ECOMMERCE_PLATFORMS = [
+      {
+        name: "Alibaba",
+        badge: { fr: "B2B / Gros", ar: "جملة / مصانع", en: "B2B / Wholesale" },
+        desc: {
+          fr: "Achat en gros directement auprès des fabricants et fournisseurs internationaux.",
+          ar: "الشراء بالجملة مباشرة من المصانع والموردين الدوليين.",
+          en: "Wholesale sourcing directly from international manufacturers and suppliers."
+        },
+        url: "https://www.alibaba.com/"
+      },
+      {
+        name: "Amazon",
+        badge: { fr: "Mondial", ar: "عالمي", en: "Global" },
+        desc: {
+          fr: "Équipements, livres, high-tech et produits de grandes marques internationales.",
+          ar: "معدات وكتب وتكنولوجيا ومنتجات من علامات تجارية عالمية كبرى.",
+          en: "Equipment, books, tech, and major international brand products."
+        },
+        url: "https://www.amazon.com/"
+      },
+      {
+        name: "AliExpress",
+        badge: { fr: "Détail / Import", ar: "مفرق / استيراد", en: "Retail / Import" },
+        desc: {
+          fr: "Commandes à l'unité ou en petits lots : électronique, accessoires et outillage.",
+          ar: "طلبات بالقطعة أو بكميات صغيرة: إلكترونيات وإكسسوارات ومعدات.",
+          en: "Single-item or small-batch orders: electronics, accessories, and tools."
+        },
+        url: "https://www.aliexpress.com/"
+      },
+      {
+        name: "Pinduoduo",
+        badge: { fr: "Achats Groupés Chine", ar: "شراء جماعي الصين", en: "China Group Buy" },
+        desc: {
+          fr: "Plateforme d'achats à prix compétitifs en Chine (idéal avec un transitaire / groupeur).",
+          ar: "منصة شراء بأسعار تنافسية في الصين (مناسبة مع وكيل شحن أو تجميع).",
+          en: "Competitive China shopping platform (ideal paired with a freight forwarder)."
+        },
+        url: "https://www.pinduoduo.com/"
+      },
+      {
+        name: "SHEIN",
+        badge: { fr: "Mode & Accessoires", ar: "أزياء وإكسسوارات", en: "Fashion & Accessories" },
+        desc: {
+          fr: "Vêtements, chaussures, sacs et accessoires pour boutiques et revendeurs.",
+          ar: "ملابس وأحذية وحقائب وإكسسوارات للمتاجر والبائعين.",
+          en: "Clothing, shoes, bags, and accessories for shops and resellers."
+        },
+        url: "https://www.shein.com/"
+      },
+      {
+        name: "1688.com",
+        badge: { fr: "Grossistes Chine", ar: "تجار جملة الصين", en: "China Wholesalers" },
+        desc: {
+          fr: "Grossistes domestiques en Chine pour les commerçants et importateurs professionnels.",
+          ar: "تجار الجملة المحليون في الصين للتجار والمستوردين المحترفين.",
+          en: "Domestic Chinese wholesalers for merchants and professional importers."
+        },
+        url: "https://www.1688.com/"
+      }
+    ];
+
+    const ECOMMERCE_I18N = {
+      fr: {
+        title: "🛒 Espace E-Commerce International, Fret, Douane & Administration Publique 💱",
+        subtitle: "Accédez aux sites officiels, convertissez vos prix en FCFA (XAF), estimez le fret et la douane et préparez vos dossiers pour les institutions de la République.",
+        localityLabel: "Localité précise du commerçant (Province / Diaspora)",
+        localityPlaceholder: "Ex : Quartier Farcha, N'Djamena / Moundou / Abéché / Sarh / Diaspora...",
+        regionLabel: "Province ou Diaspora",
+        converterTitle: "💱 Convertisseur de Devises (XAF / USD / CNY / EUR)",
+        amountLabel: "Montant",
+        fromLabel: "De",
+        toLabel: "Vers",
+        swapBtn: "⇄ Inverser",
+        rateOnline: "Taux mis à jour en temps réel.",
+        rateOffline: "Mode local : taux indicatifs appliqués.",
+        platformsTitle: "🌍 Sites Officiels d'E-Commerce",
+        openSite: "Ouvrir le site officiel",
+        merchantOrderTitle: "📦 Préparer la Fiche d'Achat du Commerçant",
+        itemPlaceholder: "Désignation de la marchandise (ex : téléphones, vêtements, équipements solaires...)",
+        qtyLabel: "Quantité",
+        unitPriceLabel: "Prix unitaire",
+        generateOrderBtn: "Générer la fiche d'achat localisée",
+        freightTitle: "🚢 Calcul Automatique des Frais de Fret & Douane (Estimation en FCFA / XAF)",
+        freightModeLabel: "Mode de fret / transport",
+        freightAir: "Fret Aérien (rapide • 8 500 FCFA/kg)",
+        freightSeaGroupage: "Fret Maritime + Groupage / Transitaire (économique • 3 200 FCFA/kg)",
+        freightExpress: "Colis Express / Prioritaire (11 000 FCFA/kg)",
+        weightLabel: "Poids estimé (kg)",
+        customsRateLabel: "Régime / Catégorie douanière",
+        customsStandard: "Standard commercial (20% droits & taxes estimés)",
+        customsEquipment: "Équipements / Informatique / Éducation (10% estimés)",
+        customsLuxury: "Produits finis / Mode / Divers (28% estimés)",
+        generateFreightBtn: "Calculer Fret & Douane automatiques",
+        publicAdminTitle: "🏛️ Administration Publique & Institutions de la République",
+        publicAdminDesc: "Préparez vos notes de présentation, bordereaux de fournitures, propositions techniques ou demandes officielles destinées aux ministères, directions générales, collectivités ou établissements publics.",
+        institutionLabel: "Institution / Ministère / Administration visée",
+        institutionPlaceholder: "Ex : Ministère de l'Éducation, Direction Générale, Commune, Établissement public...",
+        subjectLabel: "Objet / Référence du dossier administratif",
+        subjectPlaceholder: "Ex : Fourniture de matériels numériques, formation IA, dossier administratif...",
+        generateAdminBtn: "Générer le brouillon administratif officiel",
+        tipText: "Astuce commerçants & institutions : les montants de fret et de douane affichés sont des estimations indicatives en FCFA à vérifier selon la nomenclature tarifaire, le poids réel et les formalités en vigueur."
+      },
+      ar: {
+        title: "🛒 بوابة التجارة الإلكترونية، الشحن والجمارك، والإدارة العمومية 💱",
+        subtitle: "ادخل إلى المواقع الرسمية وحوّل الأسعار إلى الفرنك الأفريقي (XAF) واحسب الشحن والجمارك وجهّز ملفاتك لمؤسسات الجمهورية.",
+        localityLabel: "الموقع الدقيق للتاجر (الولاية / الحي / المهجر)",
+        localityPlaceholder: "مثال: أنجمينا / موندو / أبشي / سار / المهجر...",
+        regionLabel: "الولاية أو المهجر",
+        converterTitle: "💱 محول العملات (XAF / USD / CNY / EUR)",
+        amountLabel: "المبلغ",
+        fromLabel: "من",
+        toLabel: "إلى",
+        swapBtn: "⇄ عكس",
+        rateOnline: "تم تحديث الأسعار مباشرة.",
+        rateOffline: "الوضع المحلي: تم تطبيق أسعار تقديرية.",
+        platformsTitle: "🌍 المواقع الرسمية للتجارة الإلكترونية",
+        openSite: "فتح الموقع الرسمي",
+        merchantOrderTitle: "📦 تجهيز بطاقة شراء التاجر",
+        itemPlaceholder: "اسم البضاعة (مثال: هواتف، ملابس، معدات طاقة شمسية...)",
+        qtyLabel: "الكمية",
+        unitPriceLabel: "سعر الوحدة",
+        generateOrderBtn: "إنشاء بطاقة الشراء حسب المنطقة",
+        freightTitle: "🚢 الحساب التلقائي لتكاليف الشحن والجمارك (تقدير بالفرنك الأفريقي)",
+        freightModeLabel: "نمط الشحن / النقل",
+        freightAir: "شحن جوي (سريع • 8,500 فرنك/كغ)",
+        freightSeaGroupage: "شحن بحري وتجميع / وكيل شحن (اقتصادي • 3,200 فرنك/كغ)",
+        freightExpress: "طرد سريع (11,000 فرنك/كغ)",
+        weightLabel: "الوزن التقديري (كغ)",
+        customsRateLabel: "الفئة الجمركية",
+        customsStandard: "تجاري قياسي (تقدير 20% رسوم وضرائب)",
+        customsEquipment: "تجهيزات / معلوماتية / تعليم (تقدير 10%)",
+        customsLuxury: "سلع جاهزة / أزياء / متنوع (تقدير 28%)",
+        generateFreightBtn: "حساب الشحن والجمارك تلقائياً",
+        publicAdminTitle: "🏛️ الإدارة العمومية ومؤسسات الجمهورية",
+        publicAdminDesc: "جهّز مذكرات العرض وكشوف التجهيزات والعروض الفنية أو الطلبات الرسمية الموجهة إلى الوزارات والمديريات العامة والجماعات والمؤسسات العمومية.",
+        institutionLabel: "المؤسسة / الوزارة / الإدارة المعنية",
+        institutionPlaceholder: "مثال: وزارة التربية، مديرية عامة، بلدية، مؤسسة عمومية...",
+        subjectLabel: "موضوع / مرجع الملف الإداري",
+        subjectPlaceholder: "مثال: توريد معدات رقمية، تكوين في الذكاء الاصطناعي، ملف إداري...",
+        generateAdminBtn: "إنشاء مسودة الملف الإداري الرسمي",
+        tipText: "نصيحة للتجار والمؤسسات: قيم الشحن والجمارك المعروضة تقديرية بالفرنك الأفريقي وتُراجع وفق التعرفة والوزن الفعلي والإجراءات المعمول بها."
+      },
+      en: {
+        title: "🛒 International E-Commerce, Freight, Customs & Public Administration 💱",
+        subtitle: "Open official sites, convert prices to XAF, estimate freight and customs, and draft files for Republic institutions.",
+        localityLabel: "Merchant exact locality (Province / Town / Diaspora)",
+        localityPlaceholder: "E.g.: N'Djamena / Moundou / Abéché / Sarh / Diaspora...",
+        regionLabel: "Province or Diaspora",
+        converterTitle: "💱 Currency Converter (XAF / USD / CNY / EUR)",
+        amountLabel: "Amount",
+        fromLabel: "From",
+        toLabel: "To",
+        swapBtn: "⇄ Swap",
+        rateOnline: "Live exchange rates updated.",
+        rateOffline: "Local mode: indicative rates applied.",
+        platformsTitle: "🌍 Official E-Commerce Websites",
+        openSite: "Open official site",
+        merchantOrderTitle: "📦 Prepare Merchant Purchase Sheet",
+        itemPlaceholder: "Goods description (e.g., phones, garments, solar gear...)",
+        qtyLabel: "Quantity",
+        unitPriceLabel: "Unit price",
+        generateOrderBtn: "Generate localized purchase sheet",
+        freightTitle: "🚢 Automatic Freight & Customs Calculator (XAF Estimate)",
+        freightModeLabel: "Freight / shipping mode",
+        freightAir: "Air Freight (fast • 8,500 XAF/kg)",
+        freightSeaGroupage: "Sea + Consolidation / Forwarder (economy • 3,200 XAF/kg)",
+        freightExpress: "Express Parcel (11,000 XAF/kg)",
+        weightLabel: "Estimated weight (kg)",
+        customsRateLabel: "Customs category",
+        customsStandard: "Standard commercial (est. 20% duties & taxes)",
+        customsEquipment: "Equipment / IT / Education (est. 10%)",
+        customsLuxury: "Finished goods / Fashion / Misc. (est. 28%)",
+        generateFreightBtn: "Calculate Freight & Customs automatically",
+        publicAdminTitle: "🏛️ Public Administration & Institutions of the Republic",
+        publicAdminDesc: "Prepare presentation notes, supply schedules, technical proposals, or official submissions for ministries, directorates, local authorities, or public bodies.",
+        institutionLabel: "Target Institution / Ministry / Administration",
+        institutionPlaceholder: "E.g.: Ministry, General Directorate, Municipality, Public Institution...",
+        subjectLabel: "Subject / Reference of the administrative file",
+        subjectPlaceholder: "E.g.: Digital equipment supply, AI training, administrative file...",
+        generateAdminBtn: "Generate official administrative draft",
+        tipText: "Merchant & institution tip: freight and customs figures shown are indicative XAF estimates to confirm against tariff schedules, actual weight, and current procedures."
+      }
+    };
+
     const DIGITAL_LIBRARIES_HUB = [
       {
         name: "Open Library",
@@ -197,6 +383,7 @@
         navLive: "Canal Temps Réel",
         navChannels: "Meet / WhatsApp / BOTIM",
         navAiHub: "Sites IA",
+        navEcommerce: "E-Commerce",
         navSolutions: "Solutions & Hub",
         navKyc: "1. KYC",
         navPay: "2. Paiement 5000F",
@@ -281,6 +468,7 @@
         navLive: "القناة المباشرة",
         navChannels: "Meet / واتساب / BOTIM",
         navAiHub: "مواقع الذكاء",
+        navEcommerce: "التجارة الإلكترونية",
         navSolutions: "الحلول والمكتبات",
         navKyc: "١. KYC",
         navPay: "٢. الدفع 5000F",
@@ -356,7 +544,7 @@
         markAllRead: "قراءة الكل"
       },
       en: {
-        brandTitle: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGEAPPRENTISSAGE TECHNOLOGIQUE",
+        brandTitle: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE TECHNOLOGIQUE",
         brandSub: "CEO Mahamat Gombo Abakar • 10+ Days • Online 💻 or In-Person • 23 Provinces & Diaspora",
         local: "Local Mode",
         supabase: "Supabase",
@@ -365,6 +553,7 @@
         navLive: "Live Channel",
         navChannels: "Meet / WhatsApp / BOTIM",
         navAiHub: "AI Sites",
+        navEcommerce: "E-Commerce",
         navSolutions: "Solutions & Hub",
         navKyc: "1. KYC",
         navPay: "2. Pay 5000F",
@@ -698,6 +887,12 @@
 
     function generateAutomatedSupportReply(rawText, lang) {
       const q = (rawText || "").toLowerCase();
+      if (q.includes("douane") || q.includes("fret") || q.includes("ministère") || q.includes("administration") || q.includes("république")) {
+        return "🤖 Réponse Auto GIAT (Fret, Douane & Administration Publique) : Ouvrez l'onglet « E-Commerce » pour calculer automatiquement l'estimation des frais de fret et de douane en FCFA et préparer vos dossiers pour les institutions de la République.";
+      }
+      if (q.includes("alibaba") || q.includes("amazon") || q.includes("aliexpress") || q.includes("pinduoduo") || q.includes("shein") || q.includes("1688") || q.includes("devise") || q.includes("fcfa") || q.includes("e-commerce")) {
+        return "🤖 Réponse Auto GIAT (E-Commerce & Devises 💱) : Ouvrez l'onglet « E-Commerce » pour accéder aux sites officiels (Alibaba, Amazon, AliExpress, Pinduoduo, SHEIN, 1688), convertir les montants en FCFA (XAF) et préparer vos fiches d'achat depuis votre localité.";
+      }
       if (q.includes("chatgpt") || q.includes("gemini") || q.includes("meta") || q.includes("perplexity") || q.includes("ia")) {
         return "🤖 Réponse Auto GIAT (Sites Officiels IA) : Utilisez l'onglet « Sites IA » pour ouvrir ChatGPT, Gemini, Meta AI, Perplexity, Claude ou Copilot selon votre besoin, tout en appliquant les méthodes apprises dans les 10 modules GIAT.";
       }
@@ -722,12 +917,13 @@
       if (q.includes("module") || q.includes("cours") || q.includes("attestation") || q.includes("certificat") || q.includes("شهادة")) {
         return "🤖 Réponse Auto GIAT (Cours & Attestation) : Validez chaque module après le quiz pour le cocher (✅). Une fois les 10 modules complétés, votre attestation avec photo, numéro, QR Code, cachet officiel et signature du PDG s'active automatiquement.";
       }
-      return "🤖 Réponse Auto GIAT : Votre message (« " + rawText + " ») est pris en compte. Indiquez votre sujet (KYC, paiement 5000F, 10 modules, attestation, Meet, WhatsApp, BOTIM, Sites IA ou Bibliothèques) pour une aide immédiate.";
+      return "🤖 Réponse Auto GIAT : Votre message (« " + rawText + " ») est pris en compte. Indiquez votre sujet (KYC, paiement 5000F, 10 modules, attestation, Meet, WhatsApp, BOTIM, Sites IA, E-Commerce, Fret/Douane, Administration ou Bibliothèques) pour une aide immédiate.";
     }
 
     function App() {
       const [lang, setLang] = useState("fr");
       const t = I18N[lang] || I18N.fr;
+      const ec = ECOMMERCE_I18N[lang] || ECOMMERCE_I18N.fr;
       const isRtl = lang === "ar";
 
       const [activeTab, setActiveTab] = useState("home");
@@ -790,7 +986,7 @@
                   author: "GIAT Tchad",
                   region: "N'Djamena",
                   type: "system",
-                  text: "Bienvenue sur le Canal Temps Réel GIAT ! 10+ jours de formation en ligne 💻 ou en présentiel • 23 Provinces & Diaspora • Canaux Meet, WhatsApp & BOTIM, Sites IA & Bibliothèques Numériques.",
+                  text: "Bienvenue sur le Canal Temps Réel GIAT ! 10+ jours de formation en ligne 💻 ou en présentiel • 23 Provinces & Diaspora • Canaux Meet, WhatsApp & BOTIM, Sites IA, E-Commerce, Fret/Douane, Administration Publique & Bibliothèques Numériques.",
                   time: "En direct"
                 }
               ];
@@ -803,10 +999,10 @@
       const [notifications, setNotifications] = useState([
         {
           id: "N-1",
-          text: "Plateforme GIAT enrichie : accès direct aux sites officiels des IA (ChatGPT, Gemini, Meta AI, Perplexity...), solutions par profil et Hub des Bibliothèques Numériques & Culture.",
+          text: "Plateforme GIAT enrichie : accès direct aux sites officiels des IA, Hub E-Commerce avec convertisseur de devises 💱, calcul automatique fret & douane, dossiers pour l'administration publique et Bibliothèques Numériques.",
           time: "Maintenant",
           read: false,
-          tab: "solutions"
+          tab: "ecommerce"
         }
       ]);
       const [notifOpen, setNotifOpen] = useState(false);
@@ -814,6 +1010,50 @@
       const [voiceState, setVoiceState] = useState("idle");
       const [selectedModule, setSelectedModule] = useState(1);
       const [quizChoice, setQuizChoice] = useState(null);
+
+      // E-commerce currency converter, merchant order, freight/customs & public admin state
+      const [fxRates, setFxRates] = useState({ USD: 1, EUR: 0.92, XAF: 605, CNY: 7.25 });
+      const [fxLiveStatus, setFxLiveStatus] = useState("local");
+      const [fxAmount, setFxAmount] = useState(100);
+      const [fxFrom, setFxFrom] = useState("USD");
+      const [fxTo, setFxTo] = useState("XAF");
+      const [merchantLocality, setMerchantLocality] = useState("");
+      const [merchantItem, setMerchantItem] = useState("");
+      const [merchantQty, setMerchantQty] = useState(10);
+      const [merchantUnitPrice, setMerchantUnitPrice] = useState(15);
+      const [merchantSheet, setMerchantSheet] = useState("");
+
+      const [freightMode, setFreightMode] = useState("sea_groupage");
+      const [freightWeightKg, setFreightWeightKg] = useState(12);
+      const [customsCategory, setCustomsCategory] = useState("standard");
+      const [freightSummary, setFreightSummary] = useState("");
+
+      const [adminInstitution, setAdminInstitution] = useState("");
+      const [adminSubject, setAdminSubject] = useState("");
+      const [adminDraft, setAdminDraft] = useState("");
+
+      useEffect(() => {
+        let active = true;
+        fetch("https://open.er-api.com/v6/latest/USD")
+          .then((r) => r.json())
+          .then((d) => {
+            if (active && d && d.rates && d.rates.XAF && d.rates.CNY && d.rates.EUR) {
+              setFxRates(d.rates);
+              setFxLiveStatus("live");
+            }
+          })
+          .catch(() => {});
+        return () => {
+          active = false;
+        };
+      }, []);
+
+      const fxConvertedValue = useMemo(() => {
+        const amt = parseFloat(fxAmount) || 0;
+        const rFrom = fxRates[fxFrom] || 1;
+        const rTo = fxRates[fxTo] || 1;
+        return (amt / rFrom) * rTo;
+      }, [fxAmount, fxFrom, fxTo, fxRates]);
 
       // Solution builder state
       const [activeSolutionId, setActiveSolutionId] = useState("students_researchers");
@@ -1281,6 +1521,92 @@
         notify(`Canal ${label} activé dans l'application. Vous pouvez démarrer votre formation immédiatement.`, "channels", true);
       };
 
+      const handleGenerateMerchantSheet = (e) => {
+        e.preventDefault();
+        const qty = parseFloat(merchantQty) || 0;
+        const unit = parseFloat(merchantUnitPrice) || 0;
+        const totalInFrom = qty * unit;
+        const rFrom = fxRates[fxFrom] || 1;
+        const rXaf = fxRates.XAF || 605;
+        const totalInXaf = (totalInFrom / rFrom) * rXaf;
+        const locText = [user.region || "Tchad", merchantLocality.trim()].filter(Boolean).join(" — ");
+        const itemText = merchantItem.trim() || "Marchandise";
+
+        const lines = [
+          `Localité du commerçant : ${locText}`,
+          `Article : ${itemText} | Quantité : ${qty}`,
+          `Coût unitaire : ${unit.toLocaleString("fr-FR")} ${fxFrom}`,
+          `Total estimé (${fxFrom}) : ${totalInFrom.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} ${fxFrom}`,
+          `Équivalent estimé en FCFA (XAF) : ${Math.round(totalInXaf).toLocaleString("fr-FR")} XAF`
+        ];
+        setMerchantSheet(lines.join("\n"));
+      };
+
+      const handleCalculateFreightCustoms = (e) => {
+        e.preventDefault();
+        const weight = Math.max(0, parseFloat(freightWeightKg) || 0);
+        const ratePerKg =
+          freightMode === "air" ? 8500 : freightMode === "express" ? 11000 : 3200;
+        const modeLabelText =
+          freightMode === "air"
+            ? ec.freightAir
+            : freightMode === "express"
+            ? ec.freightExpress
+            : ec.freightSeaGroupage;
+
+        const rFrom = fxRates[fxFrom] || 1;
+        const rXaf = fxRates.XAF || 605;
+        const goodsValueXaf = ((parseFloat(fxAmount) || 0) / rFrom) * rXaf;
+
+        const customsPct =
+          customsCategory === "equipment" ? 0.1 : customsCategory === "luxury" ? 0.28 : 0.2;
+        const customsLabelText =
+          customsCategory === "equipment"
+            ? ec.customsEquipment
+            : customsCategory === "luxury"
+            ? ec.customsLuxury
+            : ec.customsStandard;
+
+        const freightCostXaf = weight * ratePerKg;
+        const customsCostXaf = goodsValueXaf * customsPct;
+        const grandTotalXaf = goodsValueXaf + freightCostXaf + customsCostXaf;
+        const locText = [user.region || "Tchad", merchantLocality.trim()].filter(Boolean).join(" — ");
+
+        const lines = [
+          `Destination / Localité : ${locText}`,
+          `Mode de fret : ${modeLabelText} • Poids : ${weight} kg`,
+          `Catégorie douanière : ${customsLabelText}`,
+          `Valeur marchandise estimée : ${Math.round(goodsValueXaf).toLocaleString("fr-FR")} XAF`,
+          `Frais de fret estimés : ${Math.round(freightCostXaf).toLocaleString("fr-FR")} XAF`,
+          `Droits & taxes douaniers estimés : ${Math.round(customsCostXaf).toLocaleString("fr-FR")} XAF`,
+          `Coût global estimé (Marchandise + Fret + Douane) : ${Math.round(grandTotalXaf).toLocaleString("fr-FR")} XAF`
+        ];
+        setFreightSummary(lines.join("\n"));
+      };
+
+      const handleGenerateAdminDraft = (e) => {
+        e.preventDefault();
+        const inst = adminInstitution.trim() || "Institution / Administration Publique de la République";
+        const subj = adminSubject.trim() || "Dossier administratif / Fourniture / Prestation";
+        const locText = [user.region || "Tchad", merchantLocality.trim()].filter(Boolean).join(" — ");
+        const expName = user.fullName || "Porteur de dossier / Opérateur";
+
+        const lines = [
+          `À l'attention de : ${inst}`,
+          `Expéditeur : ${expName} (${locText})`,
+          `Objet : ${subj}`,
+          "",
+          "Madame / Monsieur le Responsable,",
+          "",
+          `Par la présente, nous soumettons à votre bienveillante attention le dossier relatif à : « ${subj} », établi depuis ${locText} dans le respect des procédures administratives et réglementaires en vigueur au sein des institutions de la République.`,
+          "",
+          "Pièces & éléments joints à préparer : note descriptive, devis / bordereau détaillé en FCFA, références administratives/fiscales et contacts officiels.",
+          "",
+          "Veuillez agréer, Madame / Monsieur le Responsable, l'expression de notre haute considération."
+        ];
+        setAdminDraft(lines.join("\n"));
+      };
+
       const handleGenerateSolutionPlan = (e) => {
         e.preventDefault();
         const sol = PROFILE_SOLUTIONS.find((s) => s.id === activeSolutionId) || PROFILE_SOLUTIONS[0];
@@ -1487,6 +1813,7 @@
                 {[
                   { id: "home", label: `🏠 ${t.navHome}` },
                   { id: "ai_hub", label: `🤖 ${t.navAiHub}` },
+                  { id: "ecommerce", label: `🛒 ${t.navEcommerce}` },
                   { id: "solutions", label: `🎯 ${t.navSolutions}` },
                   { id: "live", label: `📡 ${t.navLive} (${liveFeed.length})` },
                   { id: "channels", label: `🎥 ${t.navChannels}` },
@@ -1579,6 +1906,12 @@
                       🚀 {t.ctaStart}
                     </button>
                     <button
+                      onClick={() => setActiveTab("ecommerce")}
+                      className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg"
+                    >
+                      🛒 {t.navEcommerce} 💱
+                    </button>
+                    <button
                       onClick={() => setActiveTab("solutions")}
                       className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm"
                     >
@@ -1667,6 +2000,319 @@
                       </a>
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* ==================== E-COMMERCE OFFICIAL SITES + CURRENCY CONVERTER + FREIGHT/CUSTOMS + PUBLIC ADMIN ==================== */}
+            {activeTab === "ecommerce" && (
+              <div className="space-y-6">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-2">
+                  <h2 className="text-xl font-extrabold text-slate-900">{ec.title}</h2>
+                  <p className="text-xs sm:text-sm text-slate-600">{ec.subtitle}</p>
+                </div>
+
+                {/* Currency Converter 💱 */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
+                  <h3 className="text-base font-extrabold text-[#002664]">{ec.converterTitle}</h3>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end text-xs sm:text-sm">
+                    <div>
+                      <label className="block font-bold mb-1">{ec.amountLabel}</label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={fxAmount}
+                        onChange={(e) => setFxAmount(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-bold mb-1">{ec.fromLabel}</label>
+                      <select
+                        value={fxFrom}
+                        onChange={(e) => setFxFrom(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                      >
+                        <option value="USD">USD ($) — Dollar US</option>
+                        <option value="CNY">CNY (¥) — Yuan Chinois</option>
+                        <option value="EUR">EUR (€) — Euro</option>
+                        <option value="XAF">XAF (FCFA) — Franc CFA</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold mb-1">{ec.toLabel}</label>
+                      <select
+                        value={fxTo}
+                        onChange={(e) => setFxTo(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                      >
+                        <option value="XAF">XAF (FCFA) — Franc CFA</option>
+                        <option value="USD">USD ($) — Dollar US</option>
+                        <option value="CNY">CNY (¥) — Yuan Chinois</option>
+                        <option value="EUR">EUR (€) — Euro</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const prevFrom = fxFrom;
+                          setFxFrom(fxTo);
+                          setFxTo(prevFrom);
+                        }}
+                        className="w-full py-2.5 px-4 rounded-xl bg-[#002664] hover:bg-blue-900 text-white font-extrabold text-xs sm:text-sm"
+                      >
+                        {ec.swapBtn}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-center space-y-1">
+                    <div className="text-base sm:text-lg font-extrabold text-[#002664]">
+                      {(parseFloat(fxAmount) || 0).toLocaleString("fr-FR")} {fxFrom} ≈{" "}
+                      {fxConvertedValue.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} {fxTo}
+                    </div>
+                    <div className="text-[11px] text-slate-600">
+                      {fxLiveStatus === "live" ? ec.rateOnline : ec.rateOffline}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Official E-Commerce Websites */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
+                  <h3 className="text-base font-extrabold text-[#002664]">{ec.platformsTitle}</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {OFFICIAL_ECOMMERCE_PLATFORMS.map((plat) => (
+                      <div
+                        key={plat.name}
+                        className="p-5 rounded-2xl border bg-slate-50/70 flex flex-col justify-between gap-4"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">
+                            {plat.badge[lang] || plat.badge.fr}
+                          </div>
+                          <div className="text-base font-extrabold text-[#002664]">{plat.name}</div>
+                          <p className="text-xs text-slate-700 leading-relaxed">
+                            {plat.desc[lang] || plat.desc.fr}
+                          </p>
+                        </div>
+                        <a
+                          href={plat.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#002664] hover:bg-blue-900 text-[#FECB00] font-extrabold text-xs transition"
+                        >
+                          {ec.openSite} ({plat.name}) ↗
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Merchant Purchase Sheet by Exact Locality */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
+                  <h3 className="text-base font-extrabold text-[#002664]">{ec.merchantOrderTitle}</h3>
+
+                  <form onSubmit={handleGenerateMerchantSheet} className="space-y-3 text-xs sm:text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block font-bold mb-1">{ec.regionLabel}</label>
+                        <select
+                          value={user.region}
+                          onChange={(e) => setUser({ ...user, region: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        >
+                          {REGIONS_TCHAD_AND_DIASPORA.map((reg) => (
+                            <option key={reg} value={reg}>{reg}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block font-bold mb-1">{ec.localityLabel}</label>
+                        <input
+                          type="text"
+                          value={merchantLocality}
+                          onChange={(e) => setMerchantLocality(e.target.value)}
+                          placeholder={ec.localityPlaceholder}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="sm:col-span-1">
+                        <label className="block font-bold mb-1">{ec.qtyLabel}</label>
+                        <input
+                          type="number"
+                          min="1"
+                          step="any"
+                          value={merchantQty}
+                          onChange={(e) => setMerchantQty(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        />
+                      </div>
+                      <div className="sm:col-span-1">
+                        <label className="block font-bold mb-1">{ec.unitPriceLabel} ({fxFrom})</label>
+                        <input
+                          type="number"
+                          min="0"
+                          step="any"
+                          value={merchantUnitPrice}
+                          onChange={(e) => setMerchantUnitPrice(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        />
+                      </div>
+                      <div className="sm:col-span-1">
+                        <label className="block font-bold mb-1">{ec.fromLabel}</label>
+                        <select
+                          value={fxFrom}
+                          onChange={(e) => setFxFrom(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        >
+                          <option value="USD">USD ($)</option>
+                          <option value="CNY">CNY (¥)</option>
+                          <option value="EUR">EUR (€)</option>
+                          <option value="XAF">XAF (FCFA)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={merchantItem}
+                      onChange={(e) => setMerchantItem(e.target.value)}
+                      placeholder={ec.itemPlaceholder}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                    />
+
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs"
+                    >
+                      {ec.generateOrderBtn}
+                    </button>
+                  </form>
+
+                  {merchantSheet && (
+                    <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs whitespace-pre-wrap leading-relaxed overflow-x-auto">
+                      {merchantSheet}
+                    </pre>
+                  )}
+                </div>
+
+                {/* Automatic Freight & Customs Calculator */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
+                  <h3 className="text-base font-extrabold text-[#002664]">{ec.freightTitle}</h3>
+
+                  <form onSubmit={handleCalculateFreightCustoms} className="space-y-3 text-xs sm:text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block font-bold mb-1">{ec.freightModeLabel}</label>
+                        <select
+                          value={freightMode}
+                          onChange={(e) => setFreightMode(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        >
+                          <option value="sea_groupage">{ec.freightSeaGroupage}</option>
+                          <option value="air">{ec.freightAir}</option>
+                          <option value="express">{ec.freightExpress}</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block font-bold mb-1">{ec.weightLabel}</label>
+                        <input
+                          type="number"
+                          min="0"
+                          step="any"
+                          value={freightWeightKg}
+                          onChange={(e) => setFreightWeightKg(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold mb-1">{ec.customsRateLabel}</label>
+                        <select
+                          value={customsCategory}
+                          onChange={(e) => setCustomsCategory(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        >
+                          <option value="standard">{ec.customsStandard}</option>
+                          <option value="equipment">{ec.customsEquipment}</option>
+                          <option value="luxury">{ec.customsLuxury}</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 rounded-xl bg-[#002664] hover:bg-blue-900 text-[#FECB00] font-extrabold text-xs"
+                    >
+                      {ec.generateFreightBtn}
+                    </button>
+                  </form>
+
+                  {freightSummary && (
+                    <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs whitespace-pre-wrap leading-relaxed overflow-x-auto">
+                      {freightSummary}
+                    </pre>
+                  )}
+                </div>
+
+                {/* Public Administration & Institutions of the Republic */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
+                  <div className="space-y-1">
+                    <h3 className="text-base font-extrabold text-[#002664]">{ec.publicAdminTitle}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{ec.publicAdminDesc}</p>
+                  </div>
+
+                  <form onSubmit={handleGenerateAdminDraft} className="space-y-3 text-xs sm:text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block font-bold mb-1">{ec.institutionLabel}</label>
+                        <input
+                          type="text"
+                          value={adminInstitution}
+                          onChange={(e) => setAdminInstitution(e.target.value)}
+                          placeholder={ec.institutionPlaceholder}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold mb-1">{ec.subjectLabel}</label>
+                        <input
+                          type="text"
+                          value={adminSubject}
+                          onChange={(e) => setAdminSubject(e.target.value)}
+                          placeholder={ec.subjectPlaceholder}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs"
+                    >
+                      {ec.generateAdminBtn}
+                    </button>
+                  </form>
+
+                  {adminDraft && (
+                    <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs whitespace-pre-wrap leading-relaxed overflow-x-auto">
+                      {adminDraft}
+                    </pre>
+                  )}
+
+                  <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+                    {ec.tipText}
+                  </div>
                 </div>
               </div>
             )}
@@ -2912,6 +3558,10 @@
               <div className="flex flex-wrap items-center gap-3">
                 <button onClick={() => setActiveTab("ai_hub")} className="text-amber-300 hover:underline font-bold">
                   🤖 Sites IA
+                </button>
+                <span>•</span>
+                <button onClick={() => setActiveTab("ecommerce")} className="text-amber-200 hover:underline font-bold">
+                  🛒 {t.navEcommerce}
                 </button>
                 <span>•</span>
                 <button onClick={() => setActiveTab("solutions")} className="text-emerald-400 hover:underline font-bold">
