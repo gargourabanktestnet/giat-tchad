@@ -6,19 +6,30 @@
   <title>GIAT — Groupe d'Initiative pour l'Apprentissage Technologique</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Cairo:wght@500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Great+Vibes&family=Cairo:wght@500;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; }
     .font-serif-cert { font-family: 'Playfair Display', serif; }
+    .font-script-cert { font-family: 'Great Vibes', cursive; }
     @media print {
+      @page { size: landscape; margin: 0; }
       body * { visibility: hidden; }
       #printable-certificate, #printable-certificate * { visibility: visible; }
       #printable-certificate {
-        position: fixed; left: 0; top: 0; width: 100%; margin: 0; padding: 16px;
-        box-shadow: none !important; border: 6px double #002664 !important; background: white !important;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .no-print { display: none !important; }
     }
@@ -428,11 +439,11 @@
         bornLabel: "Né(e) le",
         atLabel: "à",
         regionLabel: "Province / Origine",
-        certHeader: "Mon Attestation de Réussite Officielle GIAT (A4)",
-        printBtn: "Imprimer / Télécharger PDF A4",
+        certHeader: "Mon Attestation de Fin de Formation Officielle GIAT-TCHAD",
+        printBtn: "Imprimer / Télécharger PDF Paysage",
         certCountry: "RÉPUBLIQUE DU TCHAD",
         certAcademy: "Académie d'Intelligence Artificielle",
-        certTitle: "ATTESTATION DE RÉUSSITE",
+        certTitle: "ATTESTATION DE FIN DE FORMATION",
         certBodyPrefix: "Atteste que",
         certBodyMid: "né(e) le",
         certBodyPlace: "à",
@@ -513,8 +524,8 @@
         bornLabel: "تاريخ الميلاد",
         atLabel: "مكان الميلاد",
         regionLabel: "الولاية / المهجر",
-        certHeader: "شهادة النجاح الرسمية من GIAT (حجم A4)",
-        printBtn: "طباعة / تحميل PDF A4",
+        certHeader: "شهادة إتمام التكوين الرسمية من GIAT-TCHAD",
+        printBtn: "طباعة / تحميل PDF أفقي",
         certCountry: "جمهورية تشاد",
         certAcademy: "الأكاديمية الوطنية للذكاء الاصطناعي",
         certTitle: "شهادة إتمام ونجاح",
@@ -598,8 +609,8 @@
         bornLabel: "Born on",
         atLabel: "at",
         regionLabel: "Province / Origin",
-        certHeader: "My Official GIAT Certificate of Achievement (A4)",
-        printBtn: "Print / Download A4 PDF",
+        certHeader: "My Official GIAT-TCHAD Certificate of Completion",
+        printBtn: "Print / Download Landscape PDF",
         certCountry: "REPUBLIC OF CHAD",
         certAcademy: "Academy of Artificial Intelligence",
         certTitle: "CERTIFICATE OF ACHIEVEMENT",
@@ -863,6 +874,14 @@
       certifiedAt: "",
       updatedAt: ""
     };
+
+    function formatFrenchDateLong() {
+      return new Date().toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
 
     function compressImage(file, maxWidth = 700) {
       return new Promise((resolve) => {
@@ -1300,7 +1319,7 @@
           .slice(0, 3)
           .toUpperCase();
         const certNumber = cand.certNumber || `GIAT-2026-${code}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        const certifiedAt = cand.certifiedAt || new Date().toLocaleDateString("fr-FR");
+        const certifiedAt = cand.certifiedAt || formatFrenchDateLong();
         const allIds = allModules.map((m) => m.id);
         const updated = {
           ...cand,
@@ -1430,7 +1449,7 @@
             .toUpperCase();
           const rand = String(Math.floor(1000 + Math.random() * 9000));
           certNumber = `GIAT-2026-${code}-${rand}`;
-          certifiedAt = new Date().toLocaleDateString("fr-FR");
+          certifiedAt = formatFrenchDateLong();
         }
 
         await persistCandidate({
@@ -2842,7 +2861,7 @@
                           className="w-16 h-16 object-cover rounded-xl border border-emerald-400"
                         />
                         <span className="text-xs text-emerald-800 font-semibold">
-                          Photo prête pour la Carte Professionnelle et l'Attestation de Réussite.
+                          Photo prête pour la Carte Professionnelle et l'Attestation de Fin de Formation.
                         </span>
                       </div>
                     )}
@@ -3077,7 +3096,7 @@
               </div>
             )}
 
-            {/* ==================== CERTIFICATE A4 ==================== */}
+            {/* ==================== CERTIFICATE (MODÈLE INTACT GIAT-TCHAD) ==================== */}
             {activeTab === "cert" && (
               <div className="space-y-4">
                 <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border">
@@ -3098,88 +3117,176 @@
 
                 <div
                   id="printable-certificate"
-                  className="bg-white rounded-2xl p-6 sm:p-10 shadow-xl border-8 border-double border-[#002664] max-w-4xl mx-auto text-center space-y-6"
+                  className="relative bg-white max-w-5xl mx-auto aspect-[1.6/1] shadow-2xl overflow-hidden border-[3px] border-[#002664] p-2 sm:p-3 flex flex-col justify-between select-none"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#002664] border-b-2 border-[#FECB00] pb-3">
-                    <span>{t.certCountry}</span>
-                    <div className="flex items-center gap-2">
-                      <GiatLogo className="w-10 h-10" />
-                      <span>GIAT TCHAD • {modeLabel}</span>
-                    </div>
-                    <span>{user.region}</span>
-                  </div>
+                  {/* Bordure intérieure dorée */}
+                  <div className="relative w-full h-full border-[1.5px] border-[#c8a045] px-6 sm:px-10 py-5 sm:py-6 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-white via-white to-slate-50">
 
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.2em] text-amber-700 font-extrabold">
-                      {t.certAcademy}
-                    </div>
-                    <h1 className="font-serif-cert text-2xl sm:text-4xl font-extrabold text-[#002664] mt-1">
-                      {t.certTitle}
-                    </h1>
-                  </div>
+                    {/* Vague décorative haut gauche (bleu marine + or) */}
+                    <div
+                      className="pointer-events-none absolute -top-12 -left-12 w-44 h-44 rounded-full bg-[#002664] border-[4px] border-[#c8a045] opacity-95"
+                      style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
+                    ></div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-5 max-w-3xl mx-auto">
-                    {user.selfiePhoto && (
-                      <img
-                        src={user.selfiePhoto}
-                        alt="Photo Apprenant"
-                        className="w-24 h-28 object-cover rounded-xl border-2 border-[#002664] shadow shrink-0"
-                      />
-                    )}
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed text-start sm:text-center">
-                      {t.certBodyPrefix}{" "}
-                      <strong className="font-serif-cert text-xl sm:text-2xl text-slate-900 underline decoration-[#FECB00]">
-                        {user.fullName || "[NOM COMPLET]"}
-                      </strong>
-                      , {t.certBodyMid} <strong>{user.birthDate || "[DATE DE NAISSANCE]"}</strong>{" "}
-                      {t.certBodyPlace} <strong>{user.birthPlace || "[LIEU DE NAISSANCE]"}</strong>,{" "}
-                      {t.certBodyEnd}
-                    </p>
-                  </div>
+                    {/* Vague décorative bas droite */}
+                    <div
+                      className="pointer-events-none absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-[#002664]/10 border-2 border-[#c8a045]/40"
+                    ></div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center pt-5 border-t text-xs">
-                    <div className="text-start space-y-1">
-                      <div className="font-bold text-slate-500">{t.certNo} :</div>
-                      <div className="font-extrabold text-[#002664] text-sm">
-                        {user.certNumber || "GIAT-2026-EN-ATTENTE"}
+                    {/* En-tête */}
+                    <div className="relative z-10 flex items-start justify-between gap-2">
+                      {/* Gauche */}
+                      <div className="text-start pl-4 sm:pl-6 pt-1">
+                        <div className="font-extrabold text-[#002664] text-sm sm:text-lg tracking-wide">
+                          GIAT-TCHAD
+                        </div>
+                        <div className="text-[10px] sm:text-xs font-semibold text-slate-700">
+                          • Académie d'Intelligence Artificielle
+                        </div>
                       </div>
-                      <div className="text-slate-500">{user.certifiedAt || "—"}</div>
+
+                      {/* Centre : Logo + GIAT */}
+                      <div className="flex flex-col items-center -mt-1">
+                        <GiatLogo className="w-12 h-12 sm:w-16 sm:h-16 border-[#c8a045]" />
+                        <div className="font-extrabold text-[#002664] text-base sm:text-xl tracking-widest mt-0.5 leading-none">
+                          GIAT
+                        </div>
+                      </div>
+
+                      {/* Droite : En ligne - N'Djamena */}
+                      <div className="text-end pr-2 pt-2 text-[11px] sm:text-xs font-bold text-[#002664] flex items-center gap-1">
+                        <span>📍</span>
+                        <span>En ligne - N'Djamena</span>
+                      </div>
                     </div>
 
-                    <div className="flex flex-col items-center">
-                      <img
-                        src={`https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(
-                          user.certNumber || "GIAT-TCHAD-OFFICIEL"
-                        )}`}
-                        alt="QR Code"
-                        className="w-24 h-24 border p-1 rounded-lg"
-                      />
+                    {/* Titre principal */}
+                    <div className="relative z-10 text-center space-y-1 my-1">
+                      <div className="flex items-center justify-center gap-3">
+                        <span className="h-[1px] w-12 sm:w-20 bg-[#c8a045]/60"></span>
+                        <span className="text-[9px] sm:text-[11px] font-bold tracking-[0.25em] text-[#9b7b2f] uppercase">
+                          Académie d'Intelligence Artificielle
+                        </span>
+                        <span className="h-[1px] w-12 sm:w-20 bg-[#c8a045]/60"></span>
+                      </div>
+                      <h1 className="font-serif-cert text-2xl sm:text-4xl font-bold text-[#002664] tracking-wide leading-tight">
+                        ATTESTATION
+                        <br />
+                        DE FIN DE FORMATION
+                      </h1>
+                      <div className="flex items-center justify-center gap-2 pt-0.5">
+                        <span className="h-[1px] w-20 sm:w-32 bg-[#c8a045]"></span>
+                        <span className="text-[#c8a045] text-xs">◇</span>
+                        <span className="h-[1px] w-20 sm:w-32 bg-[#c8a045]"></span>
+                      </div>
                     </div>
 
-                    <div className="flex flex-col items-center justify-center space-y-1">
-                      {user.certNumber ? (
-                        <>
+                    {/* Corps central : Photo encadrée + Nom calligraphique + Texte */}
+                    <div className="relative z-10 flex flex-row items-center justify-between gap-5 sm:gap-8 my-2 px-1 sm:px-4">
+                      {/* Photo d'identité */}
+                      <div className="shrink-0 p-1 rounded-xl border-2 border-[#002664] bg-white shadow-md">
+                        <div className="p-0.5 rounded-lg border border-[#c8a045]">
+                          {user.selfiePhoto ? (
+                            <img
+                              src={user.selfiePhoto}
+                              alt="Photo Apprenant"
+                              className="w-24 h-28 sm:w-32 sm:h-40 object-cover rounded-md"
+                            />
+                          ) : (
+                            <div className="w-24 h-28 sm:w-32 sm:h-40 rounded-md bg-slate-100 flex flex-col items-center justify-center text-slate-400 text-[10px] font-bold text-center p-2">
+                              <span className="text-2xl mb-1">👤</span>
+                              <span>Photo KYC</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Texte et nom */}
+                      <div className="flex-1 text-center space-y-2 sm:space-y-3">
+                        <div className="text-xs sm:text-sm font-semibold text-slate-700">
+                          La Présente Attestation est décernée à :
+                        </div>
+
+                        <div className="font-script-cert text-3xl sm:text-5xl text-[#002664] border-b border-[#c8a045]/70 pb-1 leading-tight">
+                          {user.fullName || "Mahamat Gombo Abakar"}
+                        </div>
+
+                        <p className="text-[11px] sm:text-sm text-slate-800 leading-relaxed max-w-2xl mx-auto">
+                          En foi de quoi, la présente attestation lui est délivrée par{" "}
+                          <strong className="text-[#002664]">GIAT-TCHAD</strong> pour lui servir
+                          et valoir ce que de droit, après avoir suivi avec succès la formation
+                          en <strong className="text-[#002664]">Intelligence Artificielle</strong>.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Pied de page : Date | QR Code | Tampon | Signature */}
+                    <div className="relative z-10 grid grid-cols-12 items-end gap-2 pt-2">
+                      {/* Date */}
+                      <div className="col-span-4 text-start space-y-0.5 pb-1">
+                        <div className="text-[10px] sm:text-xs text-slate-600 font-medium">
+                          Fait à N'Djamena, le
+                        </div>
+                        <div className="font-serif-cert font-bold text-xs sm:text-base text-[#002664]">
+                          {user.certifiedAt || formatFrenchDateLong()}
+                        </div>
+                      </div>
+
+                      {/* QR Code */}
+                      <div className="col-span-2 flex flex-col items-center">
+                        <img
+                          src={`https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(
+                            user.certNumber || "GIAT-TCHAD-OFFICIEL"
+                          )}`}
+                          alt="QR Code"
+                          className="w-14 h-14 sm:w-20 sm:h-20 border border-[#002664]/30 p-0.5 rounded bg-white"
+                        />
+                        <span className="text-[8px] sm:text-[10px] font-bold text-slate-700 mt-0.5 whitespace-nowrap">
+                          Vérification en ligne
+                        </span>
+                      </div>
+
+                      {/* Tampon circulaire */}
+                      <div className="col-span-2 flex flex-col items-center justify-center">
+                        {user.certNumber ? (
                           <img
                             src="./cachet-giat.png"
-                            alt="Cachet Officiel GIAT"
+                            alt="Cachet GIAT-TCHAD"
                             onError={(e) => {
                               e.currentTarget.onerror = null;
                               e.currentTarget.src = FALLBACK_LOGO_SVG;
                             }}
-                            className="w-24 h-24 object-contain -rotate-6 opacity-95"
+                            className="w-16 h-16 sm:w-24 sm:h-24 object-contain -rotate-6 opacity-95"
                           />
-                          <div className="pt-1 border-t border-slate-300 w-44 text-center">
-                            <div className="font-bold text-slate-700">{t.ceoTitle}</div>
-                            <div className="font-serif-cert italic text-base font-bold text-[#002664]">
-                              Mahamat Gombo Abakar
-                            </div>
+                        ) : (
+                          <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-dashed border-slate-300 flex items-center justify-center text-[8px] text-slate-400 text-center p-1">
+                            Cachet GIAT
                           </div>
-                        </>
-                      ) : (
-                        <div className="px-3 py-2 rounded-xl border border-dashed text-[11px] text-slate-400">
-                          Cachet & signature débloqués à la fin des modules
+                        )}
+                      </div>
+
+                      {/* Signature PDG */}
+                      <div className="col-span-4 flex flex-col items-center text-center pb-1">
+                        <div className="font-script-cert text-xl sm:text-3xl text-[#002664] leading-none mb-0.5">
+                          Mahamat Gombo Abakar
                         </div>
-                      )}
+                        <div className="w-full max-w-[190px] border-t border-[#002664]/60 pt-0.5">
+                          <div className="font-serif-cert font-bold text-[10px] sm:text-xs text-slate-900">
+                            Mahamat Gombo Abakar
+                          </div>
+                          <div className="text-[9px] sm:text-[11px] text-slate-600 font-semibold">
+                            Le PDG Fondateur
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mention légale en bas */}
+                    <div className="relative z-10 text-center pt-1.5 mt-1 border-t border-[#c8a045]/40">
+                      <p className="text-[8px] sm:text-[10px] italic text-slate-700 font-medium">
+                        Cette attestation est délivrée par GIAT-TCHAD à titre privé. Elle atteste
+                        de la participation à la formation et ne constitue pas un diplôme d'État.
+                      </p>
                     </div>
                   </div>
                 </div>
