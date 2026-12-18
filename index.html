@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GIAT-TCHAD — Groupe d'Initiative pour l'Apprentissage Technologique au Tchad</title>
+  <title>GIAT — Groupe d'Initiative pour l'Apprentissage Technologique</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
@@ -15,12 +15,34 @@
     body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; }
     .font-serif-cert { font-family: 'Playfair Display', serif; }
     .font-great-vibes { font-family: 'Great Vibes', cursive; }
+
+    .giat-cert-frame {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 0% 0%, #002664 0%, #002664 14%, #FECB00 14.6%, #FECB00 16.5%, transparent 17%),
+        radial-gradient(circle at 100% 100%, #002664 0%, #002664 14%, #FECB00 14.6%, #FECB00 16.5%, transparent 17%),
+        #ffffff;
+      border: 2.5px solid #002664;
+      box-shadow: inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px #FECB00;
+    }
+
     @media print {
+      @page { size: A4 landscape; margin: 8mm; }
       body * { visibility: hidden; }
       #printable-certificate, #printable-certificate * { visibility: visible; }
       #printable-certificate {
-        position: fixed; left: 0; top: 0; width: 100%; margin: 0; padding: 16px;
-        box-shadow: none !important; border: 6px double #002664 !important; background: white !important;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 24px 36px;
+        box-shadow: inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px #FECB00 !important;
+        border: 2.5px solid #002664 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .no-print { display: none !important; }
     }
@@ -1001,7 +1023,6 @@
       const [selectedModule, setSelectedModule] = useState(1);
       const [quizChoice, setQuizChoice] = useState(null);
 
-      // E-commerce currency converter, merchant order, freight/customs & public admin state
       const [fxRates, setFxRates] = useState({ USD: 1, EUR: 0.92, XAF: 605, CNY: 7.25 });
       const [fxLiveStatus, setFxLiveStatus] = useState("local");
       const [fxAmount, setFxAmount] = useState(100);
@@ -1045,12 +1066,10 @@
         return (amt / rFrom) * rTo;
       }, [fxAmount, fxFrom, fxTo, fxRates]);
 
-      // Solution builder state
       const [activeSolutionId, setActiveSolutionId] = useState("students_researchers");
       const [solutionInput, setSolutionInput] = useState("");
       const [solutionDraft, setSolutionDraft] = useState("");
 
-      // Admin module builder form
       const [newDayLabel, setNewDayLabel] = useState("Jour 11 / Day 11");
       const [newModFr, setNewModFr] = useState("");
       const [newModAr, setNewModAr] = useState("");
@@ -1713,7 +1732,6 @@
             </div>
           )}
 
-          {/* Header */}
           <header className="no-print sticky top-0 z-40 bg-[#002664] text-white shadow-lg border-b-2 border-[#FECB00]">
             <div className="max-w-7xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
               <div onClick={() => setActiveTab("home")} className="flex items-center gap-2.5 cursor-pointer">
@@ -1729,7 +1747,6 @@
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 relative">
-                {/* Quick Official AI Redirect Buttons */}
                 <div className="hidden xl:flex items-center gap-1 bg-[#001b47] px-2 py-1 rounded-lg border border-white/15 text-[11px] font-bold">
                   <span className="text-amber-300">IA :</span>
                   {OFFICIAL_AI_PLATFORMS.slice(0, 4).map((ai) => (
@@ -1745,7 +1762,6 @@
                   ))}
                 </div>
 
-                {/* Language Switcher */}
                 <div className="flex rounded-lg bg-[#001b47] p-0.5 border border-white/20 text-[11px] font-extrabold">
                   {[
                     { code: "fr", label: "FR" },
@@ -1764,7 +1780,6 @@
                   ))}
                 </div>
 
-                {/* Notifications Bell */}
                 <div className="relative">
                   <button
                     onClick={() => setNotifOpen((p) => !p)}
@@ -1829,7 +1844,6 @@
               </div>
             </div>
 
-            {/* Navigation */}
             <nav className="bg-[#001b47] border-t border-white/10 overflow-x-auto">
               <div className="max-w-7xl mx-auto px-2 py-1.5 flex items-center gap-1 text-xs font-semibold whitespace-nowrap">
                 {[
@@ -1861,9 +1875,7 @@
             </nav>
           </header>
 
-          {/* Main Content */}
           <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
-            {/* ==================== HOME ==================== */}
             {activeTab === "home" && (
               <div className="space-y-6">
                 <section className="rounded-2xl bg-gradient-to-br from-[#002664] via-[#00358a] to-[#0f172a] text-white p-6 sm:p-8 shadow-xl border border-amber-400/30 space-y-5">
@@ -1882,7 +1894,6 @@
                     {t.heroDesc}
                   </p>
 
-                  {/* Quick official AI redirect strip */}
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <span className="text-xs font-extrabold text-amber-300">Sites officiels IA :</span>
                     {OFFICIAL_AI_PLATFORMS.map((ai) => (
@@ -1948,7 +1959,6 @@
                   </div>
                 </section>
 
-                {/* Target Audiences */}
                 <section className="bg-white rounded-2xl p-6 shadow-sm border space-y-3">
                   <h2 className="font-extrabold text-base text-slate-900">{t.audienceTitle}</h2>
                   <div className="flex flex-wrap gap-2">
@@ -1968,7 +1978,6 @@
                   </div>
                 </section>
 
-                {/* 23 Provinces + Diaspora */}
                 <section className="bg-white rounded-2xl p-6 shadow-sm border space-y-3">
                   <h2 className="font-extrabold text-base text-slate-900">{t.regionsTitle}</h2>
                   <div className="flex flex-wrap gap-1.5">
@@ -1990,7 +1999,6 @@
               </div>
             )}
 
-            {/* ==================== OFFICIAL AI PLATFORMS REDIRECT HUB ==================== */}
             {activeTab === "ai_hub" && (
               <div className="space-y-6">
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-2">
@@ -2026,7 +2034,6 @@
               </div>
             )}
 
-            {/* ==================== E-COMMERCE OFFICIAL SITES + CURRENCY CONVERTER + FREIGHT/CUSTOMS + PUBLIC ADMIN ==================== */}
             {activeTab === "ecommerce" && (
               <div className="space-y-6">
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-2">
@@ -2034,7 +2041,6 @@
                   <p className="text-xs sm:text-sm text-slate-600">{ec.subtitle}</p>
                 </div>
 
-                {/* Currency Converter 💱 */}
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                   <h3 className="text-base font-extrabold text-[#002664]">{ec.converterTitle}</h3>
 
@@ -2105,7 +2111,6 @@
                   </div>
                 </div>
 
-                {/* Official E-Commerce Websites */}
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                   <h3 className="text-base font-extrabold text-[#002664]">{ec.platformsTitle}</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2136,7 +2141,6 @@
                   </div>
                 </div>
 
-                {/* Merchant Purchase Sheet by Exact Locality */}
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                   <h3 className="text-base font-extrabold text-[#002664]">{ec.merchantOrderTitle}</h3>
 
@@ -2227,7 +2231,6 @@
                   )}
                 </div>
 
-                {/* Automatic Freight & Customs Calculator */}
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                   <h3 className="text-base font-extrabold text-[#002664]">{ec.freightTitle}</h3>
 
@@ -2287,7 +2290,6 @@
                   )}
                 </div>
 
-                {/* Public Administration & Institutions of the Republic */}
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                   <div className="space-y-1">
                     <h3 className="text-base font-extrabold text-[#002664]">{ec.publicAdminTitle}</h3>
@@ -2339,10 +2341,8 @@
               </div>
             )}
 
-            {/* ==================== SOLUTIONS BY PROFILE + CULTURAL & DIGITAL LIBRARIES HUB ==================== */}
             {activeTab === "solutions" && (
               <div className="space-y-8">
-                {/* Solutions for every audience */}
                 <section className="bg-white rounded-2xl p-6 shadow-sm border space-y-5">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-900">
@@ -2425,7 +2425,6 @@
                   })()}
                 </section>
 
-                {/* Cultural Crossroads & Digital Libraries Hub */}
                 <section className="bg-white rounded-2xl p-6 shadow-sm border space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -2469,7 +2468,6 @@
               </div>
             )}
 
-            {/* ==================== INTEGRATED TRAINING CHANNELS (MEET / WHATSAPP / BOTIM) ==================== */}
             {activeTab === "channels" && (
               <div className="space-y-6">
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-4">
@@ -2634,7 +2632,6 @@
               </div>
             )}
 
-            {/* ==================== REAL-TIME INTERACTIVE CHANNEL + AUTO-REPLY ==================== */}
             {activeTab === "live" && (
               <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border overflow-hidden">
                 <div className="bg-[#002664] text-white p-5 flex flex-wrap items-center justify-between gap-2">
@@ -2688,7 +2685,6 @@
               </div>
             )}
 
-            {/* ==================== KYC ==================== */}
             {activeTab === "kyc" && (
               <div className="max-w-2xl mx-auto bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                 <div className="flex items-center justify-between gap-2">
@@ -2854,7 +2850,6 @@
                     </div>
                   </div>
 
-                  {/* Selfie photo selected from phone storage */}
                   <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2">
                     <label className="block text-xs font-extrabold text-emerald-950">{t.selfie}</label>
                     <input
@@ -2890,7 +2885,6 @@
               </div>
             )}
 
-            {/* ==================== PAYMENT ==================== */}
             {activeTab === "payment" && (
               <div className="max-w-2xl mx-auto bg-white rounded-2xl p-6 shadow-sm border space-y-4">
                 <div className="flex items-center justify-between gap-2">
@@ -2932,7 +2926,6 @@
               </div>
             )}
 
-            {/* ==================== 10+ DAY COURSES ==================== */}
             {activeTab === "courses" && (
               <div className="space-y-5">
                 <div className="bg-white rounded-2xl p-5 shadow-sm border space-y-2">
@@ -3089,7 +3082,6 @@
               </div>
             )}
 
-            {/* ==================== PROFESSIONAL CARD ==================== */}
             {activeTab === "card" && (
               <div className="max-w-md mx-auto">
                 <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-[#FECB00] bg-gradient-to-br from-[#002664] via-[#001b47] to-slate-950 text-white p-6 space-y-4">
@@ -3129,7 +3121,6 @@
               </div>
             )}
 
-            {/* ==================== CERTIFICATE A4 ==================== */}
             {activeTab === "cert" && (
               <div className="space-y-4">
                 <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border">
@@ -3150,12 +3141,14 @@
 
                 <div
                   id="printable-certificate"
-                  className="bg-white rounded-2xl p-6 sm:p-10 shadow-xl border-8 border-double border-[#002664] max-w-4xl mx-auto space-y-6 text-slate-900"
+                  className="giat-cert-frame rounded-xl p-6 sm:p-10 shadow-2xl max-w-5xl mx-auto space-y-6 text-slate-900"
                 >
-                  {/* En-tête : Organisation | Logo + Académie | Province + Modalité */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center border-b-2 border-[#FECB00] pb-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center border-b-2 border-[#FECB00] pb-4 text-xs relative z-10">
                     <div className="text-start font-extrabold text-[#002664] leading-snug uppercase">
                       GROUPE D&apos;INITIATIVE POUR L&apos;APPRENTISSAGE TECHNOLOGIQUE
+                      <div className="text-[11px] font-semibold text-slate-600 normal-case mt-0.5">
+                        GIAT-TCHAD • Académie d&apos;Intelligence Artificielle
+                      </div>
                     </div>
 
                     <div className="flex flex-col items-center justify-center text-center gap-1">
@@ -3179,15 +3172,13 @@
                     </div>
                   </div>
 
-                  {/* Titre */}
-                  <div className="text-center">
+                  <div className="text-center relative z-10">
                     <h1 className="font-serif-cert text-2xl sm:text-4xl font-extrabold text-[#002664] uppercase tracking-wide">
                       ATTESTATION DE FIN DE FORMATION
                     </h1>
                   </div>
 
-                  {/* Corps : Photo + Date de délivrance à gauche | Mention + Nom Great Vibes à droite */}
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start pt-1 relative z-10">
                     <div className="sm:col-span-4 flex flex-col items-center text-center space-y-2">
                       <div className="w-28 h-32 rounded-xl overflow-hidden border-2 border-[#002664] bg-slate-100 flex items-center justify-center shadow">
                         {user.selfiePhoto ? (
@@ -3202,10 +3193,10 @@
                     </div>
 
                     <div className="sm:col-span-8 space-y-3 text-start text-sm sm:text-base leading-relaxed">
-                      <p className="font-semibold text-slate-700">
+                      <p className="font-semibold text-slate-700 text-center sm:text-start">
                         La présente Attestation est décernée à :
                       </p>
-                      <div className="font-great-vibes text-4xl sm:text-5xl text-[#002664] py-1 border-b border-amber-300/80">
+                      <div className="font-great-vibes text-4xl sm:text-6xl text-[#002664] py-1 border-b border-amber-400 text-center sm:text-start tracking-wide">
                         {user.fullName || "Prénom Nom de l'apprenant(e)"}
                       </div>
                       <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
@@ -3214,8 +3205,7 @@
                     </div>
                   </div>
 
-                  {/* Pied de page : Référence | QR Code | Cachet + PDG + Signature manuscrite */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-6 border-t text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-5 border-t text-xs relative z-10">
                     <div className="text-start space-y-1">
                       <div className="font-bold text-slate-500">N° ATTESTATION</div>
                       <div className="font-extrabold text-[#002664] text-sm">
@@ -3245,23 +3235,21 @@
                         className="w-20 h-20 object-contain opacity-95"
                       />
                       <div className="text-center w-48">
-                        <div className="font-bold text-slate-700">Le PDG Fondateur</div>
                         <div className="font-extrabold text-[#002664]">Mahamat Gombo Abakar</div>
-                        <div className="mt-5 border-b border-dashed border-slate-500 h-6" title="Signature manuscrite après impression"></div>
+                        <div className="font-bold text-slate-700">Le PDG Fondateur</div>
+                        <div className="mt-4 border-b border-dashed border-slate-500 h-5" title="Signature manuscrite après impression"></div>
                         <div className="text-[10px] text-slate-500 mt-0.5">Signature manuscrite</div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Mention légale tout en bas */}
-                  <div className="pt-4 border-t border-slate-200 text-center text-[11px] font-medium text-slate-600">
+                  <div className="pt-3 border-t border-slate-200 text-center text-[11px] font-medium text-slate-600 relative z-10">
                     Cette attestation est délivrée par GIAT-TCHAD à titre privé. Elle atteste de la participation à la formation et ne constitue pas un diplôme d&apos;État.
                   </div>
                 </div>
               </div>
             )}
 
-            {/* ==================== DIRECTORY & QR ==================== */}
             {activeTab === "directory" && (
               <div className="space-y-6">
                 <div className="bg-white rounded-2xl p-6 shadow-sm border space-y-3">
@@ -3321,7 +3309,6 @@
               </div>
             )}
 
-            {/* ==================== ADMIN PDG ==================== */}
             {activeTab === "admin" && (
               <div className="space-y-6">
                 {!adminUnlocked ? (
@@ -3597,7 +3584,6 @@
             )}
           </main>
 
-          {/* Supabase Config Modal */}
           {showSbModal && (
             <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
               <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-3 text-xs">
@@ -3639,7 +3625,6 @@
             </div>
           )}
 
-          {/* Footer */}
           <footer className="no-print bg-slate-900 text-slate-400 text-xs py-6 px-4 mt-10">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
