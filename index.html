@@ -9,10 +9,12 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Cairo:wght@500;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; }
     .font-serif-cert { font-family: 'Playfair Display', serif; }
+    .font-great-vibes { font-family: 'Great Vibes', cursive; }
     @media print {
       body * { visibility: hidden; }
       #printable-certificate, #printable-certificate * { visibility: visible; }
@@ -396,12 +398,12 @@
         heroBadge: "Académie d'Intelligence Artificielle • En Ligne 💻 ou En Présentiel",
         heroTitle: "« L'IA ne te remplacera pas. Celui qui maîtrise l'IA te remplacera. Forme-toi avec GIAT. »",
         heroDesc: "Formation complète sur au moins 10 jours — en ligne 💻 ou en présentiel — ouverte à tous les publics des 23 provinces du Tchad et de la diaspora : élèves, étudiants et chercheurs, commerçant(e)s, emploi, ONG & bureau, entrepreneurs, autres publics, carrefour culturel et bibliothèques numériques.",
-        ctaStart: "S'inscrire & Valider mon KYC",
+        ctaStart: "S'inscrire & Soumettre mon KYC",
         ctaChannels: "Accéder aux Canaux (Meet / WhatsApp / BOTIM)",
         ctaCourses: "Suivre les 10 Modules",
         audienceTitle: "Publics Ciblés — Tous Profils Bienvenus",
         regionsTitle: "Couverture Nationale & Diaspora — 23 Provinces du Tchad + Diaspora",
-        kycTitle: "Inscription & Validation KYC (Recto / Verso + État Civil + Mode)",
+        kycTitle: "Inscription & Soumission KYC (Recto / Verso + État Civil + Mode)",
         fullName: "Nom complet + Prénom *",
         birthDate: "Date de naissance *",
         birthPlace: "Lieu de naissance *",
@@ -414,29 +416,25 @@
         idFront: "Pièce d'identité — RECTO *",
         idBack: "Pièce d'identité — VERSO *",
         selfie: "Photo / Selfie depuis le stockage du téléphone (Carte Pro & Attestation)",
-        kycSubmit: "Valider mon KYC immédiatement →",
+        kycSubmit: "Soumettre mon KYC pour approbation Admin →",
         payTitle: "Confirmation du Paiement Unique — 5 000 FCFA",
-        paySubmit: "Confirmer le paiement de 5 000 FCFA et débloquer les modules →",
+        paySubmit: "Confirmer le paiement de 5 000 FCFA et poursuivre →",
         courseHeader: "Programme Complet GIAT (10 Jours Minimum) — Guide Formateur & Apprenant",
         listenAudio: "Écouter le cours",
         pauseAudio: "Pause",
         resumeAudio: "Reprendre",
         stopAudio: "Arrêter",
         validateMod: "Valider et cocher ce module",
-        unlockFirst: "Validez le KYC et confirmez le paiement de 5 000 FCFA pour débloquer la validation",
+        unlockFirst: "L'approbation KYC par l'Admin et la confirmation du paiement de 5 000 FCFA sont requises",
         cardHeader: "CARTE PROFESSIONNELLE OFFICIELLE",
         bornLabel: "Né(e) le",
         atLabel: "à",
         regionLabel: "Province / Origine",
-        certHeader: "Mon Attestation de Réussite Officielle GIAT (A4)",
+        certHeader: "Mon Attestation de Fin de Formation GIAT (A4)",
         printBtn: "Imprimer / Télécharger PDF A4",
-        certCountry: "RÉPUBLIQUE DU TCHAD",
-        certAcademy: "Académie d'Intelligence Artificielle",
-        certTitle: "ATTESTATION DE RÉUSSITE",
-        certBodyPrefix: "Atteste que",
-        certBodyMid: "né(e) le",
-        certBodyPlace: "à",
-        certBodyEnd: "a suivi et validé avec succès le programme GIAT d'au moins 10 jours en Intelligence Artificielle Appliquée, Éthique et Création de Valeur.",
+        certOrg: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE TECHNOLOGIQUE",
+        certAcademy: "ACADÉMIE D'INTELLIGENCE ARTIFICIELLE",
+        certTitle: "ATTESTATION DE FIN DE FORMATION",
         certNo: "N° ATTESTATION",
         ceoTitle: "Le PDG Fondateur",
         liveTitle: "Canal Interactif en Temps Réel & Assistance Automatisée GIAT",
@@ -444,7 +442,7 @@
         livePlaceholder: "Décrivez votre souci ou question (KYC, paiement 5000F, modules, attestation, Meet, WhatsApp, BOTIM, IA, bibliothèques)...",
         liveSend: "Envoyer & Réponse Auto",
         channelsTitle: "Canaux de Formation Intégrés GIAT (Google Meet, WhatsApp, BOTIM)",
-        channelsSub: "Après validation de votre KYC et paiement de 5 000 FCFA, ouvrez directement votre canal de formation dans l'application sans quitter GIAT.",
+        channelsSub: "Après approbation de votre KYC et paiement de 5 000 FCFA, ouvrez directement votre canal de formation dans l'application sans quitter GIAT.",
         adminTitle: "Administration PDG — Apprenants, KYC, Certificats & Modules",
         adminPinPlaceholder: "Code PIN (1711)",
         adminUnlock: "Déverrouiller",
@@ -481,12 +479,12 @@
         heroBadge: "أكاديمية للذكاء الاصطناعي • عن بُعد 💻 أو حضوري",
         heroTitle: "« الذكاء الاصطناعي لن يستبدلك. الشخص الذي يتقن الذكاء الاصطناعي هو من سيستبدلك. تدرب مع GIAT. »",
         heroDesc: "تكوين متكامل لمدة لا تقل عن 10 أيام — عن بُعد 💻 أو حضورياً — لجميع الفئات في الولايات الـ 23 بتشاد والمهجر، مع ملتقى ثقافي ومركز للمكتبات الرقمية.",
-        ctaStart: "التسجيل وتأكيد KYC",
+        ctaStart: "التسجيل وإرسال KYC",
         ctaChannels: "قنوات التكوين (Meet / واتساب / BOTIM)",
         ctaCourses: "متابعة الوحدات الـ 10",
         audienceTitle: "الفئات المستهدفة — مفتوح لجميع الفئات",
         regionsTitle: "تغطية شاملة — الولايات الـ 23 في تشاد والمهجر",
-        kycTitle: "التسجيل وتأكيد KYC (الوجه الأمامي والخلفي + البيانات المدنية + نمط التكوين)",
+        kycTitle: "التسجيل وإرسال KYC (الوجه الأمامي والخلفي + البيانات المدنية + نمط التكوين)",
         fullName: "الاسم الكامل *",
         birthDate: "تاريخ الميلاد *",
         birthPlace: "مكان الميلاد *",
@@ -499,29 +497,25 @@
         idFront: "صورة الهوية — الوجه الأمامي *",
         idBack: "صورة الهوية — الوجه الخلفي *",
         selfie: "صورة شخصية من ذاكرة الهاتف (للبطاقة المهنية والشهادة)",
-        kycSubmit: "تأكيد ملف KYC فوراً ←",
+        kycSubmit: "إرسال ملف KYC لاعتماد المدير العام ←",
         payTitle: "تأكيد رسوم التكوين — 5,000 فرنك أفريقي",
-        paySubmit: "تأكيد الدفع (5,000 فرنك) وفتح الوحدات ←",
+        paySubmit: "تأكيد الدفع (5,000 فرنك) ←",
         courseHeader: "البرنامج الكامل لـ GIAT (10 أيام على الأقل) — دليل المكون والمتدرب",
         listenAudio: "استمع للدرس",
         pauseAudio: "إيقاف مؤقت",
         resumeAudio: "متابعة",
         stopAudio: "إيقاف",
         validateMod: "اعتماد وتحديد هذه الوحدة",
-        unlockFirst: "أكمل KYC وأكد الدفع (5,000 فرنك) لفتح الاعتماد",
+        unlockFirst: "يجب اعتماد KYC من المدير العام وتأكيد الدفع (5,000 فرنك) لفتح الوحدات",
         cardHeader: "البطاقة المهنية الرسمية",
         bornLabel: "تاريخ الميلاد",
         atLabel: "مكان الميلاد",
         regionLabel: "الولاية / المهجر",
-        certHeader: "شهادة النجاح الرسمية من GIAT (حجم A4)",
+        certHeader: "شهادة إتمام التكوين من GIAT (حجم A4)",
         printBtn: "طباعة / تحميل PDF A4",
-        certCountry: "جمهورية تشاد",
-        certAcademy: "الأكاديمية الوطنية للذكاء الاصطناعي",
-        certTitle: "شهادة إتمام ونجاح",
-        certBodyPrefix: "تشهد الأكاديمية بأن",
-        certBodyMid: "المولود/ة بتاريخ",
-        certBodyPlace: "في",
-        certBodyEnd: "قد أتمّ ونجح في برنامج GIAT التدريبي (10 أيام على الأقل) في الذكاء الاصطناعي التطبيقي والأخلاقيات وصناعة القيمة.",
+        certOrg: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE TECHNOLOGIQUE",
+        certAcademy: "ACADÉMIE D'INTELLIGENCE ARTIFICIELLE",
+        certTitle: "ATTESTATION DE FIN DE FORMATION",
         certNo: "رقم الشهادة",
         ceoTitle: "الرئيس المدير العام المؤسس",
         liveTitle: "القناة التفاعلية المباشرة والمساعدة الآلية GIAT",
@@ -529,7 +523,7 @@
         livePlaceholder: "اكتب سؤالك أو مشكلتك (KYC، الدفع 5000F، الوحدات، الشهادة، Meet، واتساب، BOTIM، الذكاء الاصطناعي، المكتبات)...",
         liveSend: "إرسال ورد آلي",
         channelsTitle: "قنوات التكوين المدمجة في GIAT (Google Meet، واتساب، BOTIM)",
-        channelsSub: "بعد إتمام KYC وتأكيد الدفع (5,000 فرنك)، افتح قناة التكوين داخل المنصة وابدأ التدريب دون مغادرة التطبيق.",
+        channelsSub: "بعد اعتماد KYC وتأكيد الدفع (5,000 فرنك)، افتح قناة التكوين داخل المنصة وابدأ التدريب دون مغادرة التطبيق.",
         adminTitle: "لوحة المدير العام — المتدربون، طلبات KYC، الشهادات والوحدات",
         adminPinPlaceholder: "رمز PIN (2350)",
         adminUnlock: "فتح اللوحة",
@@ -566,12 +560,12 @@
         heroBadge: "Academy of Artificial Intelligence • Online 💻 or In-Person",
         heroTitle: "\"AI will not replace you. Someone who masters AI will replace you. Train with GIAT.\"",
         heroDesc: "Complete at least 10-day training — online 💻 or in-person — across Chad's 23 provinces and the diaspora, plus a cultural crossroads and digital libraries hub.",
-        ctaStart: "Register & Validate KYC",
+        ctaStart: "Register & Submit KYC",
         ctaChannels: "Training Channels (Meet / WhatsApp / BOTIM)",
         ctaCourses: "Open the 10 Modules",
         audienceTitle: "Target Audiences — Every Profile Welcome",
         regionsTitle: "National & Diaspora Reach — All 23 Provinces of Chad + Diaspora",
-        kycTitle: "Registration & KYC Validation (Front / Back ID + Civil Info + Mode)",
+        kycTitle: "Registration & KYC Submission (Front / Back ID + Civil Info + Mode)",
         fullName: "Full Name *",
         birthDate: "Date of Birth *",
         birthPlace: "Place of Birth *",
@@ -584,29 +578,25 @@
         idFront: "ID Document — FRONT *",
         idBack: "ID Document — BACK *",
         selfie: "Photo / Selfie from Phone Storage (Pro Card & Certificate)",
-        kycSubmit: "Validate KYC Immediately →",
+        kycSubmit: "Submit KYC for Admin Approval →",
         payTitle: "One-Time Fee Confirmation — 5,000 FCFA",
-        paySubmit: "Confirm 5,000 FCFA Payment & Unlock Modules →",
+        paySubmit: "Confirm 5,000 FCFA Payment →",
         courseHeader: "Complete GIAT Curriculum (At Least 10 Days) — Trainer & Learner Guide",
         listenAudio: "Listen to lesson",
         pauseAudio: "Pause",
         resumeAudio: "Resume",
         stopAudio: "Stop",
         validateMod: "Validate & Check This Module",
-        unlockFirst: "Complete KYC and confirm 5,000 FCFA payment to unlock validation",
+        unlockFirst: "Admin KYC approval and 5,000 FCFA payment confirmation are required",
         cardHeader: "OFFICIAL PROFESSIONAL CARD",
         bornLabel: "Born on",
         atLabel: "at",
         regionLabel: "Province / Origin",
-        certHeader: "My Official GIAT Certificate of Achievement (A4)",
+        certHeader: "My GIAT Certificate of Completion (A4)",
         printBtn: "Print / Download A4 PDF",
-        certCountry: "REPUBLIC OF CHAD",
-        certAcademy: "Academy of Artificial Intelligence",
-        certTitle: "CERTIFICATE OF ACHIEVEMENT",
-        certBodyPrefix: "Certifies that",
-        certBodyMid: "born on",
-        certBodyPlace: "at",
-        certBodyEnd: "has completed the GIAT training program of at least 10 days in Applied Artificial Intelligence, Ethics, and Value Creation.",
+        certOrg: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE TECHNOLOGIQUE",
+        certAcademy: "ACADÉMIE D'INTELLIGENCE ARTIFICIELLE",
+        certTitle: "ATTESTATION DE FIN DE FORMATION",
         certNo: "CERTIFICATE NO.",
         ceoTitle: "Founder & CEO",
         liveTitle: "Real-Time Interactive Channel & Automated GIAT Helpdesk",
@@ -614,7 +604,7 @@
         livePlaceholder: "Describe your issue or question (KYC, 5000F payment, modules, certificate, Meet, WhatsApp, BOTIM, AI sites, libraries)...",
         liveSend: "Post & Auto-Reply",
         channelsTitle: "Embedded GIAT Training Channels (Google Meet, WhatsApp, BOTIM)",
-        channelsSub: "Once KYC and the 5,000 FCFA payment are confirmed, open your training channel right inside GIAT without leaving the app.",
+        channelsSub: "Once KYC is approved and the 5,000 FCFA payment is confirmed, open your training channel right inside GIAT without leaving the app.",
         adminTitle: "CEO Admin — Learners, KYC Approvals, Certificates & Modules",
         adminPinPlaceholder: "PIN Code (2350)",
         adminUnlock: "Unlock",
@@ -821,14 +811,14 @@
           en: "Capstone Project, Personal Action Plan & GIAT Certificate"
         },
         lesson: {
-          fr: "Objectif formateur & apprenant : Synthétiser les acquis des 10 jours dans un plan d'action concret (études, commerce, emploi, ONG, entrepreneuriat ou diaspora) et valider le parcours complet. Déroulé : (1) Bilan des compétences acquises ; (2) Plan d'action immédiat et à 30 jours ; (3) Validation finale pour débloquer l'Attestation officielle avec cachet et signature du PDG. Critère de validation : compléter le module final et valider les 10 modules.",
+          fr: "Objectif formateur & apprenant : Synthétiser les acquis des 10 jours dans un plan d'action concret (études, commerce, emploi, ONG, entrepreneuriat ou diaspora) et valider le parcours complet. Déroulé : (1) Bilan des compétences acquises ; (2) Plan d'action immédiat et à 30 jours ; (3) Validation finale pour débloquer l'Attestation de Fin de Formation avec cachet et signature du PDG. Critère de validation : compléter le module final et valider les 10 modules.",
           ar: "هدف المكون والمتدرب: تلخيص مكتسبات الأيام العشرة في خطة عمل عملية (للدراسة أو التجارة أو العمل أو المشاريع أو المهجر) وإتمام المسار. المحاور: (1) مراجعة المهارات المكتسبة؛ (2) خطة عمل فورية ولـ 30 يوماً؛ (3) الاعتماد النهائي لفتح الشهادة بالختم وتوقيع المدير العام. معيار الاعتماد: إتمام جميع الوحدات العشر.",
           en: "Trainer & learner goal: Turn the 10-day program into a practical action plan (study, trade, work, NGOs, business, or diaspora) and complete the track. Outline: (1) Skill recap; (2) Immediate & 30-day action plan; (3) Final completion to unlock Certificate with seal and CEO signature. Completion check: finish all 10 modules."
         },
         quiz: {
-          fr: { q: "Que débloque la validation complète des 10 modules de formation ?", opts: ["L'Attestation officielle GIAT avec numéro, QR Code, cachet et signature", "Rien", "L'effacement des progrès"], ans: 0 },
+          fr: { q: "Que débloque la validation complète des 10 modules de formation ?", opts: ["L'Attestation de Fin de Formation GIAT avec numéro, QR Code, cachet et signature", "Rien", "L'effacement des progrès"], ans: 0 },
           ar: { q: "ماذا يفتح إتمام جميع الوحدات العشر للتدريب؟", opts: ["شهادة GIAT الرسمية برقمها ورمز QR والختم والتوقيع", "لا شيء", "حذف التقدم"], ans: 0 },
-          en: { q: "What does completing all 10 training modules unlock?", opts: ["Official GIAT Certificate with ID, QR Code, seal, and signature", "Nothing", "Resetting progress"], ans: 0 }
+          en: { q: "What does completing all 10 training modules unlock?", opts: ["GIAT Certificate of Completion with ID, QR Code, seal, and signature", "Nothing", "Resetting progress"], ans: 0 }
         }
       }
     ];
@@ -901,21 +891,21 @@
       }
       if (q.includes("meet") || q.includes("whatsapp") || q.includes("botim") || q.includes("canal") || q.includes("واتساب")) {
         if (lang === "ar") {
-          return "🤖 رد آلي GIAT (قنوات التكوين): بعد إتمام KYC وتأكيد الدفع (5,000 FCFA)، افتح تبويب «Meet / واتساب / BOTIM» واضغط على القناة المطلوبة لبدء التدريب مباشرة داخل المنصة دون مغادرتها.";
+          return "🤖 رد آلي GIAT (قنوات التكوين): بعد اعتماد KYC وتأكيد الدفع (5,000 FCFA)، افتح تبويب «Meet / واتساب / BOTIM» واضغط على القناة المطلوبة لبدء التدريب مباشرة داخل المنصة دون مغادرتها.";
         }
         if (lang === "en") {
-          return "🤖 GIAT Auto-Reply (Training Channels): Once KYC and the 5,000 FCFA payment are confirmed, open Meet / WhatsApp / BOTIM and click your channel to start training right inside GIAT without leaving the app.";
+          return "🤖 GIAT Auto-Reply (Training Channels): Once KYC is approved and the 5,000 FCFA payment is confirmed, open Meet / WhatsApp / BOTIM and click your channel to start training right inside GIAT without leaving the app.";
         }
-        return "🤖 Réponse Auto GIAT (Canaux Meet / WhatsApp / BOTIM) : Une fois votre KYC et le paiement de 5 000 FCFA validés, ouvrez l'onglet « Meet / WhatsApp / BOTIM » et cliquez sur le canal souhaité pour démarrer la formation directement dans l'application.";
+        return "🤖 Réponse Auto GIAT (Canaux Meet / WhatsApp / BOTIM) : Une fois votre KYC approuvé et le paiement de 5 000 FCFA confirmé, ouvrez l'onglet « Meet / WhatsApp / BOTIM » et cliquez sur le canal souhaité pour démarrer la formation directement dans l'application.";
       }
       if (q.includes("kyc") || q.includes("pièce") || q.includes("recto") || q.includes("verso") || q.includes("identité") || q.includes("selfie") || q.includes("هوية")) {
-        return "🤖 Réponse Auto GIAT (KYC) : Renseignez votre nom, date et lieu de naissance, téléphone, email, province/diaspora et modalité (En ligne 💻 ou Présentiel), ajoutez les photos RECTO/VERSO ainsi que votre photo/selfie depuis le stockage du téléphone, puis validez votre KYC.";
+        return "🤖 Réponse Auto GIAT (KYC) : Renseignez votre nom, date et lieu de naissance, téléphone, email, province/diaspora et modalité (En ligne 💻 ou Présentiel), ajoutez les photos RECTO/VERSO ainsi que votre photo/selfie depuis le stockage du téléphone, puis soumettez votre KYC pour approbation par l'Admin PDG.";
       }
       if (q.includes("pai") || q.includes("5000") || q.includes("5 000") || q.includes("moov") || q.includes("airtel") || q.includes("دفع")) {
-        return "🤖 Réponse Auto GIAT (Paiement 5 000 FCFA) : Effectuez le paiement de 5 000 FCFA via Moov Money (+235 92 82 52 52) ou Airtel Money (+235 66 78 75 46), puis saisissez votre référence de transaction dans « 2. Paiement 5000F » pour débloquer les modules.";
+        return "🤖 Réponse Auto GIAT (Paiement 5 000 FCFA) : Effectuez le paiement de 5 000 FCFA via Moov Money (+235 92 82 52 52) ou Airtel Money (+235 66 78 75 46), puis saisissez votre référence de transaction dans « 2. Paiement 5000F ».";
       }
       if (q.includes("module") || q.includes("cours") || q.includes("attestation") || q.includes("certificat") || q.includes("شهادة")) {
-        return "🤖 Réponse Auto GIAT (Cours & Attestation) : Validez chaque module après le quiz pour le cocher (✅). Une fois les 10 modules complétés, votre attestation avec photo, numéro, QR Code, cachet officiel et signature du PDG s'active automatiquement.";
+        return "🤖 Réponse Auto GIAT (Cours & Attestation) : Validez chaque module après le quiz pour le cocher (✅). Une fois les 10 modules complétés, votre Attestation de Fin de Formation avec photo, numéro, QR Code, cachet officiel et signature manuscrite du PDG s'active automatiquement.";
       }
       return "🤖 Réponse Auto GIAT : Votre message (« " + rawText + " ») est pris en compte. Indiquez votre sujet (KYC, paiement 5000F, 10 modules, attestation, Meet, WhatsApp, BOTIM, Sites IA, E-Commerce, Fret/Douane, Administration ou Bibliothèques) pour une aide immédiate.";
     }
@@ -999,10 +989,10 @@
       const [notifications, setNotifications] = useState([
         {
           id: "N-1",
-          text: "Plateforme GIAT enrichie : accès direct aux sites officiels des IA, Hub E-Commerce avec convertisseur de devises 💱, calcul automatique fret & douane, dossiers pour l'administration publique et Bibliothèques Numériques.",
+          text: "Plateforme GIAT enrichie : nouvelle Attestation de Fin de Formation (Great Vibes + date de délivrance + mention légale), approbation KYC par Admin PDG avant les 10 modules, Hub E-Commerce 💱 et Bibliothèques Numériques.",
           time: "Maintenant",
           read: false,
-          tab: "ecommerce"
+          tab: "cert"
         }
       ]);
       const [notifOpen, setNotifOpen] = useState(false);
@@ -1096,6 +1086,14 @@
         () => notifications.filter((n) => !n.read).length,
         [notifications]
       );
+
+      const issueDateLabel =
+        user.certifiedAt ||
+        new Date().toLocaleDateString("fr-FR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
 
       const addLiveEvent = (author, region, text, type = "member") => {
         const entry = {
@@ -1281,6 +1279,13 @@
         notify(`KYC approuvé par Admin pour ${cand.fullName}.`, "admin", true);
       };
 
+      const adminRejectKyc = async (cand) => {
+        const updated = { ...cand, kycStatus: "rejected" };
+        setAllCandidates((prev) => prev.map((c) => (c.id === cand.id ? updated : c)));
+        if (user.id === cand.id) setUser(updated);
+        notify(`KYC rejeté par Admin pour ${cand.fullName}.`, "admin", true);
+      };
+
       const adminConfirmPayment = async (cand) => {
         const updated = {
           ...cand,
@@ -1300,7 +1305,13 @@
           .slice(0, 3)
           .toUpperCase();
         const certNumber = cand.certNumber || `GIAT-2026-${code}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        const certifiedAt = cand.certifiedAt || new Date().toLocaleDateString("fr-FR");
+        const certifiedAt =
+          cand.certifiedAt ||
+          new Date().toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
         const allIds = allModules.map((m) => m.id);
         const updated = {
           ...cand,
@@ -1367,9 +1378,9 @@
           return;
         }
         const modeLabel = user.mode === "presential" ? t.modePresential : t.modeOnline;
-        await persistCandidate({ ...user, kycStatus: "verified" });
+        await persistCandidate({ ...user, kycStatus: "pending" });
         notify(
-          `KYC validé pour ${user.fullName} (${user.region} • ${modeLabel}). Passez au paiement de 5 000 FCFA.`,
+          `KYC soumis pour ${user.fullName} (${user.region} • ${modeLabel}). En attente d'approbation par l'Admin PDG avant l'accès aux 10 modules.`,
           "payment",
           true
         );
@@ -1384,12 +1395,15 @@
         }
         const nextUser = {
           ...user,
-          kycStatus: user.kycStatus === "none" ? "verified" : user.kycStatus,
           paymentStatus: "paid"
         };
         await persistCandidate(nextUser);
+        const kycNotice =
+          nextUser.kycStatus === "verified"
+            ? "Les 10 modules et les canaux Meet / WhatsApp / BOTIM sont débloqués !"
+            : "Votre KYC doit être approuvé par l'Admin PDG pour débloquer les 10 modules.";
         notify(
-          `Paiement de 5 000 FCFA confirmé (Réf: ${user.txId.trim()}) pour ${user.fullName || "Apprenant"}. Les 10 modules et les canaux Meet / WhatsApp / BOTIM sont débloqués !`,
+          `Paiement de 5 000 FCFA confirmé (Réf: ${user.txId.trim()}) pour ${user.fullName || "Apprenant"}. ${kycNotice}`,
           "courses",
           true
         );
@@ -1397,12 +1411,14 @@
       };
 
       const isKycOk = user.kycStatus === "verified";
+      const isKycPending = user.kycStatus === "pending";
+      const isKycRejected = user.kycStatus === "rejected";
       const isPaidOk = user.paymentStatus === "paid";
       const conditionsMet = isKycOk && isPaidOk;
 
       const handleValidateModule = async (modId) => {
         if (!conditionsMet) {
-          notify("Veuillez d'abord valider votre KYC et confirmer le paiement de 5 000 FCFA.");
+          notify("Veuillez attendre l'approbation de votre KYC par l'Admin PDG et confirmer le paiement de 5 000 FCFA.");
           return;
         }
         const mod = allModules.find((m) => m.id === modId);
@@ -1430,7 +1446,11 @@
             .toUpperCase();
           const rand = String(Math.floor(1000 + Math.random() * 9000));
           certNumber = `GIAT-2026-${code}-${rand}`;
-          certifiedAt = new Date().toLocaleDateString("fr-FR");
+          certifiedAt = new Date().toLocaleDateString("fr-FR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
         }
 
         await persistCandidate({
@@ -1509,7 +1529,7 @@
 
       const handleOpenTrainingChannel = (channelKey) => {
         if (!conditionsMet) {
-          notify("Conditions requises : validez d'abord votre KYC et confirmez le paiement de 5 000 FCFA.");
+          notify("Conditions requises : votre KYC doit être approuvé par l'Admin PDG et votre paiement de 5 000 FCFA confirmé.");
           if (!isKycOk) setActiveTab("kyc");
           else setActiveTab("payment");
           return;
@@ -1637,11 +1657,13 @@
         const list = allCandidates.length > 0 ? allCandidates : (user.fullName ? [user] : []);
         const learnersCount = list.length;
         const kycVerifiedCount = list.filter((c) => c.kycStatus === "verified").length;
+        const kycPendingCount = list.filter((c) => c.kycStatus === "pending").length;
         const paidCount = list.filter((c) => c.paymentStatus === "paid").length;
         const certsIssuedCount = list.filter((c) => Boolean(c.certNumber)).length + SAMPLE_LAUREATES.length;
         return {
           learnersCount,
           kycVerifiedCount,
+          kycPendingCount,
           paidCount,
           certsIssuedCount,
           list
@@ -1817,7 +1839,7 @@
                   { id: "solutions", label: `🎯 ${t.navSolutions}` },
                   { id: "live", label: `📡 ${t.navLive} (${liveFeed.length})` },
                   { id: "channels", label: `🎥 ${t.navChannels}` },
-                  { id: "kyc", label: `${t.navKyc} ${isKycOk ? "✅" : ""}` },
+                  { id: "kyc", label: `${t.navKyc} ${isKycOk ? "✅" : isKycPending ? "⏳" : isKycRejected ? "❌" : ""}` },
                   { id: "payment", label: `${t.navPay} ${isPaidOk ? "✅" : ""}` },
                   { id: "courses", label: `${t.navCourses} (${user.completedModules?.length || 0}/${allModules.length})` },
                   { id: "card", label: `🪪 ${t.navCard}` },
@@ -2457,8 +2479,8 @@
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-xl bg-slate-50 border text-xs font-bold">
-                    <span className={isKycOk ? "text-emerald-700" : "text-amber-700"}>
-                      1. KYC : {isKycOk ? "Validé ✅" : "À valider"}
+                    <span className={isKycOk ? "text-emerald-700" : isKycPending ? "text-amber-700" : "text-red-700"}>
+                      1. KYC : {isKycOk ? "Approuvé ✅" : isKycPending ? "En attente d'approbation ⏳" : isKycRejected ? "Rejeté ❌" : "À soumettre"}
                     </span>
                     <span>•</span>
                     <span className={isPaidOk ? "text-emerald-700" : "text-amber-700"}>
@@ -2574,7 +2596,7 @@
                               ? "WhatsApp"
                               : "BOTIM"}
                           </strong>{" "}
-                          puis validez chaque module dans l'onglet Cours pour obtenir votre Attestation officielle.
+                          puis validez chaque module dans l'onglet Cours pour obtenir votre Attestation de Fin de Formation.
                         </p>
                         <button
                           onClick={() => setActiveTab("courses")}
@@ -2591,14 +2613,14 @@
                       Conditions de formation non encore remplies
                     </div>
                     <p className="text-xs sm:text-sm text-amber-900">
-                      Validez votre KYC et confirmez le paiement de 5 000 FCFA pour accéder directement aux canaux Google Meet, WhatsApp et BOTIM.
+                      Votre KYC doit être approuvé par l&apos;Admin PDG et le paiement de 5 000 FCFA confirmé pour accéder directement aux canaux Google Meet, WhatsApp et BOTIM.
                     </p>
                     <div className="flex justify-center gap-3">
                       <button
                         onClick={() => setActiveTab("kyc")}
                         className="px-4 py-2 rounded-xl bg-[#002664] text-white font-extrabold text-xs"
                       >
-                        1. Valider KYC
+                        1. Soumettre KYC
                       </button>
                       <button
                         onClick={() => setActiveTab("payment")}
@@ -2673,7 +2695,17 @@
                   <h2 className="text-xl font-extrabold text-slate-900">{t.kycTitle}</h2>
                   {isKycOk && (
                     <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
-                      KYC Validé ✅
+                      KYC Approuvé ✅
+                    </span>
+                  )}
+                  {isKycPending && (
+                    <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                      En attente d&apos;approbation ⏳
+                    </span>
+                  )}
+                  {isKycRejected && (
+                    <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-extrabold">
+                      Rejeté ❌ — Veuillez resoumettre
                     </span>
                   )}
                 </div>
@@ -2842,7 +2874,7 @@
                           className="w-16 h-16 object-cover rounded-xl border border-emerald-400"
                         />
                         <span className="text-xs text-emerald-800 font-semibold">
-                          Photo prête pour la Carte Professionnelle et l'Attestation de Réussite.
+                          Photo prête pour la Carte Professionnelle et l&apos;Attestation de Fin de Formation.
                         </span>
                       </div>
                     )}
@@ -2914,6 +2946,26 @@
                     <div className="h-full bg-[#FECB00] transition-all" style={{ width: `${progressPct}%` }}></div>
                   </div>
                 </div>
+
+                {!conditionsMet && (
+                  <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 font-semibold flex flex-wrap items-center justify-between gap-3">
+                    <span>
+                      🔒 {isKycPending ? "Votre KYC est en attente d'approbation par l'Admin PDG." : isKycRejected ? "Votre KYC a été rejeté. Veuillez le corriger." : "Validez les prérequis (KYC approuvé par Admin PDG + paiement 5 000 FCFA) pour débloquer la validation des 10 modules."}
+                    </span>
+                    <div className="flex gap-2">
+                      {!isKycOk && (
+                        <button onClick={() => setActiveTab("kyc")} className="px-3 py-1.5 rounded-lg bg-[#002664] text-white text-xs font-extrabold">
+                          Voir KYC
+                        </button>
+                      )}
+                      {!isPaidOk && (
+                        <button onClick={() => setActiveTab("payment")} className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">
+                          Paiement 5 000F
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                   <div className="space-y-2 max-h-[600px] overflow-y-auto pe-1">
@@ -3098,89 +3150,112 @@
 
                 <div
                   id="printable-certificate"
-                  className="bg-white rounded-2xl p-6 sm:p-10 shadow-xl border-8 border-double border-[#002664] max-w-4xl mx-auto text-center space-y-6"
+                  className="bg-white rounded-2xl p-6 sm:p-10 shadow-xl border-8 border-double border-[#002664] max-w-4xl mx-auto space-y-6 text-slate-900"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-[#002664] border-b-2 border-[#FECB00] pb-3">
-                    <span>{t.certCountry}</span>
-                    <div className="flex items-center gap-2">
-                      <GiatLogo className="w-10 h-10" />
-                      <span>GIAT TCHAD • {modeLabel}</span>
+                  {/* En-tête : Organisation | Logo + Académie | Province + Modalité */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center border-b-2 border-[#FECB00] pb-4 text-xs">
+                    <div className="text-start font-extrabold text-[#002664] leading-snug uppercase">
+                      GROUPE D&apos;INITIATIVE POUR L&apos;APPRENTISSAGE TECHNOLOGIQUE
                     </div>
-                    <span>{user.region}</span>
+
+                    <div className="flex flex-col items-center justify-center text-center gap-1">
+                      <img
+                        src="./logo.png"
+                        alt="Logo GIAT"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = FALLBACK_LOGO_SVG;
+                        }}
+                        className="w-14 h-14 object-contain rounded-xl bg-white p-0.5 border border-[#FECB00]"
+                      />
+                      <div className="text-[11px] font-extrabold tracking-wider text-[#002664] uppercase">
+                        ACADÉMIE D&apos;INTELLIGENCE ARTIFICIELLE
+                      </div>
+                    </div>
+
+                    <div className="text-start sm:text-end font-bold text-slate-700 leading-snug">
+                      <div className="text-[#002664] font-extrabold">{user.region || "N'Djamena"}</div>
+                      <div>{user.mode === "presential" ? "En présentiel" : "En ligne"}</div>
+                    </div>
                   </div>
 
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.2em] text-amber-700 font-extrabold">
-                      {t.certAcademy}
-                    </div>
-                    <h1 className="font-serif-cert text-2xl sm:text-4xl font-extrabold text-[#002664] mt-1">
-                      {t.certTitle}
+                  {/* Titre */}
+                  <div className="text-center">
+                    <h1 className="font-serif-cert text-2xl sm:text-4xl font-extrabold text-[#002664] uppercase tracking-wide">
+                      ATTESTATION DE FIN DE FORMATION
                     </h1>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-5 max-w-3xl mx-auto">
-                    {user.selfiePhoto && (
-                      <img
-                        src={user.selfiePhoto}
-                        alt="Photo Apprenant"
-                        className="w-24 h-28 object-cover rounded-xl border-2 border-[#002664] shadow shrink-0"
-                      />
-                    )}
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed text-start sm:text-center">
-                      {t.certBodyPrefix}{" "}
-                      <strong className="font-serif-cert text-xl sm:text-2xl text-slate-900 underline decoration-[#FECB00]">
-                        {user.fullName || "[NOM COMPLET]"}
-                      </strong>
-                      , {t.certBodyMid} <strong>{user.birthDate || "[DATE DE NAISSANCE]"}</strong>{" "}
-                      {t.certBodyPlace} <strong>{user.birthPlace || "[LIEU DE NAISSANCE]"}</strong>,{" "}
-                      {t.certBodyEnd}
-                    </p>
+                  {/* Corps : Photo + Date de délivrance à gauche | Mention + Nom Great Vibes à droite */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start pt-2">
+                    <div className="sm:col-span-4 flex flex-col items-center text-center space-y-2">
+                      <div className="w-28 h-32 rounded-xl overflow-hidden border-2 border-[#002664] bg-slate-100 flex items-center justify-center shadow">
+                        {user.selfiePhoto ? (
+                          <img src={user.selfiePhoto} alt="Photo de l'apprenant" className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="text-xs text-slate-400 px-2">Photo apprenant(e)</span>
+                        )}
+                      </div>
+                      <div className="text-xs font-semibold text-slate-700 leading-snug">
+                        Fait à N&apos;Djamena, le {issueDateLabel}
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-8 space-y-3 text-start text-sm sm:text-base leading-relaxed">
+                      <p className="font-semibold text-slate-700">
+                        La présente Attestation est décernée à :
+                      </p>
+                      <div className="font-great-vibes text-4xl sm:text-5xl text-[#002664] py-1 border-b border-amber-300/80">
+                        {user.fullName || "Prénom Nom de l'apprenant(e)"}
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        En foi de quoi, la présente attestation lui est délivrée par <strong>GIAT-TCHAD</strong> pour lui servir et valoir ce que de droit, après avoir suivi avec succès la formation en <strong>Intelligence Artificielle</strong>.
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center pt-5 border-t text-xs">
+                  {/* Pied de page : Référence | QR Code | Cachet + PDG + Signature manuscrite */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-6 border-t text-xs">
                     <div className="text-start space-y-1">
-                      <div className="font-bold text-slate-500">{t.certNo} :</div>
+                      <div className="font-bold text-slate-500">N° ATTESTATION</div>
                       <div className="font-extrabold text-[#002664] text-sm">
                         {user.certNumber || "GIAT-2026-EN-ATTENTE"}
                       </div>
-                      <div className="text-slate-500">{user.certifiedAt || "—"}</div>
+                      <div className="text-[11px] text-slate-500">Vérification en ligne via QR Code</div>
                     </div>
 
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center justify-center">
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(
-                          user.certNumber || "GIAT-TCHAD-OFFICIEL"
+                          user.certNumber || "GIAT-TCHAD-VERIFICATION"
                         )}`}
-                        alt="QR Code"
-                        className="w-24 h-24 border p-1 rounded-lg"
+                        alt="QR Code de vérification"
+                        className="w-24 h-24 border p-1 rounded-lg bg-white"
                       />
                     </div>
 
-                    <div className="flex flex-col items-center justify-center space-y-1">
-                      {user.certNumber ? (
-                        <>
-                          <img
-                            src="./cachet-giat.png"
-                            alt="Cachet Officiel GIAT"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = FALLBACK_LOGO_SVG;
-                            }}
-                            className="w-24 h-24 object-contain -rotate-6 opacity-95"
-                          />
-                          <div className="pt-1 border-t border-slate-300 w-44 text-center">
-                            <div className="font-bold text-slate-700">{t.ceoTitle}</div>
-                            <div className="font-serif-cert italic text-base font-bold text-[#002664]">
-                              Mahamat Gombo Abakar
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <div className="px-3 py-2 rounded-xl border border-dashed text-[11px] text-slate-400">
-                          Cachet & signature débloqués à la fin des modules
-                        </div>
-                      )}
+                    <div className="flex flex-col items-center justify-center space-y-1.5">
+                      <img
+                        src="./cachet-giat.png"
+                        alt="Cachet GIAT"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = FALLBACK_LOGO_SVG;
+                        }}
+                        className="w-20 h-20 object-contain opacity-95"
+                      />
+                      <div className="text-center w-48">
+                        <div className="font-bold text-slate-700">Le PDG Fondateur</div>
+                        <div className="font-extrabold text-[#002664]">Mahamat Gombo Abakar</div>
+                        <div className="mt-5 border-b border-dashed border-slate-500 h-6" title="Signature manuscrite après impression"></div>
+                        <div className="text-[10px] text-slate-500 mt-0.5">Signature manuscrite</div>
+                      </div>
                     </div>
+                  </div>
+
+                  {/* Mention légale tout en bas */}
+                  <div className="pt-4 border-t border-slate-200 text-center text-[11px] font-medium text-slate-600">
+                    Cette attestation est délivrée par GIAT-TCHAD à titre privé. Elle atteste de la participation à la formation et ne constitue pas un diplôme d&apos;État.
                   </div>
                 </div>
               </div>
@@ -3300,7 +3375,7 @@
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
                       <div className="bg-white rounded-2xl p-4 border shadow-sm">
                         <div className="text-xs text-slate-500 font-bold">Apprenant(e)s</div>
                         <div className="text-2xl font-extrabold text-[#002664] mt-1">
@@ -3308,7 +3383,13 @@
                         </div>
                       </div>
                       <div className="bg-white rounded-2xl p-4 border shadow-sm">
-                        <div className="text-xs text-slate-500 font-bold">KYC Vérifiés</div>
+                        <div className="text-xs text-slate-500 font-bold">KYC En attente</div>
+                        <div className="text-2xl font-extrabold text-amber-600 mt-1">
+                          {adminStats.kycPendingCount}
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-2xl p-4 border shadow-sm">
+                        <div className="text-xs text-slate-500 font-bold">KYC Approuvés</div>
                         <div className="text-2xl font-extrabold text-blue-700 mt-1">
                           {adminStats.kycVerifiedCount}
                         </div>
@@ -3321,7 +3402,7 @@
                       </div>
                       <div className="bg-white rounded-2xl p-4 border shadow-sm">
                         <div className="text-xs text-slate-500 font-bold">Certificats Délivrés</div>
-                        <div className="text-2xl font-extrabold text-amber-600 mt-1">
+                        <div className="text-2xl font-extrabold text-slate-900 mt-1">
                           {adminStats.certsIssuedCount}
                         </div>
                       </div>
@@ -3329,7 +3410,7 @@
 
                     <div className="bg-white rounded-2xl p-6 border shadow-sm space-y-4">
                       <h3 className="font-extrabold text-base text-[#002664]">
-                        Demandes de Vérification KYC & Approbations ({adminStats.list.length})
+                        Liste des Apprenant(e)s, Vérification KYC & Approbations ({adminStats.list.length})
                       </h3>
 
                       {adminStats.list.length === 0 ? (
@@ -3354,7 +3435,12 @@
                                   Né(e) le <strong>{cand.birthDate || "—"}</strong> à <strong>{cand.birthPlace || "—"}</strong> • Tél : {cand.phone || "—"}
                                 </div>
                                 <div className="flex flex-wrap gap-2 pt-1">
-                                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 font-bold">
+                                  <span className={`px-2.5 py-0.5 rounded-full font-bold ${
+                                    cand.kycStatus === "verified" ? "bg-blue-50 text-blue-800" :
+                                    cand.kycStatus === "pending" ? "bg-amber-100 text-amber-900" :
+                                    cand.kycStatus === "rejected" ? "bg-red-100 text-red-800" :
+                                    "bg-slate-100 text-slate-700"
+                                  }`}>
                                     KYC : {cand.kycStatus}
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold">
@@ -3378,6 +3464,13 @@
                                   className="px-3 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-extrabold"
                                 >
                                   Approuver KYC
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => adminRejectKyc(cand)}
+                                  className="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-extrabold"
+                                >
+                                  Rejeter KYC
                                 </button>
                                 <button
                                   type="button"
@@ -3552,7 +3645,7 @@
               <div className="flex items-center gap-2.5">
                 <GiatLogo className="w-8 h-8" />
                 <span>
-                  <strong className="text-white">GIAT — Groupe d'Initiative pour l'Apprentissage Technologique</strong> • {modeLabel} • PDG Mahamat Gombo Abakar
+                  <strong className="text-white">GIAT — Groupe d&apos;Initiative pour l&apos;Apprentissage Technologique</strong> • {modeLabel} • PDG Mahamat Gombo Abakar
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-3">
