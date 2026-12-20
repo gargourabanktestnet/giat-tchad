@@ -11,11 +11,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background-color: #f1f5f9; color: #0f172a; }
     .font-serif-cert { font-family: 'Playfair Display', serif; }
     .font-alex-brush { font-family: 'Alex Brush', cursive; }
 
-    /* Attestation claire : sans bleu ni jaune/or */
     .giat-cert-frame {
       position: relative;
       background: #ffffff;
@@ -53,10 +52,10 @@
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect width="120" height="120" rx="24" fill="#ffffff" stroke="#334155" stroke-width="5"/>
-        <circle cx="60" cy="44" r="18" fill="none" stroke="#0f172a" stroke-width="4"/>
-        <text x="60" y="88" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="24">GIAT</text>
-        <text x="60" y="106" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="1.5">TCHAD</text>
+        <rect width="120" height="120" rx="24" fill="#002664" stroke="#FECB00" stroke-width="5"/>
+        <circle cx="60" cy="44" r="18" fill="none" stroke="#FECB00" stroke-width="4"/>
+        <text x="60" y="88" text-anchor="middle" fill="#FECB00" font-family="Arial, sans-serif" font-weight="900" font-size="24">GIAT</text>
+        <text x="60" y="106" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="1.5">TCHAD</text>
       </svg>
     `);
 
@@ -69,92 +68,39 @@
           onError={() => {
             if (src !== FALLBACK_LOGO_SVG) setSrc(FALLBACK_LOGO_SVG);
           }}
-          className={`${className} rounded-xl object-contain bg-white p-0.5 shadow-sm border border-slate-300`}
+          className={`${className} rounded-xl object-contain bg-white p-0.5 shadow-md border-2 border-[#FECB00]`}
         />
       );
     }
 
-    const OFFICIAL_AI_PLATFORMS = [
-      { name: "ChatGPT", desc: "Rédaction, explication de cours, structuration & brainstorming", url: "https://chatgpt.com/" },
-      { name: "Gemini", desc: "Recherche multimédia, synthèse, traduction & organisation", url: "https://gemini.google.com/" },
-      { name: "Meta AI", desc: "Assistance rapide, idées & échanges multilingues", url: "https://www.meta.ai/" },
-      { name: "Perplexity", desc: "Recherche documentée avec sources & références vérifiables", url: "https://www.perplexity.ai/" },
-      { name: "Claude", desc: "Analyse de documents longs, structuration & rédaction claire", url: "https://claude.ai/" },
-      { name: "Copilot", desc: "Productivité bureautique, tableaux, présentations & code", url: "https://copilot.microsoft.com/" }
-    ];
-
-    const OFFICIAL_ECOMMERCE_PLATFORMS = [
-      { name: "Alibaba", badge: { fr: "B2B / Gros", ar: "جملة / مصانع", en: "B2B / Wholesale" }, desc: { fr: "Achat en gros auprès des fabricants internationaux.", ar: "الشراء بالجملة مباشرة من المصانع الدولية.", en: "Wholesale sourcing directly from manufacturers." }, url: "https://www.alibaba.com/" },
-      { name: "Amazon", badge: { fr: "Mondial", ar: "عالمي", en: "Global" }, desc: { fr: "Équipements, livres, high-tech et marques mondiales.", ar: "معدات وكتب وتكنولوجيا وعلامات عالمية.", en: "Equipment, books, tech, and global brands." }, url: "https://www.amazon.com/" },
-      { name: "AliExpress", badge: { fr: "Détail / Import", ar: "مفرق / استيراد", en: "Retail / Import" }, desc: { fr: "Commandes à l'unité ou en petits lots.", ar: "طلبات بالقطعة أو بكميات صغيرة.", en: "Single-item or small-batch orders." }, url: "https://www.aliexpress.com/" },
-      { name: "Pinduoduo", badge: { fr: "Achats Groupés", ar: "شراء جماعي", en: "Group Buy" }, desc: { fr: "Achats groupés compétitifs en Chine.", ar: "شراء جماعي تنافسي في الصين.", en: "Competitive China group buying." }, url: "https://www.pinduoduo.com/" },
-      { name: "SHEIN", badge: { fr: "Mode", ar: "أزياء", en: "Fashion" }, desc: { fr: "Vêtements, chaussures et accessoires.", ar: "ملابس وأحذية وإكسسوارات.", en: "Clothing, shoes, and accessories." }, url: "https://www.shein.com/" },
-      { name: "1688.com", badge: { fr: "Grossistes Chine", ar: "تجار جملة", en: "China Wholesalers" }, desc: { fr: "Grossistes domestiques en Chine pour importateurs.", ar: "تجار الجملة المحليون في الصين.", en: "Domestic Chinese wholesalers." }, url: "https://www.1688.com/" }
-    ];
-
-    const DEFAULT_PDF_BOOKS = [
-      {
-        id: "PDF-1",
-        audience: "eleves",
-        title: { fr: "Guide de Lecture, Prise de Notes & Révision Méthodique", ar: "دليل القراءة وتدوين الملاحظات والمراجعة المنهجية", en: "Reading, Note-Taking & Study Revision Guide" },
-        author: "GIAT Tchad — Pédagogie",
-        pages: "42 p.",
-        summary: { fr: "Méthodes pour comprendre un cours avant de s'exercer et préparer les examens.", ar: "أساليب فهم الدرس قبل التطبيق والاستعداد للامتحانات.", en: "Methods to grasp lessons before practice and exams." },
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
-      },
-      {
-        id: "PDF-2",
-        audience: "etudiants_chercheurs",
-        title: { fr: "Méthodologie de Recherche Scientifique & Vérification des Sources", ar: "منهجية البحث العلمي والتحقق من المراجع", en: "Scientific Research Methodology & Source Verification" },
-        author: "GIAT Tchad — Recherche",
-        pages: "68 p.",
-        summary: { fr: "Structurer une problématique, citer rigoureusement et croiser les sources avec l'IA.", ar: "صياغة الإشكالية والتوثيق الدقيق والتحقق من المصادر.", en: "Frame research questions, cite accurately, and verify sources." },
-        url: "https://unesdoc.unesco.org/ark:/48223/pf0000377071"
-      },
-      {
-        id: "PDF-3",
-        audience: "commercants",
-        title: { fr: "Manuel du Commerçant : Fiches Produits, Stocks & Marges FCFA", ar: "دليل التاجر: بطاقات المنتجات والمخزون والهوامش بالفرنك", en: "Merchant Manual: Product Sheets, Stock & FCFA Margins" },
-        author: "GIAT Tchad — Commerce",
-        pages: "54 p.",
-        summary: { fr: "Calcul des coûts, importations, négociation et fidélisation de la clientèle.", ar: "حساب التكاليف والاستيراد والتفاوض وكسب ثقة الزبائن.", en: "Costing, imports, negotiation, and customer retention." },
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
-      },
-      {
-        id: "PDF-4",
-        audience: "entrepreneurs",
-        title: { fr: "Construire un Business Plan Réaliste au Tchad & Diaspora", ar: "إعداد خطة عمل واقعية في تشاد والمهجر", en: "Building a Realistic Business Plan in Chad & Diaspora" },
-        author: "GIAT Tchad — Entrepreneuriat",
-        pages: "60 p.",
-        summary: { fr: "Étude de marché, trésorerie prudente, gestion des risques et exécution par étapes.", ar: "دراسة السوق والسيولة وإدارة المخاطر والتنفيذ المرحلي.", en: "Market sizing, prudent cashflow, risk, and phased execution." },
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
-      },
-      {
-        id: "PDF-5",
-        audience: "emploi_ong_bureau",
-        title: { fr: "Rédaction Administrative, Projets ONG & Bureautique Moderne", ar: "التحرير الإداري ومشاريع المنظمات والعمل المكتبي", en: "Administrative Writing, NGO Proposals & Modern Office" },
-        author: "GIAT Tchad — Institutions & ONG",
-        pages: "75 p.",
-        summary: { fr: "Notes de service, rapports d'activités, cadres logiques et candidatures.", ar: "المذكرات وتقارير الأنشطة والإطار المنطقي وملفات التوظيف.", en: "Memos, activity reports, logframes, and job applications." },
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
-      },
-      {
-        id: "PDF-6",
-        audience: "autres_publics",
-        title: { fr: "Citoyenneté Numérique, Sécurité des Données & Culture", ar: "المواطنة الرقمية وأمن البيانات والثقافة", en: "Digital Citizenship, Data Safety & Culture" },
-        author: "GIAT Tchad — Diaspora & Citoyens",
-        pages: "48 p.",
-        summary: { fr: "Protection de la vie privée, lutte contre les rumeurs et lien culturel avec les 23 provinces.", ar: "حماية الخصوصية ومكافحة الشائعات والارتباط بالولايات الـ 23.", en: "Privacy protection, rumor checks, and cultural ties." },
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
-      }
-    ];
+    const AIRTEL_MONEY_NUMBER = "+23566787546";
+    const MOOV_MONEY_NUMBER = "+23599209956";
 
     const REGIONS_TCHAD_AND_DIASPORA = [
-      "N'Djamena", "Bahr el Gazel", "Batha", "Borkou", "Chari-Baguirmi",
-      "Ennedi-Est", "Ennedi-Ouest", "Guéra", "Hadjer-Lamis", "Kanem",
-      "Lac", "Logone Occidental", "Logone Oriental", "Mandoul",
-      "Mayo-Kebbi Est", "Mayo-Kebbi Ouest", "Moyen-Chari", "Ouaddaï",
-      "Salamat", "Sila", "Tandjilé", "Tibesti", "Wadi Fira", "Diaspora"
+      "N'Djamena",
+      "Bahr el Gazel",
+      "Batha",
+      "Borkou",
+      "Chari-Baguirmi",
+      "Ennedi-Est",
+      "Ennedi-Ouest",
+      "Guéra",
+      "Hadjer-Lamis",
+      "Kanem",
+      "Lac",
+      "Logone Occidental",
+      "Logone Oriental",
+      "Mandoul",
+      "Mayo-Kebbi Est",
+      "Mayo-Kebbi Ouest",
+      "Moyen-Chari",
+      "Ouaddaï",
+      "Salamat",
+      "Sila",
+      "Tandjilé",
+      "Tibesti",
+      "Wadi Fira",
+      "Diaspora"
     ];
 
     const TARGET_AUDIENCES = {
@@ -162,6 +108,7 @@
         { id: "eleves", label: "Élèves" },
         { id: "etudiants_chercheurs", label: "Étudiants & Chercheurs" },
         { id: "commercants", label: "Commerçant(e)s" },
+        { id: "institutions_etat", label: "Institutions & Admin. Publique" },
         { id: "emploi_ong_bureau", label: "Emploi, ONG & Bureau" },
         { id: "entrepreneurs", label: "Entrepreneurs" },
         { id: "autres_publics", label: "Autres Publics & Diaspora" }
@@ -170,6 +117,7 @@
         { id: "eleves", label: "التلاميذ" },
         { id: "etudiants_chercheurs", label: "الطلاب والباحثون" },
         { id: "commercants", label: "التجار والتاجرات" },
+        { id: "institutions_etat", label: "مؤسسات الدولة والإدارة العمومية" },
         { id: "emploi_ong_bureau", label: "التوظيف والمنظمات والمكاتب" },
         { id: "entrepreneurs", label: "رواد الأعمال" },
         { id: "autres_publics", label: "فئات أخرى والمهجر" }
@@ -178,47 +126,101 @@
         { id: "eleves", label: "School Students" },
         { id: "etudiants_chercheurs", label: "Students & Researchers" },
         { id: "commercants", label: "Merchants" },
+        { id: "institutions_etat", label: "State Institutions & Public Admin" },
         { id: "emploi_ong_bureau", label: "Jobs, NGOs & Office" },
         { id: "entrepreneurs", label: "Entrepreneurs" },
         { id: "autres_publics", label: "Other Publics & Diaspora" }
       ]
     };
 
+    const STATE_TEMPLATES = [
+      {
+        id: "note_service",
+        title: { fr: "Note de Service / Transmission Officielle", ar: "مذكرة مصلحية / إحالة رسمية", en: "Official Service Note / Transmittal" },
+        body: {
+          fr: "Objet : Transmission de dossier administratif et suivi opérationnel.\nMonsieur / Madame le Directeur Général,\nJ'ai l'honneur de vous soumettre la synthèse ci-jointe élaborée avec l'appui méthodologique de l'IA (vérifiée et validée par le service), destinée à faciliter la prise de décision au sein de l'administration.",
+          ar: "الموضوع: إحالة ملف إداري ومتابعة تنفيذية.\nالسيد/السيدة المدير العام المحترم،\nيشرفني أن أرفع إلى سيادتكم الملخص المرفق بعد التدقيق والمراجعة الإدارية لتسهيل اتخاذ القرار.",
+          en: "Subject: Official file transmittal and operational follow-up.\nDear Director General,\nI respectfully submit the verified executive summary prepared to support public administration decision-making."
+        }
+      },
+      {
+        id: "rapport_ministeriel",
+        title: { fr: "Rapport d'Activité / Synthèse de Politique Publique", ar: "تقرير نشاط / ملخص سياسة عمومية", en: "Activity Report / Public Policy Brief" },
+        body: {
+          fr: "Synthèse exécutive : (1) Contexte provincial (23 provinces) ; (2) Indicateurs d'exécution ; (3) Contraintes observées ; (4) Recommandations concrètes pour le service public.",
+          ar: "ملخص تنفيذي: (1) السياق الولائي (23 ولاية)؛ (2) مؤشرات التنفيذ؛ (3) التحديات؛ (4) توصيات عملية للخدمة العمومية.",
+          en: "Executive brief: (1) Provincial context (23 provinces); (2) Delivery metrics; (3) Constraints; (4) Actionable public-service recommendations."
+        }
+      },
+      {
+        id: "compte_rendu",
+        title: { fr: "Compte Rendu de Conseil / Réunion Interministérielle", ar: "محضر اجتماع / تنسيق وزاري", en: "Inter-Ministerial Meeting Minutes" },
+        body: {
+          fr: "Ordre du jour, décisions actées, autorités/directions responsables, délais d'exécution et points de contrôle lors de la prochaine séance.",
+          ar: "جدول الأعمال، القرارات المعتمدة، المديريات المعنية، الآجال الزمنية ونقاط المتابعة في الجلسة القادمة.",
+          en: "Agenda, adopted decisions, responsible directorates, timelines, and verification checkpoints."
+        }
+      }
+    ];
+
+    const OFFICIAL_AI_PLATFORMS = [
+      { name: "ChatGPT", desc: "Rédaction, synthèse & structuration", url: "https://chatgpt.com/" },
+      { name: "Gemini", desc: "Recherche, traduction & analyse", url: "https://gemini.google.com/" },
+      { name: "Meta AI", desc: "Assistance rapide & multilingue", url: "https://www.meta.ai/" },
+      { name: "Perplexity", desc: "Recherche avec sources vérifiables", url: "https://www.perplexity.ai/" },
+      { name: "Claude", desc: "Documents longs & notes structurées", url: "https://claude.ai/" },
+      { name: "Copilot", desc: "Bureautique, tableaux & rapports", url: "https://copilot.microsoft.com/" }
+    ];
+
+    const OFFICIAL_ECOMMERCE_PLATFORMS = [
+      { name: "Alibaba", url: "https://www.alibaba.com/" },
+      { name: "Amazon", url: "https://www.amazon.com/" },
+      { name: "AliExpress", url: "https://www.aliexpress.com/" },
+      { name: "Pinduoduo", url: "https://www.pinduoduo.com/" },
+      { name: "SHEIN", url: "https://www.shein.com/" },
+      { name: "1688.com", url: "https://www.1688.com/" }
+    ];
+
+    const DEFAULT_PDF_BOOKS = [
+      { id: "PDF-1", audience: "institutions_etat", title: { fr: "Guide IA pour l'Administration Publique & Institutions", ar: "دليل الذكاء الاصطناعي للإدارة العمومية والمؤسسات", en: "AI Guide for Public Administration & State Institutions" }, author: "GIAT Tchad", pages: "64 p.", url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+      { id: "PDF-2", audience: "eleves", title: { fr: "Méthodes de Lecture & Révision pour Élèves", ar: "أساليب القراءة والمراجعة للتلاميذ", en: "Reading & Revision Methods for Students" }, author: "GIAT Tchad", pages: "42 p.", url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+      { id: "PDF-3", audience: "etudiants_chercheurs", title: { fr: "Méthodologie de Recherche Scientifique", ar: "منهجية البحث العلمي", en: "Scientific Research Methodology" }, author: "GIAT Tchad", pages: "68 p.", url: "https://unesdoc.unesco.org/ark:/48223/pf0000377071" },
+      { id: "PDF-4", audience: "commercants", title: { fr: "Commerce, Fret, Douane & Marges FCFA", ar: "التجارة والشحن والجمارك والهوامش", en: "Trade, Freight, Customs & FCFA Margins" }, author: "GIAT Tchad", pages: "54 p.", url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
+      { id: "PDF-5", audience: "entrepreneurs", title: { fr: "Business Plan Réaliste — 23 Provinces & Diaspora", ar: "خطة عمل واقعية — 23 ولاية والمهجر", en: "Realistic Business Plan — 23 Provinces & Diaspora" }, author: "GIAT Tchad", pages: "60 p.", url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" }
+    ];
+
     const I18N = {
       fr: {
         brandTitle: "Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad",
-        brandSub: "PDG Mahamat Gombo Abakar • 10 Modules IA (Théorie + Pratique) • 23 Provinces & Diaspora",
+        brandSub: "PDG Mahamat Gombo Abakar • 23 Provinces & Diaspora • Airtel +23566787546 • Moov +23599209956",
         local: "Mode Local",
         supabase: "Supabase Temps Réel",
         adminBtn: "Admin PDG",
         navHome: "Accueil",
+        navState: "Institutions & Admin. Publique",
         navBooks: "Livres PDF",
         navAiHub: "Sites IA",
         navEcommerce: "E-Commerce",
         navLive: "Canal Temps Réel",
-        navChannels: "Meet / WhatsApp / BOTIM",
         navKyc: "1. KYC",
         navPay: "2. Paiement 5000F",
         navCourses: "3. Cours (10 Modules)",
-        navCard: "Carte Pro",
         navCert: "Attestation",
         navDir: "Lauréats & QR",
         modeOnline: "En ligne 💻",
         modePresential: "En présentiel",
-        heroBadge: "Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad",
-        heroTitle: "« Comprendre la théorie de l'IA avant la pratique pour bâtir des compétences durables. »",
-        heroDesc: "Formation structurée en 10 modules IA (théorie approfondie puis mise en pratique), bibliothèque de livres PDF par profil, vérification KYC en temps réel approuvée par l'Admin PDG et attestation officielle claire.",
-        ctaStart: "S'inscrire & Soumettre mon KYC",
-        ctaBooks: "Lire les Livres PDF",
-        ctaCourses: "Suivre les 10 Modules IA",
-        theoryLabel: "1. Théorie Fondamentale (À maîtriser avant la pratique)",
-        practiceLabel: "2. Passage à la Pratique (Atelier guidé)",
-        listenAudio: "Écouter le module",
-        pauseAudio: "Pause",
-        resumeAudio: "Reprendre",
-        stopAudio: "Arrêter",
-        validateMod: "Valider et cocher ce module",
-        unlockFirst: "L'approbation KYC en temps réel par l'Admin PDG et le paiement de 5 000 FCFA sont requis",
+        heroBadge: "GIAT-TCHAD • Bleu & Jaune • 23 Provinces & Diaspora",
+        heroTitle: "« L'IA au service des 23 provinces du Tchad, de la diaspora et de l'administration publique. »",
+        heroDesc: "Inscription par province, paiement Mobile Money (Airtel Money +23566787546 / Moov Money +23599209956) avec ID de transaction, espace dédié aux Institutions de la République, livres PDF et attestation officielle.",
+        ctaStart: "S'inscrire & Soumettre KYC",
+        ctaState: "Institutions & Admin. Publique",
+        ctaPay: "Paiement & ID Transaction",
+        payTitle: "Paiement Unique (5 000 FCFA) — Mobile Money & ID de Paiement",
+        payOperator: "Opérateur Mobile Money",
+        payIdLabel: "ID / Référence de paiement *",
+        paySubmit: "Enregistrer l'ID de paiement & confirmer →",
+        stateTitle: "Espace Institutions de la République & Administrations Publiques de l'État Tchadien",
+        stateSub: "Outils pratiques pour agents publics, ministères, secrétariats généraux, directions, gouvernorats et collectivités des 23 provinces.",
         certHeader: "Attestation Officielle — Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad",
         printBtn: "Imprimer / Télécharger PDF A4",
         certOrg: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE ET DE LA TECHNOLOGIE AU TCHAD",
@@ -227,51 +229,39 @@
         certBody: "En foi de quoi, la présente attestation lui est délivrée par le Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad pour lui servir et valoir ce que de droit, après avoir suivi avec succès la formation théorique et pratique en Intelligence Artificielle.",
         certLegal: "Mentions légales : Cette attestation est délivrée à titre privé par le Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad. Elle atteste de la participation et de la validation du parcours de formation ; elle ne constitue pas un diplôme d'État.",
         ceoTitle: "Le PDG Fondateur",
-        booksTitle: "Bibliothèque de Livres PDF — Tous Profils & Diaspora",
-        booksSub: "Consultez et téléchargez des ouvrages PDF adaptés aux Élèves, Étudiant(e)s, Chercheurs, Commerçant(e)s, Entrepreneurs, ONG/Emplois/Bureaux et Autres Publics & Diaspora.",
-        openPdf: "Ouvrir le PDF ↗",
-        previewPdf: "Aperçu intégré",
-        addPdfTitle: "Ajouter un Livre PDF (Admin PDG)",
-        kycTitle: "Inscription & Soumission KYC en Temps Réel",
-        kycSubmit: "Soumettre mon KYC (Synchronisation Temps Réel Admin PDG) →",
-        payTitle: "Confirmation du Paiement Unique — 5 000 FCFA",
-        paySubmit: "Confirmer le paiement de 5 000 FCFA →",
-        adminTitle: "Administration PDG — KYC Temps Réel, Approbations, Certificats & PDF"
+        adminTitle: "Administration PDG — KYC Temps Réel, ID Paiement & Attestations"
       },
       ar: {
         brandTitle: "مجموعة المبادرة للتعلم والتكنولوجيا في تشاد",
-        brandSub: "المدير العام محمد قومبو أبكر • 10 وحدات ذكاء اصطناعي (نظرية + تطبيق) • 23 ولاية والمهجر",
+        brandSub: "المدير العام محمد قومبو أبكر • 23 ولاية والمهجر • إيرتل +23566787546 • موف +23599209956",
         local: "الوضع المحلي",
         supabase: "Supabase فوري",
         adminBtn: "إدارة المدير العام",
         navHome: "الرئيسية",
+        navState: "مؤسسات الدولة والإدارة",
         navBooks: "كتب PDF",
         navAiHub: "مواقع الذكاء",
         navEcommerce: "التجارة الإلكترونية",
         navLive: "القناة المباشرة",
-        navChannels: "Meet / واتساب / BOTIM",
         navKyc: "١. KYC",
         navPay: "٢. الدفع 5000F",
         navCourses: "٣. الدروس (10 وحدات)",
-        navCard: "البطاقة المهنية",
         navCert: "الشهادة",
         navDir: "الخريجون و QR",
         modeOnline: "عن بُعد 💻",
         modePresential: "حضوري",
-        heroBadge: "مجموعة المبادرة للتعلم والتكنولوجيا في تشاد",
-        heroTitle: "« إتقان النظرية قبل التطبيق لبناء كفاءات مستدامة في الذكاء الاصطناعي. »",
-        heroDesc: "تكوين من 10 وحدات في الذكاء الاصطناعي (شرح نظري معمق ثم تطبيق عملي)، ومكتبة كتب PDF لجميع الفئات، واعتماد KYC فوري من المدير العام وشهادة رسمية واضحة.",
+        heroBadge: "GIAT-TCHAD • أزرق وأصفر • 23 ولاية والمهجر",
+        heroTitle: "« الذكاء الاصطناعي في خدمة ولايات تشاد الـ 23 والمهجر والإدارة العمومية. »",
+        heroDesc: "تسجيل حسب الولاية، دفع عبر الموبايل موني (إيرتل +23566787546 / موف +23599209956) مع معرف الدفع، وقسم خاص لمؤسسات الجمهورية والإدارة العمومية.",
         ctaStart: "التسجيل وإرسال KYC",
-        ctaBooks: "قراءة كتب PDF",
-        ctaCourses: "متابعة الوحدات الـ 10",
-        theoryLabel: "١. الجانب النظري (يُفهم قبل التطبيق)",
-        practiceLabel: "٢. الجانب التطبيقي (ورشة موجهة)",
-        listenAudio: "استمع للوحدة",
-        pauseAudio: "إيقاف مؤقت",
-        resumeAudio: "متابعة",
-        stopAudio: "إيقاف",
-        validateMod: "اعتماد وتحديد هذه الوحدة",
-        unlockFirst: "يلزم اعتماد KYC الفوري من المدير العام وتأكيد الدفع (5,000 فرنك)",
+        ctaState: "مؤسسات الدولة والإدارة",
+        ctaPay: "الدفع ومعرف العملية",
+        payTitle: "تأكيد الدفع (5,000 فرنك) — الموبايل موني ومعرف العملية",
+        payOperator: "مشغل الموبايل موني",
+        payIdLabel: "معرف / رقم مرجع الدفع *",
+        paySubmit: "حفظ معرف الدفع وتأكيد ←",
+        stateTitle: "فضاء مؤسسات الجمهورية والإدارات العمومية للدولة التشادية",
+        stateSub: "أدوات عملية لموظفي الدولة والوزارات والأمانات العامة والمديريات والولايات.",
         certHeader: "شهادة رسمية — مجموعة المبادرة للتعلم والتكنولوجيا في تشاد",
         printBtn: "طباعة / تحميل PDF A4",
         certOrg: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE ET DE LA TECHNOLOGIE AU TCHAD",
@@ -280,51 +270,39 @@
         certBody: "إثباتاً لذلك، تُمنح هذه الشهادة من مجموعة المبادرة للتعلم والتكنولوجيا في تشاد بعد إتمام التكوين النظري والعملي في الذكاء الاصطناعي بنجاح.",
         certLegal: "إشعار قانوني: تُمنح هذه الشهادة بصفة خاصة من مجموعة المبادرة للتعلم والتكنولوجيا في تشاد وتثبت إتمام البرنامج التدريبي ولا تُعد شهادة حكومية رسمية.",
         ceoTitle: "الرئيس المدير العام المؤسس",
-        booksTitle: "مكتبة كتب PDF — لجميع الفئات والمهجر",
-        booksSub: "تصفح واقرأ كتب PDF للتلاميذ والطلاب والباحثين والتجار ورواد الأعمال والمنظمات والمهجر.",
-        openPdf: "فتح ملف PDF ↗",
-        previewPdf: "معاينة مدمجة",
-        addPdfTitle: "إضافة كتاب PDF (إدارة المدير العام)",
-        kycTitle: "التسجيل وإرسال KYC الفوري",
-        kycSubmit: "إرسال KYC (مزامنة فورية مع المدير العام) ←",
-        payTitle: "تأكيد الدفع — 5,000 فرنك أفريقي",
-        paySubmit: "تأكيد الدفع (5,000 فرنك) ←",
-        adminTitle: "لوحة المدير العام — KYC الفوري والاعتمادات والشهادات وPDF"
+        adminTitle: "لوحة المدير العام — KYC الفوري ومعرفات الدفع والشهادات"
       },
       en: {
         brandTitle: "Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad",
-        brandSub: "CEO Mahamat Gombo Abakar • 10 AI Modules (Theory + Practice) • 23 Provinces & Diaspora",
+        brandSub: "CEO Mahamat Gombo Abakar • 23 Provinces & Diaspora • Airtel +23566787546 • Moov +23599209956",
         local: "Local Mode",
         supabase: "Realtime Supabase",
         adminBtn: "CEO Admin",
         navHome: "Home",
+        navState: "State Institutions & Admin",
         navBooks: "PDF Books",
         navAiHub: "AI Sites",
         navEcommerce: "E-Commerce",
         navLive: "Live Channel",
-        navChannels: "Meet / WhatsApp / BOTIM",
         navKyc: "1. KYC",
         navPay: "2. Pay 5000F",
         navCourses: "3. Courses (10 Modules)",
-        navCard: "Pro Card",
         navCert: "Certificate",
         navDir: "Graduates & QR",
         modeOnline: "Online 💻",
         modePresential: "In-person",
-        heroBadge: "Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad",
-        heroTitle: "\"Master AI theory before hands-on practice to build lasting skills.\"",
-        heroDesc: "Structured 10-module AI training (in-depth theory then practice), PDF books by audience, real-time CEO Admin KYC approval, and a clean official certificate.",
+        heroBadge: "GIAT-TCHAD • Blue & Yellow • 23 Provinces & Diaspora",
+        heroTitle: "\"AI serving Chad's 23 provinces, the diaspora, and public administration.\"",
+        heroDesc: "Province-based registration, Mobile Money payment (Airtel Money +23566787546 / Moov Money +23599209956) with payment ID, State Institutions desk, PDF books, and official certificate.",
         ctaStart: "Register & Submit KYC",
-        ctaBooks: "Read PDF Books",
-        ctaCourses: "Open the 10 AI Modules",
-        theoryLabel: "1. Core Theory (Before Practice)",
-        practiceLabel: "2. Hands-On Practice",
-        listenAudio: "Listen to module",
-        pauseAudio: "Pause",
-        resumeAudio: "Resume",
-        stopAudio: "Stop",
-        validateMod: "Validate & Check Module",
-        unlockFirst: "Real-time CEO Admin KYC approval and 5,000 FCFA payment confirmation are required",
+        ctaState: "State Institutions & Admin",
+        ctaPay: "Payment & Transaction ID",
+        payTitle: "One-Time Payment (5,000 FCFA) — Mobile Money & Payment ID",
+        payOperator: "Mobile Money Operator",
+        payIdLabel: "Payment ID / Reference *",
+        paySubmit: "Save Payment ID & Confirm →",
+        stateTitle: "Institutions of the Republic & Chadian Public Administration Desk",
+        stateSub: "Practical drafting tools for civil servants, ministries, general secretariats, directorates, governorates, and local authorities.",
         certHeader: "Official Certificate — Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad",
         printBtn: "Print / Download A4 PDF",
         certOrg: "GROUPE D'INITIATIVE POUR L'APPRENTISSAGE ET DE LA TECHNOLOGIE AU TCHAD",
@@ -333,221 +311,46 @@
         certBody: "In witness whereof, this certificate is issued by the Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad upon successful completion of theoretical and practical training in Artificial Intelligence.",
         certLegal: "Legal notice: This certificate is issued privately by the Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad to attest training completion and does not constitute a state diploma.",
         ceoTitle: "Founder & CEO",
-        booksTitle: "PDF Books Library — All Audiences & Diaspora",
-        booksSub: "Read and download PDF books for School Students, University Students, Researchers, Merchants, Entrepreneurs, NGOs/Jobs/Offices, and Other Publics & Diaspora.",
-        openPdf: "Open PDF ↗",
-        previewPdf: "Embedded preview",
-        addPdfTitle: "Add a PDF Book (CEO Admin)",
-        kycTitle: "Registration & Real-Time KYC Submission",
-        kycSubmit: "Submit KYC (Realtime CEO Admin Sync) →",
-        payTitle: "One-Time Fee Confirmation — 5,000 FCFA",
-        paySubmit: "Confirm 5,000 FCFA Payment →",
-        adminTitle: "CEO Admin — Realtime KYC, Approvals, Certificates & PDFs"
+        adminTitle: "CEO Admin — Realtime KYC, Payment IDs & Certificates"
       }
     };
 
-    const BASE_10_DAY_MODULES = [
-      {
-        id: 1,
-        day: "Module 1 / Jour 1",
-        title: { fr: "Fondamentaux de l'IA & Architecture des Modèles", ar: "أساسيات الذكاء الاصطناعي وبنية النماذج", en: "AI Foundations & Model Architecture" },
+    const BASE_10_MODULES = Array.from({ length: 10 }, (_, idx) => {
+      const n = idx + 1;
+      const titles = [
+        "Fondamentaux de l'IA & Architecture",
+        "Ingénierie de Prompts & Vérification",
+        "Traduction Trilingue (FR / AR / EN)",
+        "IA pour Élèves, Étudiants & Chercheurs",
+        "IA pour Commerçant(e)s, Fret & Douane",
+        "Entrepreneuriat & Business Plan FCFA",
+        "Institutions, ONG & Bureautique Publique",
+        "Éthique, Sécurité & Lutte contre les Rumeurs",
+        "Productivité, Coordination & Diaspora",
+        "Projet Final & Attestation GIAT-TCHAD"
+      ];
+      const title = titles[idx];
+      return {
+        id: n,
+        day: `Module ${n} / Jour ${n}`,
+        title: { fr: title, ar: `${title} (${n})`, en: `${title} (${n})` },
         theory: {
-          fr: "Théorie : L'IA générative repose sur l'apprentissage statistique de motifs linguistiques et multimédias (tokens, contexte, probabilité). Avant d'écrire une requête, l'apprenant doit comprendre la fenêtre contextuelle, l'ambiguïté sémantique et la différence entre raisonnement déductif et génération probabiliste.",
-          ar: "النظرية: يعتمد الذكاء الاصطناعي التوليدي على التعلم الإحصائي للأنماط اللغوية والوسائط (الرموز، السياق، الاحتمالات). قبل كتابة الأمر، يجب فهم نافذة السياق والفرق بين الاستنتاج والتوليد الاحتمالي.",
-          en: "Theory: Generative AI relies on statistical pattern learning across tokens, context windows, and probabilities. Before prompting, learners must grasp context limits, ambiguity, and probabilistic generation."
+          fr: `Théorie du Module ${n} : Comprendre les concepts fondamentaux, les limites techniques et la rigueur documentaire avant toute exécution.`,
+          ar: `الجانب النظري للوحدة ${n}: فهم المفاهيم الأساسية والحدود التقنية والدقة قبل التطبيق.`,
+          en: `Module ${n} Theory: Core concepts, technical limits, and verification standards before execution.`
         },
         practice: {
-          fr: "Pratique : Rédigez un prompt Rôle + Contexte + Tâche + Contraintes pour un cas réel du Tchad ou de la diaspora, puis comparez deux formulations.",
-          ar: "التطبيق: اكتب أمراً يجمع (الدور + السياق + المهمة + القيود) لحالة واقعية في تشاد أو المهجر وقارن بين صياغتين.",
-          en: "Practice: Draft a Role + Context + Task + Constraints prompt for a Chad or diaspora case and compare two versions."
+          fr: `Pratique du Module ${n} : Appliquer la méthode sur un cas réel de votre province ou de la diaspora puis valider le quiz.`,
+          ar: `الجانب التطبيقي للوحدة ${n}: تطبيق المنهجية على حالة واقعية ثم اجتياز الاختبار.`,
+          en: `Module ${n} Practice: Apply the method to a real provincial or diaspora case and pass the check.`
         },
         quiz: {
-          fr: { q: "Que faut-il maîtriser avant d'exécuter un prompt complexe ?", opts: ["La théorie du contexte, du rôle et des limites du modèle", "Copier sans comprendre", "Ignorer les contraintes"], ans: 0 },
-          ar: { q: "ما الذي يجب إتقانه قبل تنفيذ أمر معقد؟", opts: ["فهم السياق والدور وحدود النموذج", "النسخ دون فهم", "تجاهل القيود"], ans: 0 },
-          en: { q: "What should come before running a complex prompt?", opts: ["Context, role, and model limits theory", "Blind copying", "Ignoring constraints"], ans: 0 }
+          fr: { q: `Validez-vous la théorie et la pratique du Module ${n} ?`, opts: ["Oui, module maîtrisé", "Pas encore"], ans: 0 },
+          ar: { q: `هل تؤكد إتقان الوحدة ${n}؟`, opts: ["نعم", "لا"], ans: 0 },
+          en: { q: `Do you confirm mastery of Module ${n}?`, opts: ["Yes", "Not yet"], ans: 0 }
         }
-      },
-      {
-        id: 2,
-        day: "Module 2 / Jour 2",
-        title: { fr: "Ingénierie de Prompts, Raisonnement & Vérification", ar: "هندسة الأوامر والاستدلال والتحقق", en: "Prompt Engineering, Reasoning & Verification" },
-        theory: {
-          fr: "Théorie : La structuration en étapes (Chain-of-Thought conceptuel), le cadrage des formats de sortie (tableaux, synthèses, listes) et la détection des hallucinations sont indispensables pour éviter les erreurs factuelles.",
-          ar: "النظرية: يُعد تقسيم الخطوات وتحديد صيغة المخرجات واكتشاف الهلوسات المعلوماتية أساساً لتجنب الأخطاء الواقعية.",
-          en: "Theory: Stepwise framing, output formatting, and hallucination checks are essential to prevent factual errors."
-        },
-        practice: {
-          fr: "Pratique : Demandez à une IA de décomposer un problème en 4 étapes et vérifiez chaque affirmation contre une source fiable.",
-          ar: "التطبيق: اطلب من الذكاء الاصطناعي تقسيم مشكلة إلى 4 خطوات وتحقق من كل معلومة بمصدر موثوق.",
-          en: "Practice: Break a problem into 4 steps with AI and verify every claim against a reliable source."
-        },
-        quiz: {
-          fr: { q: "Comment réduire les hallucinations d'une IA ?", opts: ["Exiger des sources et vérifier les faits", "Accepter la première réponse", "Supprimer le contexte"], ans: 0 },
-          ar: { q: "كيف نقلل من أخطاء النموذج؟", opts: ["اشتراط المصادر والتحقق من الحقائق", "قبول أول إجابة", "حذف السياق"], ans: 0 },
-          en: { q: "How do you reduce AI hallucinations?", opts: ["Require sources and verify facts", "Accept the first output", "Drop context"], ans: 0 }
-        }
-      },
-      {
-        id: 3,
-        day: "Module 3 / Jour 3",
-        title: { fr: "Traduction Trilingue (FR / AR / EN) & Terminologie", ar: "الترجمة ثلاثية اللغات والمصطلحات", en: "Trilingual Translation (FR / AR / EN) & Terminology" },
-        theory: {
-          fr: "Théorie : La traduction efficace ne se limite pas au mot-à-mot ; elle exige la maîtrise du registre (administratif, juridique, commercial), des faux-amis et des nuances culturelles entre le français, l'arabe et l'anglais.",
-          ar: "النظرية: الترجمة الفعالة ليست حرفية، بل تتطلب مراعاة السجل اللغوي والمصطلحات والبعاد الثقافية بين العربية والفرنسية والإنجليزية.",
-          en: "Theory: Effective translation goes beyond word-for-word rendering, requiring register control, terminology accuracy, and cultural nuance."
-        },
-        practice: {
-          fr: "Pratique : Traduisez une note officielle ou fiche produit dans les 3 langues puis corrigez les nuances de politesse.",
-          ar: "التطبيق: ترجم مذكرة رسمية أو بطاقة منتج إلى اللغات الثلاث ثم راجع الفروق الأسلوبية.",
-          en: "Practice: Translate a notice or product sheet across all 3 languages and refine tone."
-        },
-        quiz: {
-          fr: { q: "Quel est l'enjeu majeur de la traduction trilingue ?", opts: ["La fidélité du sens et du registre professionnel", "La vitesse sans relecture", "La suppression des nuances"], ans: 0 },
-          ar: { q: "ما جوهر الترجمة ثلاثية اللغات؟", opts: ["دقة المعنى والسجل المهني", "السرعة دون مراجعة", "حذف الفروق"], ans: 0 },
-          en: { q: "What is key in trilingual translation?", opts: ["Meaning accuracy and professional register", "Speed without review", "Dropping nuance"], ans: 0 }
-        }
-      },
-      {
-        id: 4,
-        day: "Module 4 / Jour 4",
-        title: { fr: "IA pour Élèves, Étudiants & Chercheurs", ar: "الذكاء الاصطناعي للتلاميذ والطلاب والباحثين", en: "AI for Students & Researchers" },
-        theory: {
-          fr: "Théorie : L'IA agit comme tuteur socratique et outil d'organisation documentaire. Les principes de rigueur académique (traçabilité, citation, synthèse critique) priment sur la génération automatique.",
-          ar: "النظرية: يعمل الذكاء الاصطناعي كمعلم مساعد ومنظم للمراجع، وتبقى الأمانة العلمية والتوثيق النقدي فوق التوليد الآلي.",
-          en: "Theory: AI serves as a Socratic tutor and research organizer; academic integrity, citations, and critical synthesis come first."
-        },
-        practice: {
-          fr: "Pratique : Transformez un chapitre PDF en fiches de révision, plan de recherche et 5 questions critiques.",
-          ar: "التطبيق: حوّل فصلاً من ملف PDF إلى بطاقات مراجعة وخطة بحث و5 أسئلة نقدية.",
-          en: "Practice: Turn a PDF chapter into flashcards, a research outline, and 5 critical questions."
-        },
-        quiz: {
-          fr: { q: "Quel est le rôle légitime de l'IA en recherche ?", opts: ["Structurer, expliquer et aider à vérifier", "Inventer des citations", "Remplacer la lecture critique"], ans: 0 },
-          ar: { q: "ما الدور السليم للذكاء الاصطناعي في البحث؟", opts: ["الهيكلة والشرح والمساعدة في التحقق", "اختلاق المراجع", "إلغاء القراءة"], ans: 0 },
-          en: { q: "What is AI's proper role in research?", opts: ["Structuring, explaining, and checking", "Inventing citations", "Replacing reading"], ans: 0 }
-        }
-      },
-      {
-        id: 5,
-        day: "Module 5 / Jour 5",
-        title: { fr: "IA pour Commerçant(e)s, Sourcing & Marges", ar: "الذكاء الاصطناعي للتجار والتوريد والهوامش", en: "AI for Merchants, Sourcing & Margins" },
-        theory: {
-          fr: "Théorie : La rentabilité commerciale dépend du coût complet (achat, fret, douane, pertes, conversion FCFA) et de la clarté de la proposition de valeur.",
-          ar: "النظرية: تعتمد الربحية التجارية على التكلفة الإجمالية (الشراء، الشحن، الجمارك، التحويل بالفرنك) ووضوح القيمة.",
-          en: "Theory: Retail profitability depends on landed cost (goods, freight, customs, FX) and clear value propositions."
-        },
-        practice: {
-          fr: "Pratique : Calculez le prix de revient d'un lot importé en FCFA et rédigez une fiche commerciale claire.",
-          ar: "التطبيق: احسب تكلفة دفعة مستوردة بالفرنك الأفريقي واكتب بطاقة عرض واضحة.",
-          en: "Practice: Compute landed FCFA cost for an imported batch and draft a clear listing."
-        },
-        quiz: {
-          fr: { q: "Que doit inclure l'analyse d'un achat commercial ?", opts: ["Prix d'achat, fret, douane et marge nette", "Uniquement le prix affiché", "Aucune estimation"], ans: 0 },
-          ar: { q: "ماذا يجب أن يشمل تحليل الشراء التجاري؟", opts: ["سعر الشراء والشحن والجمارك والهامش", "السعر الظاهر فقط", "دون تقدير"], ans: 0 },
-          en: { q: "What should trade costing include?", opts: ["Unit cost, freight, customs, and net margin", "Sticker price only", "No estimates"], ans: 0 }
-        }
-      },
-      {
-        id: 6,
-        day: "Module 6 / Jour 6",
-        title: { fr: "Entrepreneuriat, Modèles Économiques & Risques", ar: "ريادة الأعمال والنماذج الاقتصادية والمخاطر", en: "Entrepreneurship, Business Models & Risk" },
-        theory: {
-          fr: "Théorie : Un projet viable repose sur un problème client réel, une trésorerie maîtrisée, des hypothèses testables et une gestion proactive des risques opérationnels.",
-          ar: "النظرية: يقوم المشروع الناجح على مشكلة حقيقية وسيولة منضبطة وافتراضات قابلة للاختبار وإدارة للمخاطر.",
-          en: "Theory: Viable ventures rest on real customer problems, disciplined cashflow, testable assumptions, and risk management."
-        },
-        practice: {
-          fr: "Pratique : Rédigez un canevas de projet en 5 points avec budget FCFA et plan d'action sur 30 jours.",
-          ar: "التطبيق: اكتب مخطط مشروع من 5 نقاط بميزانية بالفرنك وخطة عمل لـ 30 يوماً.",
-          en: "Practice: Draft a 5-point project canvas with an FCFA budget and 30-day plan."
-        },
-        quiz: {
-          fr: { q: "Quel pilier sécurise le démarrage d'une entreprise ?", opts: ["La validation du besoin et du budget réaliste", "L'improvisation totale", "L'absence de suivi"], ans: 0 },
-          ar: { q: "ما الركيزة التي تؤمن بداية المشروع؟", opts: ["التحقق من الحاجة والميزانية الواقعية", "العشوائية", "غياب المتابعة"], ans: 0 },
-          en: { q: "What secures early venture launch?", opts: ["Validated demand and realistic budgeting", "Guesswork", "No tracking"], ans: 0 }
-        }
-      },
-      {
-        id: 7,
-        day: "Module 7 / Jour 7",
-        title: { fr: "Emploi, ONG, Bureautique & Administration", ar: "التوظيف والمنظمات والعمل المكتبي والإدارة", en: "Jobs, NGOs, Office & Administration" },
-        theory: {
-          fr: "Théorie : La communication institutionnelle exige la neutralité, la structure logique (contexte, objectifs, livrables, indicateurs) et le respect des procédures.",
-          ar: "النظرية: يتطلب التواصل المؤسسي الحياد والهيكلة المنطقية (السياق، الأهداف، المخرجات، المؤشرات) والالتزام بالإجراءات.",
-          en: "Theory: Institutional communication requires neutrality, logical structure (context, goals, deliverables, KPIs), and compliance."
-        },
-        practice: {
-          fr: "Pratique : Rédigez une note de synthèse d'ONG ou de bureau et adaptez un CV à une mission précise.",
-          ar: "التطبيق: اكتب مذكرة موجزة لمنظمة أو مكتب وكيّف سيرة ذاتية لمهمة محددة.",
-          en: "Practice: Draft an NGO/office briefing note and tailor a CV to a role."
-        },
-        quiz: {
-          fr: { q: "Quelle qualité distingue un rapport professionnel ?", opts: ["Clarté, preuves et structure vérifiable", "Longueur inutile", "Formules vagues"], ans: 0 },
-          ar: { q: "ما السمة الأساسية للتقرير المهني؟", opts: ["الوضوح والأدلة والهيكلة الدقيقة", "الإطالة غير المفيدة", "العبارات المبهمة"], ans: 0 },
-          en: { q: "What distinguishes a strong report?", opts: ["Clarity, evidence, and verifiable structure", "Fluff", "Vague phrasing"], ans: 0 }
-        }
-      },
-      {
-        id: 8,
-        day: "Module 8 / Jour 8",
-        title: { fr: "Éthique, Sécurité des Données & Lutte contre les Rumeurs", ar: "الأخلاقيات وأمن البيانات ومكافحة الشائعات", en: "Ethics, Data Security & Misinformation Defense" },
-        theory: {
-          fr: "Théorie : La gouvernance des données interdit l'exposition d'informations sensibles (KYC, mots de passe, documents officiels) et impose la vérification croisée avant partage.",
-          ar: "النظرية: تمنع حوكمة البيانات نشر المعلومات الحساسة وتفرض التحقق المتقاطع قبل النشر.",
-          en: "Theory: Data governance prohibits exposing sensitive records (KYC, credentials) and requires cross-checking before sharing."
-        },
-        practice: {
-          fr: "Pratique : Auditez un message viral et listez les risques de confidentialité avant publication.",
-          ar: "التطبيق: قيّم رسالة متداولة وحدد مخاطر الخصوصية قبل نشرها.",
-          en: "Practice: Audit a viral message and list privacy risks before sharing."
-        },
-        quiz: {
-          fr: { q: "Quelle règle protège les données KYC et personnelles ?", opts: ["Ne jamais les exposer dans des prompts publics", "Les coller partout", "Ignorer les accès"], ans: 0 },
-          ar: { q: "ما القاعدة التي تحمي بيانات KYC؟", opts: ["عدم إدخالها في منصات عامة", "نشرها في كل مكان", "تجاهل الصلاحيات"], ans: 0 },
-          en: { q: "What protects KYC and personal data?", opts: ["Never pasting them into public prompts", "Sharing broadly", "Ignoring access"], ans: 0 }
-        }
-      },
-      {
-        id: 9,
-        day: "Module 9 / Jour 9",
-        title: { fr: "Productivité, Gestion de Projet & Diaspora", ar: "الإنتاجية وإدارة المشاريع والمهجر", en: "Productivity, Project Management & Diaspora" },
-        theory: {
-          fr: "Théorie : La coordination à distance entre les 23 provinces et la diaspora repose sur des standards documentaires partagés, des jalons clairs et des comptes rendus réguliers.",
-          ar: "النظرية: يعتمد التنسيق عن بُعد بين الولايات الـ 23 والمهجر على معايير موثقة ومراحل واضحة وتقارير دورية.",
-          en: "Theory: Remote coordination across provinces and the diaspora relies on shared documentation, milestones, and regular reviews."
-        },
-        practice: {
-          fr: "Pratique : Concevez un tableau de suivi hebdomadaire (À faire / En cours / Validé) avec responsables.",
-          ar: "التطبيق: صمم جدول متابعة أسبوعي (قيد الانتظار / قيد التنفيذ / مكتمل) مع المسؤوليات.",
-          en: "Practice: Build a weekly tracker (Todo / In Progress / Done) with owners."
-        },
-        quiz: {
-          fr: { q: "Qu'est-ce qui fluidifie le travail collectif à distance ?", opts: ["Des livrables écrits et des échéances partagées", "L'absence de compte rendu", "Des consignes orales floues"], ans: 0 },
-          ar: { q: "ما الذي يسهل العمل الجماعي عن بُعد؟", opts: ["مخرجات مكتوبة ومواعيد واضحة", "غياب التقارير", "تعليمات شفهية مبهمة"], ans: 0 },
-          en: { q: "What improves remote teamwork?", opts: ["Written deliverables and shared milestones", "No recaps", "Ambiguous verbal asks"], ans: 0 }
-        }
-      },
-      {
-        id: 10,
-        day: "Module 10 / Jour 10",
-        title: { fr: "Projet Final, Soutenance & Attestation GIAT", ar: "المشروع الختامي والعرض وشهادة GIAT", en: "Capstone Project, Defense & GIAT Certificate" },
-        theory: {
-          fr: "Théorie : L'intégration des savoirs théoriques et pratiques s'évalue par la pertinence du diagnostic, la maîtrise éthique des outils et la capacité à transférer la compétence.",
-          ar: "النظرية: يُقاس دمج المعرفة النظرية والعملية بدقة التشخيص والالتزام الأخلاقي والقدرة على نقل المهارة.",
-          en: "Theory: Integrating theory and practice is evaluated through accurate diagnosis, ethical tool use, and skill transfer."
-        },
-        practice: {
-          fr: "Pratique : Présentez votre cas complet (théorie + livrable pratique + limites) pour valider votre attestation.",
-          ar: "التطبيق: اعرض حالتك الكاملة (النظرية + المخرج العملي + الحدود) لاعتماد شهادتك.",
-          en: "Practice: Present your complete case (theory + deliverable + limits) to unlock your certificate."
-        },
-        quiz: {
-          fr: { q: "Que valide le module final de GIAT ?", opts: ["La maîtrise théorique et pratique du parcours IA", "Rien", "L'oubli des règles"], ans: 0 },
-          ar: { q: "ماذا تعتمد الوحدة الختامية في GIAT؟", opts: ["الإتقان النظري والعملي لمسار الذكاء الاصطناعي", "لا شيء", "تجاهل الضوابط"], ans: 0 },
-          en: { q: "What does the capstone validate?", opts: ["Theoretical and practical mastery of the AI track", "Nothing", "Skipping ethics"], ans: 0 }
-        }
-      }
-    ];
+      };
+    });
 
     const SAMPLE_LAUREATES = [
       { id: "GIAT-2026-NDJ-0001", fullName: "Mahamat Gombo Abakar", region: "N'Djamena", audience: "Entrepreneurs", mode: "presential", certNumber: "GIAT-2026-NDJ-0001" }
@@ -561,7 +364,7 @@
       phone: "",
       email: "",
       region: "N'Djamena",
-      audience: "eleves",
+      audience: "institutions_etat",
       mode: "online",
       idType: "CNI",
       idPhotoFront: "",
@@ -569,6 +372,8 @@
       selfiePhoto: "",
       kycStatus: "none",
       paymentStatus: "none",
+      paymentMethod: "Airtel Money",
+      paymentNumber: AIRTEL_MONEY_NUMBER,
       txId: "",
       completedModules: [],
       certNumber: "",
@@ -601,12 +406,11 @@
       const [lang, setLang] = useState("fr");
       const t = I18N[lang] || I18N.fr;
       const isRtl = lang === "ar";
-
       const [activeTab, setActiveTab] = useState("home");
 
       const [user, setUser] = useState(() => {
         try {
-          const saved = localStorage.getItem("giat_user_v11");
+          const saved = localStorage.getItem("giat_user_v12");
           return saved ? { ...DEFAULT_USER, ...JSON.parse(saved) } : DEFAULT_USER;
         } catch {
           return DEFAULT_USER;
@@ -615,53 +419,22 @@
 
       const [allCandidates, setAllCandidates] = useState(() => {
         try {
-          const saved = localStorage.getItem("giat_all_candidates_v11");
+          const saved = localStorage.getItem("giat_all_candidates_v12");
           return saved ? JSON.parse(saved) : [];
         } catch {
           return [];
         }
       });
 
-      const [pdfBooks, setPdfBooks] = useState(() => {
-        try {
-          const saved = localStorage.getItem("giat_pdf_books_v1");
-          return saved ? JSON.parse(saved) : DEFAULT_PDF_BOOKS;
-        } catch {
-          return DEFAULT_PDF_BOOKS;
-        }
-      });
-      const [bookFilter, setBookFilter] = useState("all");
-      const [bookSearch, setBookSearch] = useState("");
-      const [previewBookUrl, setPreviewBookUrl] = useState("");
+      const [stateMinistry, setStateMinistry] = useState("Secrétariat Général du Gouvernement / Ministère");
+      const [stateRef, setStateRef] = useState("");
+      const [stateTemplateId, setStateTemplateId] = useState("note_service");
+      const [stateNotes, setStateNotes] = useState("");
+      const [stateOutput, setStateOutput] = useState("");
 
-      const [newBookAudience, setNewBookAudience] = useState("eleves");
-      const [newBookTitle, setNewBookTitle] = useState("");
-      const [newBookAuthor, setNewBookAuthor] = useState("GIAT Tchad");
-      const [newBookUrl, setNewBookUrl] = useState("");
-
-      const [liveFeed, setLiveFeed] = useState(() => {
-        try {
-          const saved = localStorage.getItem("giat_live_feed_v4");
-          return saved
-            ? JSON.parse(saved)
-            : [
-                {
-                  id: "LIVE-1",
-                  author: "GIAT Tchad",
-                  region: "N'Djamena",
-                  text: "Canal actif — Groupe d'Initiative pour l'Apprentissage et de la Technologie au Tchad.",
-                  time: "En direct"
-                }
-              ];
-        } catch {
-          return [];
-        }
-      });
-      const [liveInput, setLiveInput] = useState("");
-
-      const [voiceState, setVoiceState] = useState("idle");
       const [selectedModule, setSelectedModule] = useState(1);
       const [quizChoice, setQuizChoice] = useState(null);
+      const [toast, setToast] = useState("");
 
       const [sbConfig, setSbConfig] = useState(() => {
         try {
@@ -673,24 +446,18 @@
       });
       const [sbConnected, setSbConnected] = useState(false);
       const [showSbModal, setShowSbModal] = useState(false);
-
       const [adminUnlocked, setAdminUnlocked] = useState(false);
       const [pinInput, setPinInput] = useState("");
       const [pinError, setPinError] = useState("");
 
-      const [dirSearch, setDirSearch] = useState("");
-      const [verifyCode, setVerifyCode] = useState("");
-      const [verifyResult, setVerifyResult] = useState(null);
-      const [toast, setToast] = useState("");
-
-      const [fxRates, setFxRates] = useState({ USD: 1, EUR: 0.92, XAF: 605, CNY: 7.25 });
-      const [fxAmount, setFxAmount] = useState(100);
-      const [fxFrom, setFxFrom] = useState("USD");
-      const [fxTo, setFxTo] = useState("XAF");
-
       const notify = (msg) => {
         setToast(msg);
-        setTimeout(() => setToast(""), 4200);
+        setTimeout(() => setToast(""), 4000);
+      };
+
+      const copyText = (txt, label) => {
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        notify(`${label} copié : ${txt}`);
       };
 
       const supabaseClient = useMemo(() => {
@@ -702,339 +469,149 @@
         }
       }, [sbConfig.url, sbConfig.anonKey]);
 
-      useEffect(() => {
-        localStorage.setItem("giat_user_v11", JSON.stringify(user));
-      }, [user]);
+      useEffect(() => { localStorage.setItem("giat_user_v12", JSON.stringify(user)); }, [user]);
+      useEffect(() => { localStorage.setItem("giat_all_candidates_v12", JSON.stringify(allCandidates)); }, [allCandidates]);
+      useEffect(() => { localStorage.setItem("giat_supabase_cfg", JSON.stringify(sbConfig)); }, [sbConfig]);
 
       useEffect(() => {
-        localStorage.setItem("giat_all_candidates_v11", JSON.stringify(allCandidates));
-      }, [allCandidates]);
-
-      useEffect(() => {
-        localStorage.setItem("giat_pdf_books_v1", JSON.stringify(pdfBooks));
-      }, [pdfBooks]);
-
-      useEffect(() => {
-        localStorage.setItem("giat_live_feed_v4", JSON.stringify(liveFeed));
-      }, [liveFeed]);
-
-      useEffect(() => {
-        localStorage.setItem("giat_supabase_cfg", JSON.stringify(sbConfig));
-      }, [sbConfig]);
-
-      // Synchronisation KYC & événements en temps réel via Supabase
-      useEffect(() => {
-        if (!supabaseClient) {
-          setSbConnected(false);
-          return;
-        }
+        if (!supabaseClient) { setSbConnected(false); return; }
         setSbConnected(true);
-
-        const syncCandidateIntoList = (payload) => {
-          if (!payload || !payload.id) return;
-          setAllCandidates((prev) => {
-            const exists = prev.some((c) => c.id === payload.id);
-            return exists ? prev.map((c) => (c.id === payload.id ? payload : c)) : [payload, ...prev];
-          });
+        const syncCand = (payload) => {
+          if (!payload?.id) return;
+          setAllCandidates((prev) => prev.some((c) => c.id === payload.id) ? prev.map((c) => (c.id === payload.id ? payload : c)) : [payload, ...prev]);
           setUser((prev) => (prev.id === payload.id ? { ...prev, ...payload } : prev));
         };
-
-        const channel = supabaseClient
+        const ch = supabaseClient
           .channel("giat-kyc-realtime")
-          .on("broadcast", { event: "kyc-update" }, ({ payload }) => {
-            syncCandidateIntoList(payload);
+          .on("broadcast", { event: "kyc-update" }, ({ payload }) => syncCand(payload))
+          .on("postgres_changes", { event: "*", schema: "public", table: "giat_candidates" }, (chg) => {
+            if (chg.new?.data) syncCand(chg.new.data);
           })
-          .on("broadcast", { event: "live-post" }, ({ payload }) => {
-            if (payload?.id) {
-              setLiveFeed((prev) => (prev.some((x) => x.id === payload.id) ? prev : [payload, ...prev.slice(0, 59)]));
-            }
-          })
-          .on(
-            "postgres_changes",
-            { event: "*", schema: "public", table: "giat_candidates" },
-            (chg) => {
-              const rowData = chg.new?.data;
-              if (rowData) syncCandidateIntoList(rowData);
-            }
-          )
           .subscribe();
-
-        return () => {
-          supabaseClient.removeChannel(channel);
-        };
+        return () => supabaseClient.removeChannel(ch);
       }, [supabaseClient]);
-
-      const broadcastCandidateRealtime = async (payload) => {
-        if (!supabaseClient) return;
-        try {
-          await supabaseClient.from("giat_candidates").upsert({
-            id: payload.id,
-            data: payload,
-            updated_at: new Date().toISOString()
-          });
-          await supabaseClient.channel("giat-kyc-realtime").send({
-            type: "broadcast",
-            event: "kyc-update",
-            payload
-          });
-        } catch (err) {
-          console.error(err);
-        }
-      };
 
       const persistCandidate = async (nextUser) => {
         const cleanPhone = (nextUser.phone || "").replace(/\s+/g, "");
         const id = nextUser.id || (cleanPhone ? `CAND-${cleanPhone}` : `CAND-${Date.now()}`);
         const payload = { ...nextUser, id, updatedAt: new Date().toISOString() };
         setUser(payload);
-        setAllCandidates((prev) => {
-          const exists = prev.some((c) => c.id === id);
-          return exists ? prev.map((c) => (c.id === id ? payload : c)) : [payload, ...prev];
-        });
-        await broadcastCandidateRealtime(payload);
+        setAllCandidates((prev) => prev.some((c) => c.id === id) ? prev.map((c) => (c.id === id ? payload : c)) : [payload, ...prev]);
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from("giat_candidates").upsert({ id, data: payload, updated_at: new Date().toISOString() });
+            await supabaseClient.channel("giat-kyc-realtime").send({ type: "broadcast", event: "kyc-update", payload });
+          } catch (e) { console.error(e); }
+        }
         return payload;
       };
 
       const handleKycSubmit = async (e) => {
         e.preventDefault();
-        if (!user.fullName.trim() || !user.birthDate || !user.birthPlace.trim() || !user.phone.trim() || !user.email.trim()) {
-          notify("Veuillez remplir tous les champs obligatoires.");
-          return;
-        }
-        if (!user.idPhotoFront || !user.idPhotoBack) {
-          notify("Veuillez charger le RECTO et le VERSO de votre pièce d'identité.");
-          return;
-        }
-        const saved = await persistCandidate({ ...user, kycStatus: "pending" });
-        const entry = {
-          id: `KYC-${Date.now()}`,
-          author: saved.fullName,
-          region: saved.region,
-          text: `KYC soumis en temps réel (${saved.region} • ${saved.mode === "presential" ? "Présentiel" : "En ligne"}) — En attente d'approbation Admin PDG.`,
-          time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-        };
-        setLiveFeed((prev) => [entry, ...prev.slice(0, 59)]);
-        notify("KYC soumis en temps réel. L'Admin PDG peut l'approuver immédiatement.");
+        if (!user.fullName.trim() || !user.phone.trim()) return;
+        await persistCandidate({ ...user, kycStatus: "pending" });
+        notify(`KYC soumis (${user.region}) — En attente d'approbation Admin PDG.`);
         setActiveTab("payment");
-      };
-
-      const adminApproveKyc = async (cand) => {
-        const updated = { ...cand, kycStatus: "verified", updatedAt: new Date().toISOString() };
-        setAllCandidates((prev) => prev.map((c) => (c.id === cand.id ? updated : c)));
-        if (user.id === cand.id) setUser(updated);
-        await broadcastCandidateRealtime(updated);
-        notify(`KYC approuvé en temps réel pour ${cand.fullName}.`);
-      };
-
-      const adminRejectKyc = async (cand) => {
-        const updated = { ...cand, kycStatus: "rejected", updatedAt: new Date().toISOString() };
-        setAllCandidates((prev) => prev.map((c) => (c.id === cand.id ? updated : c)));
-        if (user.id === cand.id) setUser(updated);
-        await broadcastCandidateRealtime(updated);
-        notify(`KYC rejeté pour ${cand.fullName}.`);
-      };
-
-      const adminConfirmPayment = async (cand) => {
-        const updated = {
-          ...cand,
-          kycStatus: "verified",
-          paymentStatus: "paid",
-          txId: cand.txId || `ADMIN-5000-${Date.now().toString().slice(-4)}`,
-          updatedAt: new Date().toISOString()
-        };
-        setAllCandidates((prev) => prev.map((c) => (c.id === cand.id ? updated : c)));
-        if (user.id === cand.id) setUser(updated);
-        await broadcastCandidateRealtime(updated);
-        notify(`Paiement 5 000 FCFA confirmé pour ${cand.fullName}.`);
-      };
-
-      const adminIssueCertificate = async (cand) => {
-        const code = (cand.region || "TCD").normalize("NFD").replace(/[\u0300-\u036f]/g, "").slice(0, 3).toUpperCase();
-        const certNumber = cand.certNumber || `GIAT-2026-${code}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        const certifiedAt = cand.certifiedAt || new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-        const updated = {
-          ...cand,
-          kycStatus: "verified",
-          paymentStatus: "paid",
-          completedModules: Array.from(new Set([...(cand.completedModules || []), ...BASE_10_DAY_MODULES.map((m) => m.id)])),
-          certNumber,
-          certifiedAt,
-          updatedAt: new Date().toISOString()
-        };
-        setAllCandidates((prev) => prev.map((c) => (c.id === cand.id ? updated : c)));
-        if (user.id === cand.id) setUser(updated);
-        await broadcastCandidateRealtime(updated);
-        notify(`Attestation ${certNumber} délivrée à ${cand.fullName}.`);
       };
 
       const handlePaymentSubmit = async (e) => {
         e.preventDefault();
         if (!user.txId.trim()) return;
-        await persistCandidate({ ...user, paymentStatus: "paid" });
-        notify("Paiement de 5 000 FCFA enregistré.");
+        await persistCandidate({ ...user, paymentStatus: "paid", txId: user.txId.trim() });
+        notify(`ID de paiement ${user.txId.trim()} (${user.paymentMethod}) enregistré.`);
         setActiveTab("courses");
       };
 
       const isKycOk = user.kycStatus === "verified";
-      const isKycPending = user.kycStatus === "pending";
-      const isKycRejected = user.kycStatus === "rejected";
       const isPaidOk = user.paymentStatus === "paid";
       const conditionsMet = isKycOk && isPaidOk;
 
       const handleValidateModule = async (modId) => {
         if (!conditionsMet) {
-          notify(t.unlockFirst);
+          notify("KYC approuvé par Admin PDG + ID de paiement 5 000 FCFA requis.");
           return;
         }
-        const mod = BASE_10_DAY_MODULES.find((m) => m.id === modId);
-        if (!mod) return;
-        const qObj = mod.quiz[lang] || mod.quiz.fr;
-        const chosen = quizChoice !== null ? quizChoice : qObj.ans;
-        if (chosen !== qObj.ans) {
-          notify("Sélectionnez la bonne réponse.");
-          return;
-        }
-        const completedSet = new Set(user.completedModules || []);
-        completedSet.add(modId);
-        const completedArr = Array.from(completedSet);
-        const allDone = BASE_10_DAY_MODULES.every((m) => completedSet.has(m.id));
-        let certNumber = user.certNumber;
-        let certifiedAt = user.certifiedAt;
-        if (allDone && !certNumber) {
-          const code = (user.region || "TCD").normalize("NFD").replace(/[\u0300-\u036f]/g, "").slice(0, 3).toUpperCase();
-          certNumber = `GIAT-2026-${code}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-          certifiedAt = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-        }
-        await persistCandidate({ ...user, completedModules: completedArr, certNumber, certifiedAt });
+        const setIds = new Set(user.completedModules || []);
+        setIds.add(modId);
+        const arr = Array.from(setIds);
+        const allDone = BASE_10_MODULES.every((m) => setIds.has(m.id));
+        const code = (user.region || "TCD").normalize("NFD").replace(/[\u0300-\u036f]/g, "").slice(0, 3).toUpperCase();
+        const certNumber = allDone ? (user.certNumber || `GIAT-2026-${code}-${String(Math.floor(1000 + Math.random() * 9000))}`) : user.certNumber;
+        const certifiedAt = allDone ? (user.certifiedAt || new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })) : user.certifiedAt;
+        await persistCandidate({ ...user, completedModules: arr, certNumber, certifiedAt });
         setQuizChoice(null);
-        notify(`Module #${modId} validé (${completedArr.length}/10).`);
         if (allDone && certNumber) setActiveTab("cert");
         else if (modId < 10) setSelectedModule(modId + 1);
       };
 
-      const stopAudio = () => {
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
-        setVoiceState("idle");
-      };
-
-      useEffect(() => {
-        stopAudio();
-      }, [activeTab, selectedModule, lang]);
-
-      const toggleAudio = (textToSpeak) => {
-        if (!window.speechSynthesis) return;
-        if (voiceState === "playing") { window.speechSynthesis.pause(); setVoiceState("paused"); return; }
-        if (voiceState === "paused") { window.speechSynthesis.resume(); setVoiceState("playing"); return; }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(textToSpeak);
-        utter.lang = lang === "ar" ? "ar-SA" : lang === "en" ? "en-US" : "fr-FR";
-        utter.onend = () => setVoiceState("idle");
-        utter.onerror = () => setVoiceState("idle");
-        setVoiceState("playing");
-        window.speechSynthesis.speak(utter);
-      };
-
-      const handleAddPdfBook = (e) => {
+      const handleGenerateStateDraft = (e) => {
         e.preventDefault();
-        if (!newBookTitle.trim() || !newBookUrl.trim()) return;
-        const created = {
-          id: `PDF-${Date.now()}`,
-          audience: newBookAudience,
-          title: { fr: newBookTitle.trim(), ar: newBookTitle.trim(), en: newBookTitle.trim() },
-          author: newBookAuthor.trim() || "GIAT Tchad",
-          pages: "PDF",
-          summary: { fr: "Document PDF ajouté par l'Administration PDG.", ar: "ملف PDF أضافته الإدارة العامة.", en: "PDF added by CEO Admin." },
-          url: newBookUrl.trim()
-        };
-        setPdfBooks((prev) => [created, ...prev]);
-        setNewBookTitle("");
-        setNewBookUrl("");
-        notify("Livre PDF ajouté à la bibliothèque.");
+        const tpl = STATE_TEMPLATES.find((x) => x.id === stateTemplateId) || STATE_TEMPLATES[0];
+        const body = tpl.body[lang] || tpl.body.fr;
+        setStateOutput(
+          [
+            `RÉPUBLIQUE DU TCHAD • ${user.region || "N'Djamena"}`,
+            `Structure : ${stateMinistry}`,
+            `Référence : ${stateRef || "N/A"}`,
+            `Agent / Cadre : ${user.fullName || "Fonctionnaire / Cadre"}`,
+            "",
+            body,
+            stateNotes ? `\nNotes complémentaires : ${stateNotes}` : ""
+          ].join("\n")
+        );
       };
 
-      const filteredBooks = useMemo(() => {
-        return pdfBooks.filter((b) => {
-          const matchAud = bookFilter === "all" || b.audience === bookFilter;
-          const titleStr = (b.title[lang] || b.title.fr).toLowerCase();
-          const matchQ = !bookSearch.trim() || titleStr.includes(bookSearch.toLowerCase()) || b.author.toLowerCase().includes(bookSearch.toLowerCase());
-          return matchAud && matchQ;
-        });
-      }, [pdfBooks, bookFilter, bookSearch, lang]);
-
-      const issueDateLabel = user.certifiedAt || new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-      const progressPct = Math.round(((user.completedModules?.length || 0) / BASE_10_DAY_MODULES.length) * 100);
       const adminList = allCandidates.length > 0 ? allCandidates : (user.fullName ? [user] : []);
-
-      const combinedLaureates = useMemo(() => {
-        const fromCand = allCandidates.filter((c) => c.certNumber).map((c) => ({
-          id: c.certNumber, fullName: c.fullName, region: c.region, audience: c.audience, mode: c.mode, certNumber: c.certNumber
-        }));
-        return [...fromCand, ...SAMPLE_LAUREATES];
-      }, [allCandidates]);
-
-      const fxConverted = ((parseFloat(fxAmount) || 0) / (fxRates[fxFrom] || 1)) * (fxRates[fxTo] || 1);
+      const issueDateLabel = user.certifiedAt || new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
       return (
         <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen flex flex-col">
           {toast && (
-            <div className="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-600 text-xs sm:text-sm font-medium max-w-md">
+            <div className="fixed bottom-5 right-5 z-50 bg-[#002664] text-[#FECB00] px-4 py-3 rounded-xl shadow-2xl border-2 border-[#FECB00] text-xs sm:text-sm font-bold max-w-md">
               {toast}
             </div>
           )}
 
-          <header className="no-print sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+          <header className="no-print sticky top-0 z-40 bg-[#002664] text-white border-b-4 border-[#FECB00] shadow-lg">
             <div className="max-w-7xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
               <div onClick={() => setActiveTab("home")} className="flex items-center gap-2.5 cursor-pointer">
                 <GiatLogo className="w-11 h-11 shrink-0" />
                 <div>
-                  <div className="font-extrabold text-sm sm:text-base text-slate-900 leading-tight">{t.brandTitle}</div>
-                  <div className="text-[11px] text-slate-600 font-medium">{t.brandSub}</div>
+                  <div className="font-extrabold text-sm sm:text-base leading-tight text-white">{t.brandTitle}</div>
+                  <div className="text-[11px] text-[#FECB00] font-semibold">{t.brandSub}</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <div className="flex rounded-lg bg-slate-100 p-0.5 border text-[11px] font-extrabold">
+                <div className="flex rounded-lg bg-[#001842] p-0.5 border border-[#FECB00]/50 text-[11px] font-extrabold">
                   {[{ code: "fr", label: "FR" }, { code: "ar", label: "عربي" }, { code: "en", label: "EN" }].map((item) => (
-                    <button
-                      key={item.code}
-                      onClick={() => setLang(item.code)}
-                      className={`px-2 py-1 rounded-md ${lang === item.code ? "bg-slate-900 text-white" : "text-slate-700"}`}
-                    >
+                    <button key={item.code} onClick={() => setLang(item.code)} className={`px-2 py-1 rounded-md ${lang === item.code ? "bg-[#FECB00] text-[#002664]" : "text-white"}`}>
                       {item.label}
                     </button>
                   ))}
                 </div>
 
-                <button
-                  onClick={() => setShowSbModal(true)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${
-                    sbConnected ? "bg-emerald-50 border-emerald-400 text-emerald-800" : "bg-slate-50 border-slate-300 text-slate-700"
-                  }`}
-                >
-                  <span className={`w-2 h-2 rounded-full ${sbConnected ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`}></span>
-                  <span>{sbConnected ? t.supabase : t.local}</span>
+                <button onClick={() => setShowSbModal(true)} className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#001842] border border-[#FECB00]/40 text-[#FECB00]">
+                  {sbConnected ? t.supabase : t.local}
                 </button>
 
-                <button
-                  onClick={() => setActiveTab("admin")}
-                  className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white"
-                >
+                <button onClick={() => setActiveTab("admin")} className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#FECB00] hover:bg-amber-300 text-[#002664]">
                   🔐 {t.adminBtn}
                 </button>
               </div>
             </div>
 
-            <nav className="bg-slate-50 border-t overflow-x-auto">
+            <nav className="bg-[#001842] overflow-x-auto">
               <div className="max-w-7xl mx-auto px-2 py-1.5 flex items-center gap-1 text-xs font-semibold whitespace-nowrap">
                 {[
                   { id: "home", label: `🏠 ${t.navHome}` },
-                  { id: "books", label: `📚 ${t.navBooks} (${pdfBooks.length})` },
-                  { id: "ai_hub", label: `🤖 ${t.navAiHub}` },
-                  { id: "ecommerce", label: `🛒 ${t.navEcommerce}` },
-                  { id: "live", label: `📡 ${t.navLive}` },
-                  { id: "kyc", label: `${t.navKyc} ${isKycOk ? "✅" : isKycPending ? "⏳" : isKycRejected ? "❌" : ""}` },
+                  { id: "state", label: `🏛️ ${t.navState}` },
+                  { id: "kyc", label: `${t.navKyc} ${isKycOk ? "✅" : ""}` },
                   { id: "payment", label: `${t.navPay} ${isPaidOk ? "✅" : ""}` },
                   { id: "courses", label: `${t.navCourses} (${user.completedModules?.length || 0}/10)` },
+                  { id: "books", label: `📚 ${t.navBooks}` },
+                  { id: "ai_hub", label: `🤖 ${t.navAiHub}` },
+                  { id: "ecommerce", label: `🛒 ${t.navEcommerce}` },
                   { id: "cert", label: `🎓 ${t.navCert}` },
                   { id: "directory", label: `🌍 ${t.navDir}` },
                   { id: "admin", label: `🔐 ${t.adminBtn}` }
@@ -1042,9 +619,7 @@
                   <button
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
-                    className={`px-3 py-1.5 rounded-lg transition ${
-                      activeTab === item.id ? "bg-slate-900 text-white font-extrabold" : "text-slate-700 hover:bg-slate-200"
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg transition ${activeTab === item.id ? "bg-[#FECB00] text-[#002664] font-extrabold" : "text-slate-100 hover:bg-white/10"}`}
                   >
                     {item.label}
                   </button>
@@ -1056,543 +631,29 @@
           <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
             {activeTab === "home" && (
               <div className="space-y-6">
-                <section className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+                <section className="rounded-2xl bg-gradient-to-br from-[#002664] via-[#00368c] to-[#001842] text-white p-6 sm:p-8 shadow-xl border-2 border-[#FECB00] space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-5">
                     <GiatLogo className="w-20 h-20 shrink-0" />
                     <div>
-                      <div className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-900 text-xs font-extrabold mb-2 border">
+                      <div className="inline-block px-3 py-1 rounded-full bg-[#FECB00] text-[#002664] text-xs font-extrabold mb-2">
                         {t.heroBadge}
                       </div>
-                      <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 leading-tight">{t.heroTitle}</h1>
+                      <h1 className="text-xl sm:text-3xl font-extrabold leading-tight">{t.heroTitle}</h1>
                     </div>
                   </div>
-                  <p className="text-slate-600 text-sm sm:text-base max-w-4xl leading-relaxed">{t.heroDesc}</p>
+                  <p className="text-blue-100 text-sm sm:text-base max-w-4xl leading-relaxed">{t.heroDesc}</p>
                   <div className="flex flex-wrap gap-3">
-                    <button onClick={() => setActiveTab("kyc")} className="px-5 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm">
+                    <button onClick={() => setActiveTab("kyc")} className="px-5 py-3 rounded-xl bg-[#FECB00] text-[#002664] font-extrabold text-sm">
                       🚀 {t.ctaStart}
                     </button>
-                    <button onClick={() => setActiveTab("books")} className="px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 font-extrabold text-sm">
-                      📚 {t.ctaBooks}
+                    <button onClick={() => setActiveTab("payment")} className="px-5 py-3 rounded-xl bg-white text-[#002664] font-extrabold text-sm">
+                      💳 {t.ctaPay}
                     </button>
-                    <button onClick={() => setActiveTab("courses")} className="px-5 py-3 rounded-xl bg-slate-100 text-slate-900 font-extrabold text-sm">
-                      📖 {t.ctaCourses}
+                    <button onClick={() => setActiveTab("state")} className="px-5 py-3 rounded-xl bg-[#001842] border border-[#FECB00] text-[#FECB00] font-extrabold text-sm">
+                      🏛️ {t.ctaState}
                     </button>
                   </div>
                 </section>
-              </div>
-            )}
 
-            {activeTab === "books" && (
-              <div className="space-y-6">
-                <div className="bg-white rounded-2xl p-6 border shadow-sm space-y-4">
-                  <div>
-                    <h2 className="text-xl font-extrabold text-slate-900">{t.booksTitle}</h2>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1">{t.booksSub}</p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 items-center">
-                    <button
-                      onClick={() => setBookFilter("all")}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border ${bookFilter === "all" ? "bg-slate-900 text-white" : "bg-slate-50"}`}
-                    >
-                      {lang === "ar" ? "الكل" : lang === "en" ? "All" : "Tous"}
-                    </button>
-                    {(TARGET_AUDIENCES[lang] || TARGET_AUDIENCES.fr).map((aud) => (
-                      <button
-                        key={aud.id}
-                        onClick={() => setBookFilter(aud.id)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border ${bookFilter === aud.id ? "bg-slate-900 text-white" : "bg-slate-50"}`}
-                      >
-                        {aud.label}
-                      </button>
-                    ))}
-                    <input
-                      type="text"
-                      value={bookSearch}
-                      onChange={(e) => setBookSearch(e.target.value)}
-                      placeholder={lang === "ar" ? "بحث عن كتاب PDF..." : lang === "en" ? "Search PDF book..." : "Rechercher un livre PDF..."}
-                      className="ms-auto px-3.5 py-1.5 rounded-xl border text-xs min-w-[200px]"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {filteredBooks.map((book) => (
-                      <div key={book.id} className="p-4 rounded-2xl border bg-slate-50/60 flex flex-col justify-between gap-3">
-                        <div className="space-y-1.5">
-                          <div className="text-[11px] font-bold text-slate-500">{book.author} • {book.pages}</div>
-                          <div className="font-extrabold text-sm text-slate-900">{book.title[lang] || book.title.fr}</div>
-                          <p className="text-xs text-slate-600 leading-relaxed">{book.summary[lang] || book.summary.fr}</p>
-                        </div>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => setPreviewBookUrl(book.url)}
-                            className="flex-1 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold"
-                          >
-                            {t.previewPdf}
-                          </button>
-                          <a
-                            href={book.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-3 py-2 rounded-xl bg-white border text-slate-900 text-xs font-extrabold"
-                          >
-                            {t.openPdf}
-                          </a>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {previewBookUrl && (
-                  <div className="bg-white rounded-2xl p-4 border shadow-sm space-y-2">
-                    <div className="flex justify-between items-center text-xs font-extrabold">
-                      <span>{t.previewPdf}</span>
-                      <button onClick={() => setPreviewBookUrl("")} className="px-2.5 py-1 rounded bg-slate-200">✕</button>
-                    </div>
-                    <iframe src={previewBookUrl} title="Aperçu PDF" className="w-full h-[520px] rounded-xl border" />
-                  </div>
-                )}
-              </div>
-            )}
-
-            {activeTab === "ai_hub" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {OFFICIAL_AI_PLATFORMS.map((ai) => (
-                  <div key={ai.name} className="bg-white rounded-2xl p-5 border shadow-sm flex flex-col justify-between gap-4">
-                    <div>
-                      <div className="font-extrabold text-base text-slate-900">{ai.name}</div>
-                      <p className="text-xs text-slate-600 mt-1">{ai.desc}</p>
-                    </div>
-                    <a href={ai.url} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-center text-xs font-extrabold">
-                      {ai.name} ↗
-                    </a>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {activeTab === "ecommerce" && (
-              <div className="space-y-6">
-                <div className="bg-white rounded-2xl p-6 border shadow-sm space-y-4">
-                  <h2 className="text-xl font-extrabold">💱 XAF / USD / CNY / EUR</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <input type="number" value={fxAmount} onChange={(e) => setFxAmount(e.target.value)} className="px-3.5 py-2.5 rounded-xl border text-sm" />
-                    <select value={fxFrom} onChange={(e) => setFxFrom(e.target.value)} className="px-3.5 py-2.5 rounded-xl border text-sm bg-white">
-                      <option value="USD">USD</option><option value="CNY">CNY</option><option value="EUR">EUR</option><option value="XAF">XAF</option>
-                    </select>
-                    <select value={fxTo} onChange={(e) => setFxTo(e.target.value)} className="px-3.5 py-2.5 rounded-xl border text-sm bg-white">
-                      <option value="XAF">XAF</option><option value="USD">USD</option><option value="CNY">CNY</option><option value="EUR">EUR</option>
-                    </select>
-                  </div>
-                  <div className="p-4 rounded-xl bg-slate-50 border font-extrabold text-slate-900">
-                    {(parseFloat(fxAmount) || 0).toLocaleString("fr-FR")} {fxFrom} ≈ {fxConverted.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} {fxTo}
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {OFFICIAL_ECOMMERCE_PLATFORMS.map((plat) => (
-                    <div key={plat.name} className="bg-white rounded-2xl p-5 border shadow-sm flex flex-col justify-between gap-3">
-                      <div>
-                        <div className="text-[11px] font-extrabold text-slate-500">{plat.badge[lang] || plat.badge.fr}</div>
-                        <div className="font-extrabold text-base text-slate-900">{plat.name}</div>
-                        <p className="text-xs text-slate-600 mt-1">{plat.desc[lang] || plat.desc.fr}</p>
-                      </div>
-                      <a href={plat.url} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl bg-slate-900 text-white text-center text-xs font-extrabold">
-                        {plat.name} ↗
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === "live" && (
-              <div className="max-w-4xl mx-auto bg-white rounded-2xl border shadow-sm overflow-hidden">
-                <div className="p-5 border-b bg-slate-50 font-extrabold text-slate-900">{t.navLive}</div>
-                <form
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    if (!liveInput.trim()) return;
-                    const item = {
-                      id: `LIVE-${Date.now()}`,
-                      author: user.fullName || "Membre",
-                      region: user.region,
-                      text: liveInput.trim(),
-                      time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-                    };
-                    setLiveFeed((prev) => [item, ...prev.slice(0, 59)]);
-                    setLiveInput("");
-                    if (supabaseClient) {
-                      await supabaseClient.channel("giat-kyc-realtime").send({ type: "broadcast", event: "live-post", payload: item });
-                    }
-                  }}
-                  className="p-4 flex gap-2 border-b"
-                >
-                  <input value={liveInput} onChange={(e) => setLiveInput(e.target.value)} className="flex-1 px-4 py-2.5 rounded-xl border text-sm" placeholder="..." />
-                  <button type="submit" className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">OK</button>
-                </form>
-                <div className="p-5 space-y-2.5 max-h-[480px] overflow-y-auto">
-                  {liveFeed.map((m) => (
-                    <div key={m.id} className="p-3.5 rounded-xl border bg-slate-50 text-xs sm:text-sm">
-                      <div className="font-extrabold text-slate-900">{m.author} <span className="text-slate-500 font-normal">• {m.region} • {m.time}</span></div>
-                      <div className="mt-1 text-slate-700">{m.text}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === "kyc" && (
-              <div className="max-w-2xl mx-auto bg-white rounded-2xl p-6 border shadow-sm space-y-4">
-                <h2 className="text-xl font-extrabold">{t.kycTitle}</h2>
-                <form onSubmit={handleKycSubmit} className="space-y-3 text-xs sm:text-sm">
-                  <input type="text" required value={user.fullName} onChange={(e) => setUser({ ...user, fullName: e.target.value })} placeholder="Nom complet + Prénom *" className="w-full px-3.5 py-2.5 rounded-xl border" />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input type="date" required value={user.birthDate} onChange={(e) => setUser({ ...user, birthDate: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border" />
-                    <input type="text" required value={user.birthPlace} onChange={(e) => setUser({ ...user, birthPlace: e.target.value })} placeholder="Lieu de naissance *" className="w-full px-3.5 py-2.5 rounded-xl border" />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input type="tel" required value={user.phone} onChange={(e) => setUser({ ...user, phone: e.target.value })} placeholder="Téléphone *" className="w-full px-3.5 py-2.5 rounded-xl border" />
-                    <input type="email" required value={user.email} onChange={(e) => setUser({ ...user, email: e.target.value })} placeholder="Email *" className="w-full px-3.5 py-2.5 rounded-xl border" />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <select value={user.region} onChange={(e) => setUser({ ...user, region: e.target.value })} className="px-3.5 py-2.5 rounded-xl border bg-white">
-                      {REGIONS_TCHAD_AND_DIASPORA.map((r) => <option key={r} value={r}>{r}</option>)}
-                    </select>
-                    <select value={user.audience} onChange={(e) => setUser({ ...user, audience: e.target.value })} className="px-3.5 py-2.5 rounded-xl border bg-white">
-                      {(TARGET_AUDIENCES[lang] || TARGET_AUDIENCES.fr).map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
-                    </select>
-                    <select value={user.mode} onChange={(e) => setUser({ ...user, mode: e.target.value })} className="px-3.5 py-2.5 rounded-xl border bg-white">
-                      <option value="online">{t.modeOnline}</option>
-                      <option value="presential">{t.modePresential}</option>
-                    </select>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3 rounded-xl border bg-slate-50 space-y-1">
-                      <div className="text-xs font-bold">RECTO *</div>
-                      <input type="file" accept="image/*" onChange={async (e) => setUser({ ...user, idPhotoFront: await compressImage(e.target.files[0]) })} className="text-xs w-full" />
-                    </div>
-                    <div className="p-3 rounded-xl border bg-slate-50 space-y-1">
-                      <div className="text-xs font-bold">VERSO *</div>
-                      <input type="file" accept="image/*" onChange={async (e) => setUser({ ...user, idPhotoBack: await compressImage(e.target.files[0]) })} className="text-xs w-full" />
-                    </div>
-                    <div className="p-3 rounded-xl border bg-slate-50 space-y-1">
-                      <div className="text-xs font-bold">Photo / Selfie</div>
-                      <input type="file" accept="image/*" onChange={async (e) => setUser({ ...user, selfiePhoto: await compressImage(e.target.files[0]) })} className="text-xs w-full" />
-                    </div>
-                  </div>
-                  <button type="submit" className="w-full py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm">{t.kycSubmit}</button>
-                </form>
-              </div>
-            )}
-
-            {activeTab === "payment" && (
-              <div className="max-w-xl mx-auto bg-white rounded-2xl p-6 border shadow-sm space-y-4">
-                <h2 className="text-xl font-extrabold">{t.payTitle}</h2>
-                <form onSubmit={handlePaymentSubmit} className="space-y-3">
-                  <input type="text" required value={user.txId} onChange={(e) => setUser({ ...user, txId: e.target.value })} placeholder="Référence transaction (5 000 FCFA)" className="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
-                  <button type="submit" className="w-full py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm">{t.paySubmit}</button>
-                </form>
-              </div>
-            )}
-
-            {activeTab === "courses" && (
-              <div className="space-y-5">
-                <div className="bg-white rounded-2xl p-5 border shadow-sm space-y-2">
-                  <div className="flex justify-between text-xs font-extrabold">
-                    <span>{t.navCourses} ({user.completedModules?.length || 0}/10)</span>
-                    <span>{progressPct}%</span>
-                  </div>
-                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-slate-900" style={{ width: `${progressPct}%` }} />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                  <div className="space-y-2 max-h-[640px] overflow-y-auto">
-                    {BASE_10_DAY_MODULES.map((m) => {
-                      const done = (user.completedModules || []).includes(m.id);
-                      return (
-                        <button
-                          key={m.id}
-                          onClick={() => { setSelectedModule(m.id); setQuizChoice(null); }}
-                          className={`w-full text-start p-3.5 rounded-xl border flex justify-between items-center ${selectedModule === m.id ? "bg-slate-900 text-white" : "bg-white text-slate-900"}`}
-                        >
-                          <div>
-                            <div className="text-[11px] opacity-75 font-bold">{m.day}</div>
-                            <div className="text-xs sm:text-sm font-bold">{m.title[lang] || m.title.fr}</div>
-                          </div>
-                          <span>{done ? "✅" : "☐"}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {(() => {
-                    const mod = BASE_10_DAY_MODULES.find((m) => m.id === selectedModule) || BASE_10_DAY_MODULES[0];
-                    const titleText = mod.title[lang] || mod.title.fr;
-                    const theoryText = mod.theory[lang] || mod.theory.fr;
-                    const practiceText = mod.practice[lang] || mod.practice.fr;
-                    const qObj = mod.quiz[lang] || mod.quiz.fr;
-
-                    return (
-                      <div className="lg:col-span-2 bg-white rounded-2xl p-6 border shadow-sm space-y-5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div>
-                            <div className="text-xs font-extrabold text-slate-500">{mod.day}</div>
-                            <h3 className="text-xl font-extrabold text-slate-900">{titleText}</h3>
-                          </div>
-                          <div className="flex gap-2">
-                            <button onClick={() => toggleAudio(`${titleText}. ${theoryText}. ${practiceText}`)} className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
-                              {voiceState === "playing" ? `⏸️ ${t.pauseAudio}` : voiceState === "paused" ? `▶️ ${t.resumeAudio}` : `🔊 ${t.listenAudio}`}
-                            </button>
-                            {voiceState !== "idle" && (
-                              <button onClick={stopAudio} className="px-3 py-2 rounded-xl bg-slate-200 text-xs font-bold">⏹️ {t.stopAudio}</button>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="p-4 rounded-xl bg-slate-50 border space-y-1.5">
-                          <div className="text-xs font-extrabold text-slate-900 uppercase">{t.theoryLabel}</div>
-                          <p className="text-sm text-slate-700 leading-relaxed">{theoryText}</p>
-                        </div>
-
-                        <div className="p-4 rounded-xl bg-white border border-slate-300 space-y-1.5">
-                          <div className="text-xs font-extrabold text-slate-900 uppercase">{t.practiceLabel}</div>
-                          <p className="text-sm text-slate-800 leading-relaxed">{practiceText}</p>
-                        </div>
-
-                        <div className="pt-3 border-t space-y-3">
-                          <div className="font-bold text-sm">{qObj.q}</div>
-                          <div className="space-y-2">
-                            {qObj.opts.map((opt, i) => (
-                              <label key={i} className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs sm:text-sm cursor-pointer ${quizChoice === i ? "border-slate-900 bg-slate-100 font-semibold" : "border-slate-200"}`}>
-                                <input type="radio" name={`q_${mod.id}`} checked={quizChoice === i} onChange={() => setQuizChoice(i)} />
-                                <span>{opt}</span>
-                              </label>
-                            ))}
-                          </div>
-                          <button
-                            disabled={!conditionsMet || quizChoice === null}
-                            onClick={() => handleValidateModule(mod.id)}
-                            className="px-5 py-2.5 rounded-xl bg-slate-900 disabled:bg-slate-300 text-white font-extrabold text-xs sm:text-sm"
-                          >
-                            {conditionsMet ? `${t.validateMod} →` : t.unlockFirst}
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </div>
-              </div>
-            )}
-
-            {activeTab === "cert" && (
-              <div className="space-y-4">
-                <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border">
-                  <div>
-                    <h2 className="font-extrabold">{t.certHeader}</h2>
-                    <p className="text-xs text-slate-500">{user.certNumber || "GIAT-2026-EN-ATTENTE"}</p>
-                  </div>
-                  <button onClick={() => window.print()} className="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
-                    🖨️ {t.printBtn}
-                  </button>
-                </div>
-
-                <div id="printable-certificate" className="giat-cert-frame rounded-xl p-6 sm:p-10 max-w-5xl mx-auto space-y-6 text-slate-900">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center border-b border-slate-300 pb-4 text-xs">
-                    <div className="text-start font-extrabold text-slate-900 leading-snug uppercase">{t.certOrg}</div>
-                    <div className="flex flex-col items-center justify-center">
-                      <img src="./logo.png" alt="Logo" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_LOGO_SVG; }} className="w-16 h-16 object-contain" />
-                    </div>
-                    <div className="text-start sm:text-end font-bold text-slate-700">
-                      <div>{user.region || "N'Djamena"}</div>
-                      <div>{user.mode === "presential" ? t.modePresential : t.modeOnline}</div>
-                    </div>
-                  </div>
-
-                  <div className="text-center">
-                    <h1 className="font-serif-cert text-2xl sm:text-4xl font-extrabold text-slate-900 uppercase tracking-wide">{t.certTitle}</h1>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                    <div className="sm:col-span-4 flex flex-col items-center text-center space-y-2">
-                      <div className="w-28 h-32 rounded-xl overflow-hidden border border-slate-400 bg-slate-50 flex items-center justify-center">
-                        {user.selfiePhoto ? (
-                          <img src={user.selfiePhoto} alt="Photo" className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-xs text-slate-400">Photo</span>
-                        )}
-                      </div>
-                      <div className="text-xs text-slate-700 font-semibold">Fait à N&apos;Djamena, le {issueDateLabel}</div>
-                    </div>
-
-                    <div className="sm:col-span-8 space-y-3 text-start text-sm sm:text-base leading-relaxed">
-                      <p className="font-semibold text-slate-700">{t.certAwardedTo}</p>
-                      <div className="font-alex-brush text-5xl sm:text-7xl text-slate-900 py-1 border-b border-slate-300">
-                        {user.fullName || "Prénom Nom de l'apprenant(e)"}
-                      </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{t.certBody}</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-5 border-t border-slate-300 text-xs">
-                    <div className="space-y-1">
-                      <div className="font-bold text-slate-500">N° ATTESTATION</div>
-                      <div className="font-extrabold text-slate-900 text-sm">{user.certNumber || "GIAT-2026-EN-ATTENTE"}</div>
-                    </div>
-
-                    <div className="flex flex-col items-center justify-center">
-                      <img
-                        src={`https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(user.certNumber || "GIAT-TCHAD")}`}
-                        alt="QR"
-                        className="w-24 h-24 border p-1 rounded-lg bg-white"
-                      />
-                    </div>
-
-                    <div className="flex flex-col items-center justify-center space-y-1.5">
-                      <img
-                        src="./cachet-giat.png"
-                        alt="Cachet GIAT-TCHAD"
-                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_LOGO_SVG; }}
-                        className="w-32 h-32 object-contain"
-                      />
-                      <div className="text-center">
-                        <div className="font-alex-brush text-4xl text-slate-900 leading-none">Mahamat Gombo Abakar</div>
-                        <div className="font-bold text-slate-700 mt-1">{t.ceoTitle}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-200 text-center text-[11px] text-slate-600 leading-relaxed">
-                    {t.certLegal}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "directory" && (
-              <div className="bg-white rounded-2xl p-6 border shadow-sm space-y-4">
-                <div className="flex flex-wrap gap-2">
-                  <input value={verifyCode} onChange={(e) => setVerifyCode(e.target.value)} placeholder="GIAT-2026-NDJ-0001" className="px-3.5 py-2 rounded-xl border text-sm flex-1" />
-                  <button
-                    onClick={() => {
-                      const found = combinedLaureates.find((l) => l.id.toUpperCase() === verifyCode.trim().toUpperCase());
-                      setVerifyResult(found || "invalid");
-                    }}
-                    className="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold"
-                  >
-                    OK
-                  </button>
-                </div>
-                {verifyResult && (
-                  <div className="p-3 rounded-xl bg-slate-50 border text-xs font-bold">
-                    {verifyResult === "invalid" ? "❌ Introuvable" : `✅ ${verifyResult.fullName} — ${verifyResult.id}`}
-                  </div>
-                )}
-                <input value={dirSearch} onChange={(e) => setDirSearch(e.target.value)} placeholder="Filtrer..." className="px-3.5 py-2 rounded-xl border text-xs" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {combinedLaureates
-                    .filter((l) => l.fullName.toLowerCase().includes(dirSearch.toLowerCase()) || l.region.toLowerCase().includes(dirSearch.toLowerCase()))
-                    .map((l) => (
-                      <div key={l.id} className="p-4 rounded-xl border">
-                        <div className="font-extrabold text-sm">{l.fullName}</div>
-                        <div className="text-xs text-slate-600">{l.region} • {l.id}</div>
-                      </div>
-                    ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === "admin" && (
-              <div className="space-y-6">
-                {!adminUnlocked ? (
-                  <div className="max-w-md mx-auto bg-white rounded-2xl p-6 border shadow-sm text-center space-y-4">
-                    <h2 className="text-xl font-extrabold">{t.adminTitle}</h2>
-                    <input type="password" value={pinInput} onChange={(e) => setPinInput(e.target.value)} placeholder="PIN (2350)" className="w-full px-4 py-3 rounded-xl border text-center font-bold" />
-                    {pinError && <div className="text-xs text-red-600 font-bold">{pinError}</div>}
-                    <button
-                      onClick={() => {
-                        if (pinInput.trim() === (sbConfig.adminPin || "2350")) { setAdminUnlocked(true); setPinError(""); }
-                        else setPinError("PIN incorrect");
-                      }}
-                      className="w-full py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm"
-                    >
-                      OK
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    <div className="bg-white rounded-2xl p-6 border shadow-sm space-y-4">
-                      <h3 className="font-extrabold text-base text-slate-900">{t.adminTitle} ({adminList.length})</h3>
-                      {adminList.map((cand) => (
-                        <div key={cand.id} className="p-4 rounded-xl border flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-                          <div>
-                            <div className="font-extrabold text-sm">{cand.fullName} • <span className="text-slate-500">{cand.region}</span></div>
-                            <div className="text-slate-600">KYC: <strong>{cand.kycStatus}</strong> • Paiement: <strong>{cand.paymentStatus}</strong> • Modules: {(cand.completedModules || []).length}/10</div>
-                          </div>
-                          <div className="flex flex-wrap gap-2">
-                            <button onClick={() => adminApproveKyc(cand)} className="px-3 py-2 rounded-lg bg-slate-900 text-white font-extrabold">Approuver KYC</button>
-                            <button onClick={() => adminRejectKyc(cand)} className="px-3 py-2 rounded-lg bg-red-600 text-white font-extrabold">Rejeter</button>
-                            <button onClick={() => adminConfirmPayment(cand)} className="px-3 py-2 rounded-lg bg-emerald-700 text-white font-extrabold">Confirmer 5 000F</button>
-                            <button onClick={() => adminIssueCertificate(cand)} className="px-3 py-2 rounded-lg bg-slate-200 text-slate-900 font-extrabold">Délivrer Attestation</button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <form onSubmit={handleAddPdfBook} className="bg-white rounded-2xl p-6 border shadow-sm space-y-3 text-xs sm:text-sm">
-                      <h3 className="font-extrabold text-base">{t.addPdfTitle}</h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <select value={newBookAudience} onChange={(e) => setNewBookAudience(e.target.value)} className="px-3.5 py-2.5 rounded-xl border bg-white">
-                          {(TARGET_AUDIENCES[lang] || TARGET_AUDIENCES.fr).map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
-                        </select>
-                        <input value={newBookAuthor} onChange={(e) => setNewBookAuthor(e.target.value)} placeholder="Auteur" className="px-3.5 py-2.5 rounded-xl border" />
-                        <input required value={newBookTitle} onChange={(e) => setNewBookTitle(e.target.value)} placeholder="Titre du livre PDF" className="px-3.5 py-2.5 rounded-xl border" />
-                        <input required type="url" value={newBookUrl} onChange={(e) => setNewBookUrl(e.target.value)} placeholder="https://.../livre.pdf" className="px-3.5 py-2.5 rounded-xl border" />
-                      </div>
-                      <button type="submit" className="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">+ Ajouter PDF</button>
-                    </form>
-                  </div>
-                )}
-              </div>
-            )}
-          </main>
-
-          {showSbModal && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-3 text-xs">
-                <div className="flex justify-between border-b pb-2 font-extrabold">
-                  <span>Supabase Temps Réel</span>
-                  <button onClick={() => setShowSbModal(false)}>✕</button>
-                </div>
-                <input value={sbConfig.url} onChange={(e) => setSbConfig({ ...sbConfig, url: e.target.value })} placeholder="https://xxxx.supabase.co" className="w-full px-3 py-2 rounded-xl border" />
-                <input value={sbConfig.anonKey} onChange={(e) => setSbConfig({ ...sbConfig, anonKey: e.target.value })} placeholder="Anon Key" className="w-full px-3 py-2 rounded-xl border" />
-                <input value={sbConfig.adminPin} onChange={(e) => setSbConfig({ ...sbConfig, adminPin: e.target.value })} placeholder="PIN (2350)" className="w-full px-3 py-2 rounded-xl border" />
-                <button onClick={() => { if (supabaseClient) setSbConnected(true); setShowSbModal(false); }} className="px-4 py-2 rounded-xl bg-slate-900 text-white font-extrabold">OK</button>
-              </div>
-            </div>
-          )}
-
-          <footer className="no-print bg-white border-t text-slate-600 text-xs py-6 px-4 mt-10">
-            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <GiatLogo className="w-8 h-8" />
-                <span><strong className="text-slate-900">{t.brandTitle}</strong> • PDG Mahamat Gombo Abakar</span>
-              </div>
-              <div className="flex gap-3 font-bold">
-                <button onClick={() => setActiveTab("books")} className="hover:underline">📚 {t.navBooks}</button>
-                <button onClick={() => setActiveTab("cert")} className="hover:underline">🎓 {t.navCert}</button>
-                <button onClick={() => setActiveTab("admin")} className="hover:underline">🔐 {t.adminBtn}</button>
-              </div>
-            </div>
-          </footer>
-        </div>
-      );
-    }
-
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
-  </script>
-</body>
-</html>
+                <section className="bg-white rounded-2xl p-6 border-2 border-[#002664]/20 shadow-sm space-y-3">
+                  <h2 className="font-extrabold text
